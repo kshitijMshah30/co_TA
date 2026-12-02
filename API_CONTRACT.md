@@ -1,6 +1,6 @@
 # co_TA API Contract
 
-**Status:** DRAFT v0.1, proposed by Intelligence. Needs sign-off from Human Interface and Inference before anyone builds against it as final.
+**Status:** DRAFT v0.1, proposed by Intelligence. **Human Interface: signed off on section 1** for v0.1 (built and tested, see "Human Interface notes" below), with the requests listed there. Inference sign-off still needed.
 **Implementation:** `Intelligence/rag/api.py` (runs today with `LLM_BACKEND=mock`).
 
 This document is the handshake between the three subteams. If you need a change, open a PR against this file first and tag the other two subteams, then change the code.
@@ -95,6 +95,53 @@ The UI should show a friendly fallback ("co_TA is having trouble, please ask you
 { "status": "ok", "api_version": "0.1.0", "embedding_model": "sentence-transformers/all-MiniLM-L6-v2", "llm_backend": "mock", "prompt_version": "tutor-v0.1" }
 ```
 
+### Human Interface notes (v0.1 sign-off)
+
+Human Interface has built against `/v1/ask` as written. It's tested against `Intelligence/rag/api.py` itself (mock LLM; retrieval swapped for sample chunks because Supabase isn't reachable locally): health, normal reply, history, emergency, out of scope, and the 422 cases all pass.
+
+**How we call it.** The browser never calls `/v1/ask` directly in production. It goes through the Human Interface student server (`POST /api/ai-ta/ask`), which:
+- only accepts signed-in students (or TAs)
+- rebuilds the body from the four fields above, nothing else
+- checks the same limits as your pydantic model before calling you
+- rate-limits each student
+- adds `Authorization: Bearer <service token>`
+
+Please start checking that token when you're ready, and tell us the variable name if it isn't a Bearer header. For local dev only, the browser can call you directly; that needs `http://localhost:5173` in `ALLOWED_ORIGINS`.
+
+**What we send.**
+- `lab_id`: the lab the student picked.
+- `message`: trimmed, 2000 max (the input box stops there too).
+- `session_id`: our chat session id.
+- `history`: the newest 6 turns, since you only read 6, each at most 4000 characters.
+
+No student name, email or id goes to you.
+
+**What we do with the reply.**
+
+| Field | What the student sees |
+|---|---|
+| `flags.emergency` | Red safety banner; the TA is flagged automatically. |
+| `flags.escalate_to_ta` / `flags.out_of_scope` | "Ask a TA" prompt (for out of scope: "not covered in the lab manual"). |
+| `flags.assessed_question_in_context` | Saved for evals; not shown yet. |
+| `sources` | Saved per message (page, section, type); raw chunk text is never shown. |
+| `request_id` | Kept as the message id, so votes and "solved" can be joined to `query_logs` later. |
+| Any non-200 | "co_TA is having trouble right now. Please ask a lab TA at your bench." Your 503 `detail` is not shown to students. |
+
+**What we don't send, because v0.1 would reject it.** We answer these in the app instead:
+- **"General question" with no lab picked:** we ask the student to pick a lab.
+- **Uploaded labs:** TAs can add their own lab manuals on our side. Their ids look like `custom_…`, so they don't match `^lab_\d+$`. We tell the student the lab isn't connected yet.
+- **Photo questions:** the board-photo analysis button is hidden while v0.1 is text only.
+
+**Requests from Human Interface:**
+
+1. **Lab ids.** Our app has ECE 20007 Lab 1 (Ohm's law) and Lab 2 (Kirchhoff / dividers) as `lab_1` and `lab_2`. Right now only `lab_5` is ingested, so every Lab 1/2 question comes back `out_of_scope`. Can you ingest those two manuals under `lab_1` / `lab_2`, or tell us the ids to use?
+2. **`course_id` before v0.4.** Courses already exist on our side; TAs can set up a course with its own labs. An optional `course_id` (default `ece20007`) now would avoid a breaking `{course_id}/lab_5` rename later.
+3. **Uploaded labs.** A way to send you a TA's manual and get its `lab_id` back, e.g. `POST /v1/labs` with the PDF. Until then those labs can't use the tutor.
+4. **Later (v0.2+):**
+   - optional image input (students pin a photo of their breadboard)
+   - an optional reply-type field (`hint`, `clarifying_question`, `concept_explanation`, `solved`). The UI already has a look for each.
+5. **Feedback.** Agreed on `POST /v1/feedback` keyed by `request_id`. We'll send thumbs up/down and the student's "solved" answer. Streaming: either works for us. Until then the reply appears all at once.
+
 ### Not in v0.1 (proposed for v0.2, needs discussion)
 
 - **Streaming** (`POST /v1/ask/stream`, server-sent events) so long replies appear token by token.
@@ -156,3 +203,4 @@ The service-role key is used server-side only. It must never ship in frontend co
 | Date | Version | Change |
 |---|---|---|
 | 2026-11-03 | 0.1-draft | Initial proposal. |
+| 2026-12-02 | 0.1-draft | Human Interface sign-off on section 1, with notes and requests (lab ids, `course_id`, uploaded labs, images, reply type, feedback). No change to the request or response shape. |
