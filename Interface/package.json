@@ -1,0 +1,52 @@
+{
+  "name": "ai-ta-student-interface",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "vite --mode server",
+    "dev:purdue-test": "vite --mode purdue-test",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "stub": "node server/intelligence-stub.mjs",
+    "stub:stream": "STREAM=1 node server/intelligence-stub.mjs",
+    "server": "node server/student-server.mjs",
+    "server:test-sso": "node server/student-server.mjs --test-sso",
+    "server:test-ta": "node server/student-server.mjs --test-ta",
+    "contract-check": "node scripts/contract-check.mjs",
+    "contract-check:v1": "node scripts/contract-check.mjs --v1",
+    "check": "tsc -b && oxlint && vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.134.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "katex": "^0.18.7",
+    "lucide-react": "^1.43.0",
+    "pdfjs-dist": "^6.3.289",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "tailwindcss": "^4.3.3",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.1.0",
+    "oxlint": "^1.79.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.2",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

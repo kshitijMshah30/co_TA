@@ -1,0 +1,11 @@
+{
+  // GitHub Codespaces setup: Code > Codespaces > Create codespace, and the app opens by itself.
+  "name": "AI Lab TA",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm ci",
+  "postAttachCommand": "npm run dev",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "AI Lab TA", "onAutoForward": "openBrowser" }
+  }
+}

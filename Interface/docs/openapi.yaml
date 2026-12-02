@@ -1,0 +1,209 @@
+openapi: 3.1.0
+info:
+  title: AI Lab TA - Intelligence API (proposed)
+  version: 0.1.0
+  description: |
+    Machine-readable form of the contract in AI_TA_Glasses_Intelligence_Flow_Expanded.pdf
+    (pages 02 and 08), written by the Human Interface sub-team so both sides can validate
+    against the same file. Fields marked "extension" are optional additions the UI already sends
+    or understands; a server may ignore them.
+servers:
+  - url: http://localhost:8000
+    description: local contract stub (npm run stub)
+paths:
+  /api/ai-ta/query:
+    post:
+      summary: Student turn
+      operationId: query
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+            example:
+              session_id: abc123
+              lab_id: lab_1
+              lab_step: ohms_law_sweep
+              question: Why is my DMM reading 0 mA?
+              image_url: data:image/jpeg;base64,/9j/4AAQ...
+              measurements:
+                current: 0 mA
+          multipart/form-data:
+            schema:
+              type: object
+              required: [payload]
+              properties:
+                payload:
+                  type: string
+                  description: JSON-encoded QueryRequest without image_url
+                image:
+                  type: string
+                  format: binary
+                  description: The bench photo (JPEG)
+                session_id: { type: string }
+                lab_id: { type: string }
+                lab_step: { type: string }
+                question: { type: string }
+                measurements:
+                  type: string
+                  description: JSON-encoded object of strings
+      responses:
+        '200':
+          description: Structured guidance for the UI
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+              example:
+                message: Before checking the wiring again, look at which DMM port your red probe is connected to.
+                response_type: hint
+                safety_level: normal
+                needs_ta: false
+                solved: false
+                annotations: []
+            text/event-stream:
+              schema:
+                type: string
+              description: |
+                Optional streaming form. Events:
+                  event: chunk   data: {"text": "..."}      pieces of `message`
+                  event: done    data: <QueryResponse JSON>   once, at the end
+                  event: error   data: {"message": "..."}
+        '422':
+          description: Request failed validation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: { type: string }
+                  errors:
+                    type: array
+                    items: { type: string }
+  /health:
+    get:
+      summary: Liveness and contract version
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  contract: { type: string, example: intelligence }
+                  version: { type: string }
+components:
+  schemas:
+    QueryRequest:
+      type: object
+      required: [session_id, lab_id, question]
+      properties:
+        session_id:
+          type: string
+          description: Lets the backend recover conversation context.
+        lab_id:
+          type: string
+          description: Which knowledge base to search, e.g. lab_1.
+        lab_step:
+          type: string
+          description: Preferred when the UI knows it; otherwise the backend infers it.
+        question:
+          type: string
+          description: The student's raw message, always preserved.
+        image_url:
+          type: string
+          description: Remote URL or data URL of the bench photo.
+        measurements:
+          type: object
+          additionalProperties: { type: string }
+          example: { current: 0 mA, voltage: 2.9 V }
+        student_id: { type: string, description: extension }
+        course_id: { type: string, description: extension }
+        history:
+          type: array
+          description: extension; bounded recent turns, oldest first
+          items:
+            type: object
+            required: [role, content]
+            properties:
+              role: { type: string, enum: [student, ta] }
+              content: { type: string }
+        analysis_request: { type: boolean, description: extension; student pressed "Analyze board" }
+        prior_sessions:
+          type: array
+          description: extension; summaries of earlier sessions, newest first
+          items:
+            type: object
+            properties:
+              session_id: { type: string }
+              lab_id: { type: string }
+              ended_at: { type: string, format: date-time }
+              solved: { type: [boolean, 'null'] }
+              summary: { type: string }
+        client_time: { type: string, format: date-time, description: extension }
+    QueryResponse:
+      type: object
+      required: [message, response_type]
+      properties:
+        message:
+          type: string
+          description: Student-facing text (Markdown allowed).
+        response_type:
+          type: string
+          enum: [hint, clarifying_question, concept_explanation, safety_warning, escalate_to_ta, solved]
+        safety_level:
+          type: string
+          enum: [normal, caution, danger]
+          default: normal
+        needs_ta:
+          type: boolean
+          default: false
+          description: Show an "Ask a TA" action. Must be true for safety_warning.
+        solved:
+          type: boolean
+          default: false
+        annotations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Annotation'
+        follow_up_questions:
+          type: array
+          items: { type: string }
+          description: extension; rendered as the "check yourself" list
+        cited_concepts:
+          type: array
+          items: { type: string }
+          description: extension; concept chips
+        response_id: { type: string, description: extension; id for eval joins }
+        image_size:
+          type: object
+          description: extension; only needed when annotation boxes are in pixels
+          properties:
+            width: { type: integer }
+            height: { type: integer }
+    Annotation:
+      type: object
+      description: |
+        Recommended form. The UI also accepts bbox:[x,y,w,h], bbox:[x1,y1,x2,y2] with format:"xyxy",
+        flat x/y/w/h, x1/y1/x2/y2 and x_min/y_min/x_max/y_max, normalized or in pixels.
+      required: [box]
+      properties:
+        id: { type: string }
+        label: { type: string, example: Top power rail }
+        kind:
+          type: string
+          enum: [part, issue, check]
+          description: part = identified component, issue = suspected fault, check = measurement to take
+        box:
+          type: object
+          required: [x, y, w, h]
+          description: Normalized 0..1, origin top-left.
+          properties:
+            x: { type: number, minimum: 0, maximum: 1 }
+            y: { type: number, minimum: 0, maximum: 1 }
+            w: { type: number, minimum: 0, maximum: 1 }
+            h: { type: number, minimum: 0, maximum: 1 }
+        note: { type: string }
