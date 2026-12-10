@@ -1,0 +1,16 @@
+{
+  // GitHub Codespaces for the whole co_TA repo: Code > Codespaces > Create codespace.
+  // Installs and starts the Human Interface app (Interface/) and opens it in a browser tab.
+  // Python is included so the Intelligence code (Intelligence/) can also be run in the same codespace.
+  "name": "co_TA",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+  "postCreateCommand": "cd Interface && npm ci",
+  "postAttachCommand": "cd Interface && npm run dev",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "AI Lab TA (Interface)", "onAutoForward": "openBrowser" }
+  }
+}

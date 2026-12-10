@@ -3,8 +3,8 @@
 > **Human Interface team folder in co_TA.** Copy of the team's development repo at commit `cd42396`
 > (2026-12-02). Run it from this folder: `cd Interface && npm ci && npm run dev`, then open
 > http://localhost:5173 (mock engine, no backend needed). To talk to the Intelligence API, see
-> `docs/INTEGRATION.md` section 0. The Codespaces button below only works when this app is the repo
-> root; in co_TA, open a codespace and run the commands above from `Interface/`.
+> `docs/INTEGRATION.md` section 0. In co_TA, **Code > Codespaces > Create codespace** starts this app
+> by itself (config in the repo root `.devcontainer/`); for the live path, run the commands from `Interface/`.
 
 Student-facing chat client for the VIP AI Lab Teaching Assistant (Human Interface vertical).
 Guides laboratory troubleshooting through Socratic dialogue instead of giving answers.
