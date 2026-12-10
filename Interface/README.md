@@ -1,10 +1,39 @@
 # AI Lab TA · Student Interface
 
 > **Human Interface team folder in co_TA.** Copy of the team's development repo at commit `cd42396`
-> (2026-12-02). Run it from this folder: `cd Interface && npm ci && npm run dev`, then open
-> http://localhost:5173 (mock engine, no backend needed). To talk to the Intelligence API, see
-> `docs/INTEGRATION.md` section 0. In co_TA, **Code > Codespaces > Create codespace** starts this app
-> by itself (config in the repo root `.devcontainer/`); for the live path, run the commands from `Interface/`.
+> (2026-12-02), plus `npm run live` and the co_TA Codespaces setup.
+
+## Try it in your browser (co_TA teammates start here)
+
+**[Open in Codespaces](https://codespaces.new/kshitijMshah30/co_TA?quickstart=1)** (or on GitHub:
+**Code > Codespaces > Create codespace on main**). Uses your own free GitHub Codespaces hours.
+
+1. **First start takes about 5-10 minutes** while it installs. Later starts take seconds.
+2. If VS Code asks **"Do you trust the authors of the files in this folder?"**, click
+   **Trust Folder & Continue**. Nothing runs until you do.
+3. The app opens in a new tab by itself, already in **live mode**: Intelligence stub + student
+   server + website, all started by `npm run live`. If no tab opens (pop-up blocked), open the
+   **Ports** tab at the bottom and click the globe icon next to **5173 · AI Lab TA (Interface)**.
+4. **Create an account:** any `@purdue.edu` email, the **class password** (ask the Human Interface
+   team), and a password of your own (8+ characters).
+5. **It works if** the top-right badge says **`live · intelligence`** and a question gets a hint
+   back. The terminal shows `[stub] [stub v1] lab=lab_1 ...` for every question.
+
+**Demo only (in-browser mock, no servers):** in the terminal press **Ctrl+C**, then run
+`cd Interface && npm run dev` (the terminal may already be in `Interface/`).
+
+**Restart live mode** (after Ctrl+C, or if it stopped): `cd Interface && npm run live`.
+Reopening a stopped codespace from github.com/codespaces starts it again automatically.
+If it says a port is already in use, live mode is already running: just open port 5173.
+
+**Connect the real Intelligence API instead of the stub:**
+`INTELLIGENCE_URL=http://<host>:8000 INTELLIGENCE_TOKEN=<token> npm run live`.
+
+**When you're done:** github.com/codespaces > **...** > **Stop codespace** (it also stops after
+about 30 idle minutes). Accounts and chats live in that codespace only.
+
+**On your own computer instead** (Node 22+): `cd Interface && npm ci && npm run live`, then open
+http://localhost:5173. `npm run dev` for the mock only.
 
 Student-facing chat client for the VIP AI Lab Teaching Assistant (Human Interface vertical).
 Guides laboratory troubleshooting through Socratic dialogue instead of giving answers.
@@ -13,12 +42,13 @@ teams finish the backend.
 
 ## Run it
 
-No install needed: **Code > Codespaces > Create codespace** on GitHub sets everything up and opens the app
-(see `.devcontainer/devcontainer.json`). Locally:
+In co_TA, Codespaces runs everything for you (see **Try it in your browser** above; config in the repo
+root `.devcontainer/`). Locally:
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173, mock engine on
+npm run live       # whole live path in one terminal: stub :8000 + student server :8001 + website :5173
 npm run build      # type-check + production bundle in dist/
 npm run preview    # serve dist/
 npm test           # 168 tests: adapter, auth, accounts, sign-in providers, student server + database, courses, storage, isolation, catalog, lab upload + manual reading + real HTTP runs against the contract stub
@@ -48,7 +78,8 @@ npm run check      # tsc + oxlint + tests
 | `VITE_COURSE_STORE` | `browser` with local sign-in, else `server` | Where TA course setups (tools, labs, class passwords) live. See **`docs/COURSES.md`**. |
 | `VITE_BOARD_AI` | `false` | `true` adds the paid "let the AI read the pinout" upload to Course setup → Microcontroller (needs `ANTHROPIC_API_KEY` on the server). Pasting a pin table is free. See **`docs/BOARDS.md`**. |
 
-To run the whole live path locally: `npm run stub` in one terminal, then
+To run the whole live path in one command: `npm run live` (stub, student server with the relay, and
+the website in server mode; Ctrl+C stops all three). By hand instead: `npm run stub` in one terminal, then
 `VITE_USE_MOCK=false npm run dev` in another. The top-bar badge switches to `live · intelligence`.
 Through the relay instead: `INTELLIGENCE_URL=http://localhost:8000 npm run server` plus
 `VITE_USE_MOCK=false npm run dev:server` (docs/INTEGRATION.md section 0).

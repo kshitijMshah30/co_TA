@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:server": "vite --mode server",
+    "live": "node scripts/live.mjs",
     "dev:purdue-test": "vite --mode purdue-test",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

@@ -1,16 +1,21 @@
 {
-  // GitHub Codespaces for the whole co_TA repo: Code > Codespaces > Create codespace.
-  // Installs and starts the Human Interface app (Interface/) and opens it in a browser tab.
-  // Python is included so the Intelligence code (Intelligence/) can also be run in the same codespace.
+  // GitHub Codespaces for the whole co_TA repo: Code > Codespaces > Create codespace
+  // (or the "Open in Codespaces" link in Interface/README.md).
+  // Installs the Human Interface app (Interface/) and starts its LIVE path with `npm run live`:
+  // Intelligence stub :8000 + student server :8001 + website :5173, which opens in a browser tab.
+  // For the in-browser mock only, stop it (Ctrl+C) and run `cd Interface && npm run dev`.
+  // Python (Debian's, quick to install) is included so the Intelligence code can run here too.
   "name": "co_TA",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "features": {
-    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+    "ghcr.io/devcontainers/features/python:1": { "version": "os-provided", "installTools": false }
   },
   "postCreateCommand": "cd Interface && npm ci",
-  "postAttachCommand": "cd Interface && npm run dev",
+  "postAttachCommand": "cd Interface && npm run live",
   "forwardPorts": [5173],
   "portsAttributes": {
-    "5173": { "label": "AI Lab TA (Interface)", "onAutoForward": "openBrowser" }
+    "5173": { "label": "AI Lab TA (Interface)", "onAutoForward": "openBrowser" },
+    "8000": { "label": "Intelligence stub", "onAutoForward": "silent" },
+    "8001": { "label": "Student server", "onAutoForward": "silent" }
   }
 }
