@@ -1,0 +1,708 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+4fdf77b940.nv26.08 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:220: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[10/08/2026-22:02:09] [TRT-LLM] [I] [llmapi] Using LLM with PyTorch backend
+[10/08/2026-22:02:09] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+[10/08/2026-22:02:13] [TRT-LLM] [W] [llmapi] Failed to load hf generation config from /scratch/rowdy/<purdue-user>/models/qwen3.5-9b, encountered error: /scratch/rowdy/<purdue-user>/models/qwen3.5-9b does not appear to have a file named generation_config.json. Checkout 'https://huggingface.co//scratch/rowdy/<purdue-user>/models/qwen3.5-9b/tree/main' for available files.
+`torch_dtype` is deprecated! Use `dtype` instead!
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[10/08/2026-22:02:16] [TRT-LLM] [W] [executor] Orchestrator is creating IPC executor
+[10/08/2026-22:02:16] [TRT-LLM] [I] [executor] [startup][pid=424200] executor_proxy: start
+[10/08/2026-22:02:16] [TRT-LLM] [I] [_startup] [startup][pid=424200] mpi_session_setup: start
+[10/08/2026-22:02:16] [TRT-LLM] [I] [_startup] [startup][pid=424200] mpi_session_setup: done, total=0.000s, unattributed=0.000s | 
+[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+[0m[10/08/2026-22:02:16] [TRT-LLM] [I] [executor] Generating a new HMAC key for server proxy_request_queue
+[10/08/2026-22:02:16] [TRT-LLM] [I] [executor] Generating a new HMAC key for server proxy_result_queue
+[10/08/2026-22:02:16] [TRT-LLM] [I] [executor] Generating a new HMAC key for server worker_init_status_queue
+[10/08/2026-22:02:16] [TRT-LLM] [I] [executor] [startup][pid=424200] executor_proxy/pre_worker_setup: done in 0.009s (includes mpi_session_setup)
+[10/08/2026-22:02:16] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready: start
+[10/08/2026-22:02:16] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready/worker_submit: start
+[10/08/2026-22:02:16] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready/worker_submit: done in 0.005s
+[10/08/2026-22:02:16] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready/worker_initialization_wait: start
+/bin/dash: 1: srun: not found
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+4fdf77b940.nv26.08 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:220: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[TRT-LLM] [I] [runtime][RANK 0] Refreshed the MPI local session
+[10/08/2026-22:02:37] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-22:02:38] [TRT-LLM] [I] [llmapi] Worker process 424923 CPU affinity set to [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] for optimal NUMA-aware scheduling (50/50 threads).
+[10/08/2026-22:02:39] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation: start
+`torch_dtype` is deprecated! Use `dtype` instead!
+[10/08/2026-22:02:39] [TRT-LLM] [I] [_torch] Applied model defaults for Qwen3_5VLModel: {'kv_cache_config': {'enable_block_reuse': False}}
+[10/08/2026-22:02:39] [TRT-LLM] [I] [_torch] Resolved use_kv_cache_manager_v2='auto' to True for Qwen3_5VLModel
+[10/08/2026-22:02:39] [TRT-LLM] [I] [_torch] ATTENTION RUNTIME FEATURES:  AttentionRuntimeFeatures(chunked_prefill=False, cache_reuse=False, has_speculative_draft_tokens=False, chunk_size=16384, chunked_prefill_buffer_batch_size=4)
+[10/08/2026-22:02:39] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/configuration_and_distributed_init: done in 0.285s
+[10/08/2026-22:02:39] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/model: start
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[10/08/2026-22:02:44] [TRT-LLM] [I] [_torch] Validating KV Cache config against kv_cache_dtype="auto"
+[10/08/2026-22:02:44] [TRT-LLM] [I] [_torch] KV cache quantization set to "auto". Using checkpoint KV quantization.
+[10/08/2026-22:02:44] [TRT-LLM] [I] [_torch] GDN MTP replay is requested; set TRTLLM_USE_GDN_REPLAY=0 to disable it
+[10/08/2026-22:02:44] [TRT-LLM] [I] [_torch] using attn output gate!
+[10/08/2026-22:02:45] [TRT-LLM] [I] [_torch] Use 17.53 GB for model weights.
+[10/08/2026-22:02:45] [TRT-LLM] [I] [_torch] Rank-striped checkpoint read-ahead activated: local_rank=0, local_size=1, workers=16, assigned_bytes=19306310880, checkpoint_bytes=19306310880.
+Mapping safetensors weights in parallel:   0%|          | 0/4 [00:00<?, ?it/s][10/08/2026-22:02:45] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00001-of-00004.safetensors
+[10/08/2026-22:02:45] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00002-of-00004.safetensors
+[10/08/2026-22:02:45] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00003-of-00004.safetensors
+[10/08/2026-22:02:45] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00004-of-00004.safetensors
+Mapping safetensors weights in parallel:  25%|██▌       | 1/4 [00:00<00:00,  3.73it/s]Mapping safetensors weights in parallel:  50%|█████     | 2/4 [00:00<00:00,  2.48it/s]Mapping safetensors weights in parallel:  75%|███████▌  | 3/4 [00:00<00:00,  3.12it/s]Mapping safetensors weights in parallel: 100%|██████████| 4/4 [00:02<00:00,  1.37it/s]Mapping safetensors weights in parallel: 100%|██████████| 4/4 [00:02<00:00,  1.71it/s]
+[10/08/2026-22:02:47] [TRT-LLM] [I] [_torch] Renamed weights with params_map: {'(.*?)attn.proj.(.*)': '\\1attn.o_proj.\\2', '(.*?)mlp.linear_fc1.(.*)': '\\1mlp.up_proj.\\2', '(.*?)mlp.linear_fc2.(.*)': '\\1mlp.down_proj.\\2'}
+Loading weights concurrently:   0%|          | 0/581 [00:00<?, ?it/s][10/08/2026-22:02:47] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer from cpu to cuda on integrated GPU to conserve shared memory.
+Loading weights concurrently:   0%|          | 1/581 [00:00<02:01,  4.79it/s]Loading weights concurrently:  11%|█         | 65/581 [00:00<00:03, 161.21it/s]Loading weights concurrently:  14%|█▍        | 82/581 [00:00<00:03, 151.16it/s]Loading weights concurrently:  17%|█▋        | 97/581 [00:00<00:04, 105.75it/s]Loading weights concurrently:  19%|█▊        | 108/581 [00:01<00:06, 74.36it/s]Loading weights concurrently:  21%|██▏       | 124/581 [00:01<00:05, 79.05it/s]Loading weights concurrently:  23%|██▎       | 133/581 [00:01<00:07, 60.43it/s]Loading weights concurrently:  26%|██▋       | 153/581 [00:01<00:05, 77.62it/s]Loading weights concurrently:  30%|███       | 177/581 [00:01<00:04, 89.92it/s]Loading weights concurrently:  34%|███▍      | 198/581 [00:02<00:03, 96.25it/s]Loading weights concurrently:  36%|███▌      | 209/581 [00:02<00:04, 85.35it/s]Loading weights concurrently:  38%|███▊      | 218/581 [00:02<00:06, 59.16it/s]Loading weights concurrently:  39%|███▉      | 226/581 [00:02<00:06, 57.27it/s]Loading weights concurrently:  55%|█████▌    | 322/581 [00:02<00:01, 198.82it/s]Loading weights concurrently:  68%|██████▊   | 397/581 [00:03<00:00, 288.92it/s]Loading weights concurrently: 100%|██████████| 581/581 [00:03<00:00, 181.06it/s]
+[10/08/2026-22:02:51] [TRT-LLM] [I] [_torch] Renamed weights with params_map: {'^model\\.language_model\\.(.*)$': 'model.\\1'}
+[10/08/2026-22:02:51] [TRT-LLM] [I] [_torch] Serial load modules: []
+Loading weights serially: 0it [00:00, ?it/s]Loading weights serially: 0it [00:00, ?it/s]
+Loading weights concurrently:   0%|          | 0/688 [00:00<?, ?it/s]Loading weights concurrently:   0%|          | 1/688 [00:00<03:01,  3.79it/s]Loading weights concurrently:  12%|█▏        | 85/688 [00:00<00:02, 279.69it/s]Loading weights concurrently:  24%|██▍       | 165/688 [00:00<00:01, 441.57it/s]Loading weights concurrently:  38%|███▊      | 262/688 [00:00<00:00, 601.61it/s]Loading weights concurrently:  50%|█████     | 346/688 [00:00<00:00, 671.45it/s]Loading weights concurrently:  61%|██████▏   | 423/688 [00:00<00:00, 661.26it/s]Loading weights concurrently:  75%|███████▌  | 518/688 [00:00<00:00, 717.36it/s]Loading weights concurrently:  89%|████████▉ | 615/688 [00:01<00:00, 764.91it/s]Loading weights concurrently: 100%|██████████| 688/688 [00:01<00:00, 483.64it/s]
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] Checkpoint I/O policy: requested=auto, selected=rank_striped_read_ahead, activated=True, effective=rank_striped_read_ahead, fallback_reason=none.
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] Model loading metrics for rank 0: checkpoint_preparation_seconds=2.3536, weight_population_seconds=5.2489, checkpoint_finalization_seconds=0.0013, post_load_processing_seconds=0.0602, total_model_loading_seconds=8.8839
+[10/08/2026-22:02:53] [TRT-LLM] [W] [_torch] encoder_max_num_tokens=16384 is smaller than the model's largest profiled atomic multimodal item (65536); using 65536 as the effective encoder runtime budget.
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] Multimodal encoder token budget: configured=None, base=16384, effective=65536, model_atomic_max=65536, attention_capacity={'attention': 16384}.
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/model: done in 13.882s
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/sampler: start
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] Using Sampler: TorchSampler
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/sampler: done in 0.355s
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] [create_py_executor] Created execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x3fb40440>
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] Selected hybrid KV cache manager: MambaHybridCacheManagerV2
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] Memory used at after loading weights (inside torch) in memory usage profiling: 17.67 GiB
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] Memory used at after loading weights (outside torch) in memory usage profiling: 35.12 GiB
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_kv_cache_allocation: start
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] GDN replay kernel requires speculative decoding; using non-replay path
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] GDN replay state update: DISABLED
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] [KVCacheManager] execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x3fb40440>
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] max_gpu_total_bytes is provided. New quota is 31.90501098614186GiB
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] max_tokens 33792 is provided. Allowed quota from max_tokens is 1.5245939558371902GiB. New quota is 1.5245939558371902GiB
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] KV cache manager v2 device quota set to 1.5245939558371902GiB
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] KV cache manager v2 auto host tier sizing: 1 co-located rank(s) on this node, available host memory 70.90GiB
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] KV cache manager v2 host cache quota set to 1.52GiB
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] KVCacheManagerV2: IndexMapper capacity=33 (max_num_sequences=16, is_disagg=False, disable_overlap_scheduler=False, pp_size=1, num_reserved_index_slots=1, max_beam_width=1)
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] MambaHybridCacheManagerV2 role-to-pool/lifecycle mapping:
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] role=ssm_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] role=conv_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] role=key, pool_group_id=0, layer_group_id=1
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_torch] role=value, pool_group_id=0, layer_group_id=1
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_kv_cache_allocation: done in 0.222s
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/spec_resource_manager: start
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/spec_resource_manager: done in 0.000s
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/drafter: start
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/drafter: done in 0.000s
+[10/08/2026-22:02:53] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_executor_creation: start
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] max_seq_len=16384, max_num_requests=16, max_num_tokens=16384, max_batch_size=16
+[10/08/2026-22:02:54] [TRT-LLM] [W] [_torch] KVCacheV2Scheduler only supports MAX_UTILIZATION for now, got GUARANTEED_NO_EVICT, setting to MAX_UTILIZATION
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] KVCacheV2Scheduler: tokens_per_block=32, max_num_tokens=16384, max_batch_size=16, draft_mgr=None, cross_mgr=None, enable_prefix_aware_scheduling=True, prefix_skip_enabled=False, enable_recompute_pause=True
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] cache_transceiver is disabled
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] [PyExecutor] execution_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x3fb40440>; encoder_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x3f4f72d0>.
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_startup] [startup][pid=424923] pre_warmup_rank_barrier: start
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_startup] [startup][pid=424923] pre_warmup_rank_barrier: done, total=0.000s, unattributed=0.000s | 
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] sampling_module_prewarm: start
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] sampling_module_prewarm: done in 0.2s
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] cute_dsl_indexer_q: start
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] cute_dsl_indexer_q: done in 0.1s
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] attention_jit: start
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] Running TRTLLM-Gen FMHA JIT warmup
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=1: start
+[10/08/2026-22:02:54] [TRT-LLM] [I] [_torch] PDL enabled
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 50798592 bytes
+[10/08/2026-22:03:05] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=1: done in 11.5s
+[10/08/2026-22:03:05] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] attention_jit: done in 11.5s
+[10/08/2026-22:03:05] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] autotuner: start
+[10/08/2026-22:03:05] [TRT-LLM] [I] [_torch] Running autotuner warmup (TRT-LLM=True, native MXFP8=False, FlashInfer MXFP8=False)...
+[10/08/2026-22:03:05] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-22:03:05] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=16384, num_gen_requests=0: start
+[10/08/2026-22:03:16] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=16384, num_gen_requests=0: done in 11.0s
+[10/08/2026-22:03:16] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=1, num_gen_requests=1: start
+[10/08/2026-22:03:17] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=1, num_gen_requests=1: done in 0.1s
+[10/08/2026-22:03:17] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-22:03:17] [TRT-LLM] [I] [_torch] [Autotuner] Cache size after warmup is 0
+[10/08/2026-22:03:17] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] autotuner: done in 11.1s
+[10/08/2026-22:03:17] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] mamba_hybrid: start
+[10/08/2026-22:03:17] [TRT-LLM] [I] [_torch] Running Mamba hybrid warmup (multi-seq + HAS_INITSTATES=True)...
+[10/08/2026-22:03:17] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-22:03:18] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-22:03:18] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] mamba_hybrid: done in 1.9s
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] cuda_graph_capture: start
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Running CUDA graph warmup for 16 batch sizes.
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=16, draft_len=0, max_seq_len=16384
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 51298304 bytes
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:19] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Running CUDA graph capture for 16 batch sizes.
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=16, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:20] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:21] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:21] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:21] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:21] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:21] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:21] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:22] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:22] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:22] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:22] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:22] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:22] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] cuda_graph_capture: done in 4.0s
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] dsa_prewarm: start
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] dsa_prewarm: done in 0.0s
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] preallocate_padding_dummies: start
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] preallocate_padding_dummies: done in 0.0s
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] summary: total=29.1s | sampling_module_prewarm=0.2s (1%), cute_dsl_indexer_q=0.1s (0%), attention_jit=11.5s (40%), autotuner=11.1s (38%), mamba_hybrid=1.9s (7%), cuda_graph_capture=4.0s (14%), dsa_prewarm=0.0s (0%), preallocate_padding_dummies=0.0s (0%)
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] global_steady_clock_offset at each rank: [0.0]
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] Setting global_steady_clock_offset: 0.0 seconds for rank 0
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_executor_creation: done in 29.788s
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/memory_profiling_and_capacity: start
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] Memory used after loading model weights (inside torch) in memory usage profiling: 17.92 GiB
+[10/08/2026-22:03:23] [TRT-LLM] [I] [_torch] Memory used after loading model weights (outside torch) in memory usage profiling: 43.91 GiB
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 34276352 bytes
+[10/08/2026-22:03:31] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:03:31] [TRT-LLM] [W] [_torch] Resource manager ResourceManagerType.KV_CACHE_MANAGER does not provide a per-request KV block budget
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_torch] Memory dynamically allocated during inference (inside torch) in memory usage profiling: 2.35 GiB
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_torch] Memory used outside torch (e.g., NCCL and CUDA graphs) in memory usage profiling: 47.30 GiB
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_torch] Reserving 0.25 GiB for multimodal encoder memory not materialized by the profiling run.
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_torch] Peak memory during memory usage profiling (torch + non-torch): 67.83 GiB, available KV cache memory when calculating max tokens: 25.86 GiB, fraction is set 0.45, kv size per token is 32768 bytes/token + 447873024 bytes fixed cost. device total memory 123.76 GiB, temporary kv cache memory during profiling 1.53 GiB
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_torch] Estimated max memory in KV cache : 25.86 GiB
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/memory_profiling_and_capacity: done in 22.148s
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_resource_teardown: start
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_kv_cache_teardown: start
+[10/08/2026-22:03:45] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_kv_cache_teardown: done in 0.000s
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/profiling_resource_teardown: done in 0.413s
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/final_kv_cache_allocation: start
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_torch] GDN replay kernel requires speculative decoding; using non-replay path
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_torch] GDN replay state update: DISABLED
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_torch] [KVCacheManager] execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x3fb40440>
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_torch] max_gpu_total_bytes is provided. New quota is 25.857753180898726GiB
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_torch] KV cache manager v2 device quota set to 25.857753180898726GiB
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_torch] KV cache manager v2 auto host tier sizing: 1 co-located rank(s) on this node, available host memory 62.19GiB
+[10/08/2026-22:03:46] [TRT-LLM] [I] [_torch] KV cache manager v2 host cache quota set to 18.17GiB
+[10/08/2026-22:03:46] [TRT-LLM] [W] [_torch] 'kv_cache_config.avg_seq_len' is not set for a hybrid Mamba model using KV cache manager V2. Falling back to max_seq_len / 2=8192 for cache-pool sizing. Set 'kv_cache_config.avg_seq_len' in the YAML configuration to the workload's average total sequence length for an accurate KV/SSM pool ratio.
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] KVCacheManagerV2: IndexMapper capacity=33 (max_num_sequences=16, is_disagg=False, disable_overlap_scheduler=False, pp_size=1, num_reserved_index_slots=1, max_beam_width=1)
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] MambaHybridCacheManagerV2 role-to-pool/lifecycle mapping:
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] role=ssm_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] role=conv_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] role=key, pool_group_id=0, layer_group_id=1
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] role=value, pool_group_id=0, layer_group_id=1
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/final_kv_cache_allocation: done in 1.388s
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/final_executor_creation: start
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] max_seq_len=16384, max_num_requests=16, max_num_tokens=16384, max_batch_size=16
+[10/08/2026-22:03:47] [TRT-LLM] [W] [_torch] KVCacheV2Scheduler only supports MAX_UTILIZATION for now, got GUARANTEED_NO_EVICT, setting to MAX_UTILIZATION
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] KVCacheV2Scheduler: tokens_per_block=32, max_num_tokens=16384, max_batch_size=16, draft_mgr=None, cross_mgr=None, enable_prefix_aware_scheduling=True, prefix_skip_enabled=False, enable_recompute_pause=True
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] cache_transceiver is disabled
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] [PyExecutor] execution_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x3fb40440>; encoder_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x41a24df0>.
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_startup] [startup][pid=424923] pre_warmup_rank_barrier: start
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_startup] [startup][pid=424923] pre_warmup_rank_barrier: done, total=0.000s, unattributed=0.000s | 
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] sampling_module_prewarm: start
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] sampling_module_prewarm: done in 0.0s
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] cute_dsl_indexer_q: start
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] cute_dsl_indexer_q: done in 0.0s
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] attention_jit: start
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] Running TRTLLM-Gen FMHA JIT warmup
+[10/08/2026-22:03:47] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] attention shape num_tokens=1, num_gen_requests=1: start
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 50798592 bytes
+[10/08/2026-22:03:48] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] attention shape num_tokens=1, num_gen_requests=1: done in 0.1s
+[10/08/2026-22:03:48] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] attention_jit: done in 0.1s
+[10/08/2026-22:03:48] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] autotuner: start
+[10/08/2026-22:03:48] [TRT-LLM] [I] [_torch] Running autotuner warmup (TRT-LLM=True, native MXFP8=False, FlashInfer MXFP8=False)...
+[10/08/2026-22:03:48] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-22:03:48] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=16384, num_gen_requests=0: start
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=16384, num_gen_requests=0: done in 3.6s
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=1, num_gen_requests=1: start
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=1, num_gen_requests=1: done in 0.1s
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [Autotuner] Cache size after warmup is 0
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] autotuner: done in 3.7s
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] mamba_hybrid: start
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] Running Mamba hybrid warmup (multi-seq + HAS_INITSTATES=True)...
+[10/08/2026-22:03:51] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-22:03:53] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-22:03:53] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] mamba_hybrid: done in 1.9s
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] cuda_graph_capture: start
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Running CUDA graph warmup for 16 batch sizes.
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=16, draft_len=0, max_seq_len=16384
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 51298304 bytes
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:54] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Running CUDA graph capture for 16 batch sizes.
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=16, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:55] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:56] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:56] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:56] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:56] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:56] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:56] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] cuda_graph_capture: done in 4.0s
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] dsa_prewarm: start
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] dsa_prewarm: done in 0.0s
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] preallocate_padding_dummies: start
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] preallocate_padding_dummies: done in 0.0s
+[10/08/2026-22:03:57] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=final_executor][pass=2] summary: total=10.1s | sampling_module_prewarm=0.0s (0%), cute_dsl_indexer_q=0.0s (0%), attention_jit=0.1s (1%), autotuner=3.7s (37%), mamba_hybrid=1.9s (19%), cuda_graph_capture=4.0s (39%), dsa_prewarm=0.0s (0%), preallocate_padding_dummies=0.0s (0%)
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] global_steady_clock_offset already set (0:00:00); skipping recalibration for rank 0
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/final_executor_creation: done in 15.965s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] Setting PyTorch memory fraction to 0.3631179204132267 (44.94091796875 GiB)
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] LLM Args:
+model='/scratch/rowdy/<purdue-user>/models/qwen3.5-9b' tokenizer=None tokenizer_mode='auto' custom_tokenizer=None post_processor_hook=None skip_tokenizer_init=False trust_remote_code=False tensor_parallel_size=1 dtype='auto' revision=None tokenizer_revision=None model_kwargs=None pipeline_parallel_size=1 context_parallel_size=1 gpus_per_node=1 moe_cluster_parallel_size=-1 moe_tensor_parallel_size=-1 moe_expert_parallel_size=-1 enable_attention_dp=False enable_lm_head_tp_in_adp=False pp_partition=None cp_config=None load_format=<LoadFormat.AUTO: 0> enable_lora=False lora_config=None kv_cache_config=KvCacheConfig(enable_block_reuse=False, max_tokens=None, max_attention_window=None, sink_token_length=None, free_gpu_memory_fraction=0.45, host_cache_size=None, disk_cache_size=None, disk_cache_path=None, cross_kv_cache_fraction=None, secondary_offload_min_priority=None, event_buffer_max_size=0, attention_dp_events_gather_period_ms=5, kv_events_config=None, enable_partial_reuse=True, copy_on_partial_reuse=True, use_uvm=False, max_gpu_total_bytes=27764551065, iteration_stats_interval=1, dtype='auto', mamba_ssm_cache_dtype='auto', mamba_ssm_stochastic_rounding=False, mamba_ssm_philox_rounds=10, tokens_per_block=32, mamba_state_cache_interval=None, mamba_state_config=MambaStateConfig(periodic_snapshot_interval=0, additional_snapshot_offsets_from_start=[], additional_snapshot_offsets_from_end=[], enable_branch_snapshot=False), use_kv_cache_manager_v2=True, enable_swa_scratch_reuse=False, kv_cache_event_hash_algo='auto', max_util_for_resume=0.95, enable_kv_pool_rebalance=False, disk_prefetch_num_reqs=0, fp8_context_mla_kv_len_cap=None, pool_ratio=None, avg_seq_len=None, block_reuse_config=BlockReuseConfig(policy='all_reusable', max_num_turns=1)) enable_chunked_prefill=False guided_decoding_backend=None batched_logits_processor=None iter_stats_max_iterations=None request_stats_max_iterations=None peft_cache_config=None scheduler_config=SchedulerConfig(capacity_scheduler_policy=<CapacitySchedulerPolicy.GUARANTEED_NO_EVICT: 'GUARANTEED_NO_EVICT'>, context_chunking_policy=None, dynamic_batch_config=None, waiting_queue_policy=<WaitingQueuePolicy.FCFS: 'fcfs'>, use_python_scheduler=False, enable_prefix_aware_scheduling=True) cache_transceiver_config=None sparse_attention_config=None kv_cache_compression_config=None speculative_config=None max_batch_size=16 max_input_len=1024 max_seq_len=16384 max_beam_width=1 max_num_tokens=16384 gather_generation_logits=False num_postprocess_workers=0 postprocess_tokenizer_dir='/scratch/rowdy/<purdue-user>/models/qwen3.5-9b' num_serve_frontends=1 reasoning_parser=None decoding_config=None mpi_session=None otlp_traces_endpoint=None backend='pytorch' return_perf_metrics=False perf_metrics_output_dir=None perf_metrics_max_requests=0 prometheus_metrics_config=None enable_energy_metrics=False orchestrator_type=None env_overrides=None telemetry_config=TelemetryConfig(disabled=True, usage_context=<UsageContext.CLI_SERVE: 'cli_serve'>) generation_config='trtllm' garbage_collection_gen0_threshold=20000 cuda_graph_config=DecodeCudaGraphConfig(batch_sizes=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 64, 128], max_batch_size=128, enable_padding=False, mode='decode') encoder_cuda_graph_config=None enable_encoder_decoder_mixed_cuda_graph=True multimodal_config=MultimodalConfig(encoder_cuda_graph=None, encoder_side_stream_max_ahead=0, encoder_cache_max_bytes=134217728, encoder_scheduling_policy=<MultimodalEncoderSchedulingPolicy.DEFAULT: 'DEFAULT'>, video_pruning_rate=None) attention_dp_config=None disable_overlap_scheduler=False enable_return_routed_experts=False moe_config=MoeConfig(backend='AUTO', max_num_tokens=None, load_balancer=None, disable_finalize_fusion=False, use_low_precision_moe_combine=False) nvfp4_gemm_config=Nvfp4GemmConfig(allowed_backends=['cutlass', 'cublaslt', 'cuda_core']) dwdp_config=None encoder_max_batch_size=None encoder_max_num_tokens=None attn_backend='TRTLLM' enable_mla_skip_correction=False mla_skip_correction_threshold=8.0 sampler_force_async_worker=False enable_in_graph_sampling=False enable_speculative_beam_history_d2h=False enable_early_first_token_response=False enable_low_latency_host_dispatch=False enable_iter_perf_stats=False enable_tokenization_cache=False enable_iter_req_stats=False print_iter_log=False batch_wait_timeout_ms=0.0 batch_wait_timeout_iters=0 batch_wait_max_tokens_ratio=0.0 torch_compile_config=None prefill_cuda_graph_backend=<PrefillCudaGraphBackend.DISABLED: 'disabled'> prefill_capture_num_tokens=None enable_autotuner=True use_fine_grained_sync=False enable_layerwise_nvtx_marker=False enable_min_latency=False stream_interval=1 force_dynamic_quantization=False allreduce_strategy='AUTO' checkpoint_loader=None checkpoint_format='HF' checkpoint_io_policy='auto' mx_config=ModelExpressConfig(server_url=None, server_query_timeout_s=None, preshard_strategy='per_module') gms_config=GmsConfig(socket_path=None, mode='auto', tag='weights') kv_connector_config=None mm_encoder_only=False disable_mm_encoder=False encode_only=False ray_worker_extension_cls=None ray_placement_config=None ray_worker_nsight_options=None sleep_config=None reorder_policy_config=None enable_resource_governor=False use_cute_dsl_blockscaling_mm=False use_cute_dsl_blockscaling_bmm=False use_cute_dsl_bf16_bmm=False use_cute_dsl_bf16_gemm=False max_stats_len=1000 layer_wise_benchmarks_config=LayerwiseBenchmarksConfig(calibration_mode='NONE', calibration_file_path=None, calibration_layer_indices=None)
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/executor_start_worker: start
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/executor_start_worker: done in 0.001s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation: done, total=84.459s, unattributed=0.013s | configuration_and_distributed_init=0.285s, model=13.882s, sampler=0.355s, profiling_kv_cache_allocation=0.222s, spec_resource_manager=0.000s, drafter=0.000s, profiling_executor_creation=29.788s, memory_profiling_and_capacity=22.148s, profiling_resource_teardown=0.413s, final_kv_cache_allocation=1.388s, final_executor_creation=15.965s, executor_start_worker=0.001s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] RPCServer is bound to ipc:///tmp/rpc_test_90164180-d340-4eba-803e-42f902948817
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] RPC Server started and listening on ipc:///tmp/rpc_test_90164180-d340-4eba-803e-42f902948817
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] RPC Server has started.
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready/worker_initialization_wait: done in 106.752s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready: done, total=106.757s, unattributed=0.000s | worker_submit=0.005s, worker_initialization_wait=106.752s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] [startup][pid=424200] executor_proxy/workers_ready: elapsed=106.936s
+[10/08/2026-22:04:05] [TRT-LLM] [W] [serve] Resource governor is disabled: the executor backend does not provide a resource_governor_queue (e.g. RPC orchestrator mode or explicit opt-out). Endpoints under /_resource_governor/ will not be available.
+INFO:     Started server process [424200]
+INFO:     Waiting for application startup.
+[10/08/2026-22:04:05] [TRT-LLM] [I] [_startup] [startup][pid=424200] http_server_start: start
+INFO:     Application startup complete.
+[10/08/2026-22:04:06] [TRT-LLM] [I] [_startup] [startup][pid=424200] http_server_start: done, total=0.101s, unattributed=0.101s | 
+INFO:     127.0.0.1:40292 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47290 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39448 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57362 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50360 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52452 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45734 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40848 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49790 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49822 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36810 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43168 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43160 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57614 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57646 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57624 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60522 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60520 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60548 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35482 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35472 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35522 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44520 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54458 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35412 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54640 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59802 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55428 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38874 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38902 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55562 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46216 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43880 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43902 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53760 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53810 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50798592 bytes to 50896896 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50995200 bytes
+INFO:     127.0.0.1:44282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44308 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50995200 bytes
+INFO:     127.0.0.1:56508 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56522 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60862 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44412 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41412 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39668 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43508 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55246 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49742 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50798592 bytes to 50831360 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:41752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41768 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39376 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:49720 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49728 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49734 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:35420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35448 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:42636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51376 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51354 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50798592 bytes to 50831360 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50929664 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:57888 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57908 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42188 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+INFO:     127.0.0.1:42212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:46856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46862 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53100 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54930 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50798592 bytes to 50831360 bytes
+INFO:     127.0.0.1:54946 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:54956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54960 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+INFO:     127.0.0.1:58646 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45790 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44606 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50929664 bytes
+INFO:     127.0.0.1:44616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+INFO:     127.0.0.1:44626 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:44634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50995200 bytes to 51027968 bytes
+INFO:     127.0.0.1:39836 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51027968 bytes to 51068928 bytes
+INFO:     127.0.0.1:39842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39864 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49446 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37312 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42520 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+INFO:     127.0.0.1:42528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50929664 bytes
+INFO:     127.0.0.1:42536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+INFO:     127.0.0.1:42552 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:42562 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50995200 bytes to 51027968 bytes
+INFO:     127.0.0.1:42574 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51027968 bytes to 51101696 bytes
+INFO:     127.0.0.1:42050 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51101696 bytes to 51167232 bytes
+INFO:     127.0.0.1:42062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42078 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42088 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42104 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51167232 bytes to 51200000 bytes
+INFO:     127.0.0.1:42128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42140 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35902 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35938 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51200000 bytes to 51265536 bytes
+INFO:     127.0.0.1:35968 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35976 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42406 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42414 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42448 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33960 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33976 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34012 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34024 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34040 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51200000 bytes to 51265536 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51200000 bytes to 51265536 bytes
+INFO:     127.0.0.1:56622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56656 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56672 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56702 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56716 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56726 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50962432 bytes
+INFO:     127.0.0.1:56742 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56762 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56772 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 51068928 bytes
+INFO:     127.0.0.1:56786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45586 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45612 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45626 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51068928 bytes to 51167232 bytes
+INFO:     127.0.0.1:45630 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45654 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45668 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45680 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51167232 bytes to 51265536 bytes
+INFO:     127.0.0.1:45712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45728 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45736 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45766 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45772 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45790 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45794 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45804 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45818 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34720 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34726 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34738 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34754 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34756 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34768 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34784 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34848 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45604 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45610 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45632 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45648 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45666 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45686 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45694 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45722 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45734 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45746 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45754 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45768 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     127.0.0.1:56014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56030 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56050 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[10/08/2026-22:26:49] [TRT-LLM] [I] [llmapi] Thread proxy_dispatch_result_thread stopped.
+[10/08/2026-22:26:49] [TRT-LLM] [I] [llmapi] Thread await_response_thread stopped.
+[10/08/2026-22:26:50] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: joining 1 worker(s) (wait=True)
+[10/08/2026-22:26:50] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: done
+INFO:     Application shutdown complete.
+INFO:     Finished server process [424200]

@@ -1,0 +1,94 @@
+
+===== environment (t+0s) =====
+c004.rowdy.rcac.purdue.edu
+Thu Oct  8 09:33:58 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif
+torch 2.14.0a0+4fdf77b940.nv26.08 | cuda build 13.4 | transformers 5.5.4
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+tensorrt_llm 1.3.0rc29
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif trtllm-serve serve /scratch/rowdy/<purdue-user>/models/qwen0.5b --served_model_name qwen0.5b --host 127.0.0.1 --port 8000 --max_seq_len 16384 --kv_cache_free_gpu_memory_fraction 0.15 --no-telemetry --max_batch_size 64
+
+===== launch (t+64s) =====
+  waiting t+60s: /bin/dash: 1: srun: not found
+  waiting t+120s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+180s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+240s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+300s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+360s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+420s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+480s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+540s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+600s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+660s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+720s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+780s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+840s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+  waiting t+900s: Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer f
+ready=0 startup_s=903.692345951
+/var/spool/slurm/job00708/slurm_script: line 83: 388916 Aborted                 (core dumped) apptainer exec --nv -B $S $SIF "${CMD[@]}" > $SLOG 2>&1
+
+===== SERVER FAILED - log tail (t+973s) =====
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] worker_submit_to_ready/worker_submit: start
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] worker_submit_to_ready/worker_submit: done in 0.005s
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] worker_submit_to_ready/worker_initialization_wait: start
+/bin/dash: 1: srun: not found
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+4fdf77b940.nv26.08 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:220: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[TRT-LLM] [I] [runtime][RANK 0] Refreshed the MPI local session
+[10/08/2026-21:36:19] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-21:36:19] [TRT-LLM] [I] [llmapi] Worker process 389562 CPU affinity set to [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] for optimal NUMA-aware scheduling (50/50 threads).
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_startup] [startup][pid=389562] executor_creation: start
+`torch_dtype` is deprecated! Use `dtype` instead!
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Resolved use_kv_cache_manager_v2='auto' to False for Qwen2ForCausalLM
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] ATTENTION RUNTIME FEATURES:  AttentionRuntimeFeatures(chunked_prefill=False, cache_reuse=True, has_speculative_draft_tokens=False, chunk_size=8192, chunked_prefill_buffer_batch_size=4)
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_startup] [startup][pid=389562] executor_creation/configuration_and_distributed_init: done in 0.032s
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_startup] [startup][pid=389562] executor_creation/model: start
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Validating KV Cache config against kv_cache_dtype="auto"
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] KV cache quantization set to "auto". Using checkpoint KV quantization.
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Use 1.17 GB for model weights.
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Rank-striped checkpoint read-ahead activated: local_rank=0, local_size=1, workers=4, assigned_bytes=988097824, checkpoint_bytes=988097824.
+Mapping safetensors weights in parallel:   0%|          | 0/1 [00:00<?, ?it/s][10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen0.5b/model.safetensors
+Mapping safetensors weights in parallel: 100%|██████████| 1/1 [00:00<00:00,  4.02it/s]
+Mapping safetensors weights in parallel: 100%|██████████| 1/1 [00:00<00:00,  4.01it/s]
+Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer from cpu to cuda on integrated GPU to conserve shared memory.
+Fatal Python error: Aborted
+Thread 0x00004004150af180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 98 in sleep
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 603 in client_exec
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 276 in _manager_comm
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 328 in _manager_spawn
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+Current thread 0x000040000d944a20 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/zmq/sugar/poll.py", line 106 in poll
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/ipc.py", line 181 in poll
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 956 in _wait_for_executor_workers_ready
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 931 in _start_executor_workers
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 215 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 550 in _create_ipc_executor
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 706 in create
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1993 in _build_model
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 482 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1827 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 2042 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 706 in launch_server
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 1563 in _serve_llm
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 1607 in serve
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 907 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1353 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1970 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 270 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1490 in main
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 295 in <lambda>
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 183 in run_with_terminal_reporting
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 294 in main
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1569 in __call__
+  File "/usr/local/bin/trtllm-serve", line 6 in <module>
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._bindings.cydriver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._b

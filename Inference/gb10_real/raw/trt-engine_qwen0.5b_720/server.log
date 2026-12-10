@@ -1,0 +1,322 @@
+[33mmpi_rank: 0[0m
+[33mtllm_mpi_size: 1[0m
+[33mTLLM_SPAWN_PROXY_PROCESS_IPC_ADDR: tcp://127.0.0.1:10012[0m
+[33mrank0 run trtllm-serve serve /scratch/rowdy/<purdue-user>/t23/trt_engines/qwen0.5b/engine --tokenizer /scratch/rowdy/<purdue-user>/models/qwen0.5b --host 127.0.0.1 --port 8000 --max_batch_size 8 --max_num_tokens 12288 in background[0m
+[33mrank0 run mgmn leader node with mpi_world_size: 1 ...[0m
+[33mrank0 host: c000.rowdy.rcac.purdue.edu[0m
+[2026-10-08 22:14:21] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2026-10-08 22:14:21] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+2026-10-08 22:14:33,951 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2026-10-08 22:14:33,952 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py:2406: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py:2406: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.seq_length = 8192
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.qwen_type = qwen2
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_intermediate_size = 0
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_shared_expert_intermediate_size = 0
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.tie_word_embeddings = True
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set dtype to float16.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set bert_attention_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gpt_attention_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gemm_plugin to float16.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set explicitly_disable_gemm_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gemm_swiglu_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set fp8_rowwise_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set qserve_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set identity_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set nccl_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set lora_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set dora_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set weight_only_groupwise_quant_matmul_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set weight_only_quant_matmul_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set smooth_quant_plugins to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set smooth_quant_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set layernorm_quantization_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set rmsnorm_quantization_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set quantize_per_token_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set quantize_tensor_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set moe_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set mamba_conv1d_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set low_latency_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set low_latency_gemm_swiglu_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gemm_allreduce_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set context_fmha to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set bert_context_fmha_fp32_acc to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set paged_kv_cache to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set remove_input_padding to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set norm_quant_fusion to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set reduce_fusion to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set user_buffer to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set tokens_per_block to 32.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set use_paged_context_fmha to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set fuse_fp4_quant to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set multiple_profiles to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set paged_state to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set streamingllm to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set manage_weights to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set use_fused_mlp to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set pp_reduce_scatter to False.
+[10/08/2026-22:14:35] [TRT-LLM] [W] The build_config is ignored for model format of TLLM_ENGINE.
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.seq_length = 8192
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.qwen_type = qwen2
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_intermediate_size = 0
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_shared_expert_intermediate_size = 0
+[10/08/2026-22:14:35] [TRT-LLM] [W] Implicitly setting QWenConfig.tie_word_embeddings = True
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set dtype to float16.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set bert_attention_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gpt_attention_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gemm_plugin to float16.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set explicitly_disable_gemm_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gemm_swiglu_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set fp8_rowwise_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set qserve_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set identity_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set nccl_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set lora_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set dora_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set weight_only_groupwise_quant_matmul_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set weight_only_quant_matmul_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set smooth_quant_plugins to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set smooth_quant_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set layernorm_quantization_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set rmsnorm_quantization_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set quantize_per_token_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set quantize_tensor_plugin to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set moe_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set mamba_conv1d_plugin to auto.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set low_latency_gemm_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set low_latency_gemm_swiglu_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set gemm_allreduce_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set context_fmha to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set bert_context_fmha_fp32_acc to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set paged_kv_cache to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set remove_input_padding to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set norm_quant_fusion to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set reduce_fusion to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set user_buffer to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set tokens_per_block to 32.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set use_paged_context_fmha to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set fuse_fp4_quant to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set multiple_profiles to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set paged_state to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set streamingllm to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set manage_weights to False.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set use_fused_mlp to True.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set pp_reduce_scatter to False.
+[10/08/2026-22:14:35] [TRT-LLM] [W] max_input_len [1024] is overridden by build_config.max_input_len [12288] in build_config
+[10/08/2026-22:14:35] [TRT-LLM] [I] Set nccl_plugin to None.
+[10/08/2026-22:14:35] [TRT-LLM] [I] Compute capability: (12, 1)
+[10/08/2026-22:14:35] [TRT-LLM] [I] SM count: 48
+[10/08/2026-22:14:35] [TRT-LLM] [I] SM clock: 3003 MHz
+[10/08/2026-22:14:35] [TRT-LLM] [I] int4 TFLOPS: 0
+[10/08/2026-22:14:35] [TRT-LLM] [I] int8 TFLOPS: 0
+[10/08/2026-22:14:35] [TRT-LLM] [I] fp8 TFLOPS: 0
+[10/08/2026-22:14:35] [TRT-LLM] [I] float16 TFLOPS: 0
+[10/08/2026-22:14:35] [TRT-LLM] [I] bfloat16 TFLOPS: 0
+[10/08/2026-22:14:35] [TRT-LLM] [I] float32 TFLOPS: 0
+[10/08/2026-22:14:36] [TRT-LLM] [W] Failed to infer cluster info for NVIDIA GB10, treat it as a L40 node with 123 GB memory. This setting makes no effect if you do not use auto parallel.
+[33;20mrank 0 using MpiCommSession to bind to external MPI processes
+[0m[10/08/2026-22:14:37] [TRT-LLM] [I] Generating a new HMAC key for server proxy_request_queue
+[10/08/2026-22:14:37] [TRT-LLM] [I] Generating a new HMAC key for server worker_init_status_queue
+[10/08/2026-22:14:37] [TRT-LLM] [I] Generating a new HMAC key for server proxy_result_queue
+[10/08/2026-22:14:37] [TRT-LLM] [I] Generating a new HMAC key for server proxy_stats_queue
+[10/08/2026-22:14:37] [TRT-LLM] [I] Generating a new HMAC key for server proxy_kv_cache_events_queue
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Engine version 0.21.0 found in the config file, assuming engine(s) built by new builder API.
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] MPI size: 1, MPI local size: 1, rank: 0
+[TensorRT-LLM][INFO] Using user-specified devices: (0)
+[TensorRT-LLM][INFO] Rank 0 is using GPU 0
+[TensorRT-LLM][WARNING] Fix optionalParams : KV cache reuse disabled because model was not built with paged context FMHA support
+[TensorRT-LLM][INFO] TRTGptModel maxNumSequences: 8
+[TensorRT-LLM][INFO] TRTGptModel maxBatchSize: 8
+[TensorRT-LLM][INFO] TRTGptModel maxBeamWidth: 1
+[TensorRT-LLM][INFO] TRTGptModel maxSequenceLen: 16384
+[TensorRT-LLM][INFO] TRTGptModel maxDraftLen: 0
+[TensorRT-LLM][INFO] TRTGptModel mMaxAttentionWindowSize: (16384) * 24
+[TensorRT-LLM][INFO] TRTGptModel enableTrtOverlap: 0
+[TensorRT-LLM][INFO] TRTGptModel normalizeLogProbs: 0
+[TensorRT-LLM][INFO] TRTGptModel maxNumTokens: 12288
+[TensorRT-LLM][INFO] TRTGptModel maxInputLen: 12288 = max_input_len (in trtllm-build args)
+[TensorRT-LLM][INFO] Capacity Scheduler Policy: GUARANTEED_NO_EVICT
+[TensorRT-LLM][INFO] Context Chunking Scheduler Policy: None
+[TensorRT-LLM][INFO] Loaded engine size: 1217 MiB
+[TensorRT-LLM][INFO] Engine load time 926 ms
+[TensorRT-LLM][INFO] Inspecting the engine to identify potential runtime issues...
+[TensorRT-LLM][INFO] The profiling verbosity of the engine does not allow this analysis to proceed. Re-build the engine with 'detailed' profiling verbosity to get more diagnostics.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 97529.19 MiB for execution context memory.
+[TensorRT-LLM][INFO] gatherContextLogits: 0
+[TensorRT-LLM][INFO] gatherGenerationLogits: 0
+[TensorRT-LLM][INFO] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 1209 (MiB)
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 7.18 MB GPU memory for runtime buffers.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 21.05 MB GPU memory for decoder.
+[TensorRT-LLM][INFO] Memory usage when calculating max tokens in paged kv cache: total: 123.76 GiB, available: 14.11 GiB
+[TensorRT-LLM][INFO] Blocks per window size:
+[TensorRT-LLM][INFO] [windowSize=16384] {.primaryBlocks=34680, .secondayBlocks=0}
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 12.70 GiB for max tokens in paged KV cache (1109760).
+[10/08/2026-22:14:44] [TRT-LLM] [W] Implicitly setting QWenConfig.seq_length = 8192
+[10/08/2026-22:14:44] [TRT-LLM] [W] Implicitly setting QWenConfig.qwen_type = qwen2
+[10/08/2026-22:14:44] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_intermediate_size = 0
+[10/08/2026-22:14:44] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_shared_expert_intermediate_size = 0
+[10/08/2026-22:14:44] [TRT-LLM] [W] Implicitly setting QWenConfig.tie_word_embeddings = True
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set dtype to float16.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set bert_attention_plugin to auto.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set gpt_attention_plugin to auto.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set gemm_plugin to float16.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set explicitly_disable_gemm_plugin to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set gemm_swiglu_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set fp8_rowwise_gemm_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set qserve_gemm_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set identity_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set nccl_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set lora_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set dora_plugin to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set weight_only_groupwise_quant_matmul_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set weight_only_quant_matmul_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set smooth_quant_plugins to True.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set smooth_quant_gemm_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set layernorm_quantization_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set rmsnorm_quantization_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set quantize_per_token_plugin to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set quantize_tensor_plugin to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set moe_plugin to auto.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set mamba_conv1d_plugin to auto.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set low_latency_gemm_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set low_latency_gemm_swiglu_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set gemm_allreduce_plugin to None.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set context_fmha to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set bert_context_fmha_fp32_acc to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set paged_kv_cache to True.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set remove_input_padding to True.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set norm_quant_fusion to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set reduce_fusion to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set user_buffer to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set tokens_per_block to 32.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set use_paged_context_fmha to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set fuse_fp4_quant to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set multiple_profiles to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set paged_state to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set streamingllm to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set manage_weights to False.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set use_fused_mlp to True.
+[10/08/2026-22:14:44] [TRT-LLM] [I] Set pp_reduce_scatter to False.
+[32mINFO[0m:     Started server process [[36m515767[0m]
+[32mINFO[0m:     Waiting for application startup.
+[32mINFO[0m:     Application startup complete.
+[32mINFO[0m:     Uvicorn running on [1mhttp://127.0.0.1:8000[0m (Press CTRL+C to quit)
+[32mINFO[0m:     127.0.0.1:51050 - "[1mGET /v1/models HTTP/1.1[0m" [32m200 OK[0m
+terminate called after throwing an instance of 'tensorrt_llm::common::TllmException'
+  what():  [TensorRT-LLM][ERROR] CUDA runtime error in cudaOccupancyMaxActiveBlocksPerMultiprocessor(&num_blocks_per_sm, mmha::masked_multihead_attention_kernel<T, T_cache, TKcache, KVCacheBuffer, KCacheBuffer, Dh, THDS_PER_BLOCK, KernelParamsType::DO_CROSS_ATTENTION, HAS_BEAMS, DO_MULTI_BLOCK, POS_SHIFT, BLOCK_SPARSE_ATTN, IMPLICIT_REL_ATTN_BIAS, ATTN_LOGIT_SOFTCAPPING>, THDS_PER_BLOCK, 0): no kernel image is available for execution on the device (/workspace/tensorrt_llm/cpp/tensorrt_llm/kernels/decoderMaskedMultiheadAttention/instantiation/../decoderMaskedMultiheadAttentionLaunch.h:274)
+1       0x40041a3031e4 void tensorrt_llm::kernels::mmha::mmha_launch_kernel_ex<unsigned short, unsigned short, unsigned short, tensorrt_llm::kernels::KVBlockArray, tensorrt_llm::kernels::KVBlockArray, tensorrt_llm::kernels::Multihead_attention_params<unsigned short, false>, 64, 256, false, true, false, false, false, false>(tensorrt_llm::kernels::Multihead_attention_params<unsigned short, false> const&, tensorrt_llm::kernels::KVBlockArray const&, tensorrt_llm::kernels::KVBlockArray const&, CUstream_st* const&, int) + 8500
+2       0x4003ae0327c8 void fusedQKV_masked_attention_dispatch<unsigned short, __half, tensorrt_llm::kernels::KVBlockArray, false>(tensorrt_llm::kernels::Multihead_attention_params<unsigned short, false>&, FusedQKVMaskedAttentionDispatchParams<__half, tensorrt_llm::kernels::KVBlockArray> const&, CUstream_st*) + 744
+3       0x4003ae049970 int tensorrt_llm::common::op::AttentionOp::enqueueGeneration<__half, tensorrt_llm::kernels::KVBlockArray>(tensorrt_llm::common::op::AttentionOp::EnqueueGenerationParams<__half> const&, CUstream_st*) + 1472
+4       0x400561dbf16c /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libnvinfer_plugin_tensorrt_llm.so(+0x16f16c) [0x400561dbf16c]
+5       0x400561dc0a80 /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libnvinfer_plugin_tensorrt_llm.so(+0x170a80) [0x400561dc0a80]
+6       0x400561da48b4 tensorrt_llm::plugins::GPTAttentionPlugin::enqueue(nvinfer1::PluginTensorDesc const*, nvinfer1::PluginTensorDesc const*, void const* const*, void* const*, void*, CUstream_st*) + 640
+7       0x400146ac12fc /usr/local/tensorrt/lib/libnvinfer.so.10(+0x18212fc) [0x400146ac12fc]
+8       0x400146a22300 /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1782300) [0x400146a22300]
+9       0x400146a23f5c /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1783f5c) [0x400146a23f5c]
+10      0x4003ae413f58 tensorrt_llm::runtime::TllmRuntime::executeContext(int) const + 100
+11      0x4003aede13b8 tensorrt_llm::batch_manager::TrtGptModelInflightBatching::executeContext(int, int) + 136
+12      0x4003aede4a30 tensorrt_llm::batch_manager::TrtGptModelInflightBatching::executeStep(std::vector<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest>, std::allocator<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest> > > const&, std::vector<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest>, std::allocator<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest> > > const&, int) + 1596
+13      0x4003aede51fc tensorrt_llm::batch_manager::TrtGptModelInflightBatching::executeBatch(tensorrt_llm::batch_manager::ScheduledRequests const&) + 268
+14      0x4003aedf379c tensorrt_llm::batch_manager::TrtGptModelInflightBatching::forwardAsync(std::__cxx11::list<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest>, std::allocator<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest> > > const&) + 1560
+15      0x4003aeebdfb8 tensorrt_llm::executor::Executor::Impl::forwardAsync(std::__cxx11::list<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest>, std::allocator<std::shared_ptr<tensorrt_llm::batch_manager::LlmRequest> > >&) + 440
+16      0x4003aeec8f04 tensorrt_llm::executor::Executor::Impl::executionLoop() + 1028
+17      0x40007d9a1ae0 /lib/aarch64-linux-gnu/libstdc++.so.6(+0xe1ae0) [0x40007d9a1ae0]
+18      0x40000c27595c /lib/aarch64-linux-gnu/libc.so.6(+0x8595c) [0x40000c27595c]
+19      0x40000c2dba4c /lib/aarch64-linux-gnu/libc.so.6(+0xeba4c) [0x40000c2dba4c]
+Fatal Python error: Aborted
+
+Thread 0x00004005af3ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/ipc.py", line 263 in send_task
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/utils.py", line 267 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x00004005aec2f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 256 in _iteration_result_task
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 313 in dispatch_stats_task
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/utils.py", line 267 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x00004005aea1f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 256 in _iteration_result_task
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 326 in dispatch_kv_cache_events_task
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/utils.py", line 267 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x00004005ae80f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 826 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 241 in await_response_task
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/utils.py", line 267 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040059bfdf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/ipc.py", line 162 in get
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 753 in worker_main
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/utils.py", line 35 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/mpi_session.py", line 381 in task_wrapper
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040059ad9f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_worker/subproc_pool.py", line 55 in _recv_msg
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_worker/subproc_pool.py", line 178 in _read_thread
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040059aa8f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 98 in sleep
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 240 in worker
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 260 in _manager_thread
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040000c0447c0 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/zmq/sugar/socket.py", line 989 in recv_pyobj
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/ipc.py", line 175 in get
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/mpi_session.py", line 398 in serve
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/mgmn_leader_node.py", line 29 in launch_server_main
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/mgmn_leader_node.py", line 60 in main
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 794 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1226 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1363 in main
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1442 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/mgmn_leader_node.py", line 68 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: numpy.core._multiarray_umath, numpy.core._multiarray_tests, numpy.linalg._umath_linalg, numpy.fft._pocketfft_internal, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, sentencepiece._sentencepiece, regex._regex, charset_normalizer.md, requests.packages.charset_normalizer.md, requests.packages.chardet.md, yaml._yaml, markupsafe._speedups, PIL._imaging, nvtx._lib.lib, nvtx._lib.profiler, mpi4py.MPI, google._upb._message, cuda.bindings._bindings.cydriver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._lib.utils, cuda.bindings._bindings.cyruntime_ptds, cuda.bindings._bindings.cyruntime, cuda.bindings._lib.cyruntime.utils, cuda.bindings._lib.cyruntime.cyruntime, cuda.bindings.cyruntime, cuda.bindings.runtime, cuda.bindings.utils._get_handle, pyarrow.lib, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pyarrow._compute, pandas._libs.ops, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, pyarrow._parquet, pyarrow._fs, pyarrow._azurefs, pyarrow._hdfs, pyarrow._gcsfs, pyarrow._s3fs, multidict._multidict, yarl._quoting_c, propcache._helpers_c, aiohttp._http_writer, aiohttp._http_parser, aiohttp._websocket.mask, aiohttp._websocket.reader_c, frozenlist._frozenlist, xxhash._xxhash, pyarrow._json, PIL._imagingft, scipy._lib._ccallback_c, scipy.linalg._fblas, scipy.linalg._flapack, _cyutility, scipy._cyutility, scipy.linalg.cython_lapack, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._decomp_lu_cython, scipy.linalg._matfuncs_schur_sqrtm, scipy.linalg._matfuncs_expm, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg._decomp_update, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpack, scipy.sparse.linalg._propack._spropack, scipy.sparse.linalg._propack._dpropack, scipy.sparse.linalg._propack._cpropack, scipy.sparse.linalg._propack._zpropack, scipy.optimize._group_columns, scipy._lib.messagestream, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy._lib._uarray._uarray, scipy.special._ufuncs_cxx, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.spatial._ckdtree, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy.spatial.transform._rotation, scipy.spatial.transform._rigid_transform, scipy.optimize._direct, scipy.interpolate._fitpack, scipy.interpolate._dfitpack, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, modelopt_core.torch.quantization.config, modelopt.core.torch.quantization.config, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.integrate._lsoda, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._stats_pythran, scipy.stats._levy_stable.levyst, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, _ni_label, scipy.ndimage._ni_label, modelopt_core.torch.quantization.qtensor.nvfp4_tensor, modelopt.core.torch.quantization.qtensor.nvfp4_tensor, modelopt_core.torch.quantization.algorithms, modelopt.core.torch.quantization.algorithms, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, h5py.h5ac, h5py.h5p, h5py.h5r, h5py._proxy, h5py._conv, h5py.h5z, h5py.h5a, h5py.h5d, h5py.h5ds, h5py.h5g, h5py.h5i, h5py.h5o, h5py.h5f, h5py.h5fd, h5py.h5pl, h5py.h5l, h5py._selector, psutil._psutil_linux, psutil._psutil_posix, zmq.backend.cython._zmq, cuda_utils (total: 225)
+/usr/local/bin/trtllm-llmapi-launch: line 85: 515766 Aborted                 (core dumped) python3 -m tensorrt_llm.llmapi.mgmn_leader_node
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[20946,1],0]
+  Exit code:    134
+--------------------------------------------------------------------------
+INFO:    Terminating squashfuse_ll after timeout
+INFO:    Timeouts can be caused by a running background process

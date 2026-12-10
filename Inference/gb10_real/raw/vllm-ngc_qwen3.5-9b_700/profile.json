@@ -1,0 +1,82 @@
+{
+ "engine": "vllm-ngc",
+ "model": "qwen3.5-9b",
+ "idle_engine_mem_mib": 36539.0,
+ "profiles": {
+  "short": {
+   "first_request": {
+    "ttft_s": 1.0715,
+    "total_s": 5.6758,
+    "prompt_tokens": 35,
+    "out_tokens": 63,
+    "stream_chunks": 62,
+    "decode_tok_s": 13.47,
+    "gpu_util_mean": 74.6,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 36539.0
+   },
+   "first_request_is_first_after_startup": true,
+   "warm_median": {
+    "ttft_s": 0.111,
+    "total_s": 4.733,
+    "prompt_tokens": 35,
+    "out_tokens": 63,
+    "decode_tok_s": 13.42,
+    "gpu_util_mean": 94.4,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 36539.0
+   },
+   "sample_output": "Hey, grab the red probe and plug it into the **10A** port (or the **20A** port, depending on your specific model) for high-current measurements; just remember to **never** use the high-current port for voltage or resistance checks, or you'll blow the fuse!"
+  },
+  "code": {
+   "first_request": {
+    "ttft_s": 0.111,
+    "total_s": 19.1348,
+    "prompt_tokens": 54,
+    "out_tokens": 256,
+    "stream_chunks": 256,
+    "decode_tok_s": 13.4,
+    "gpu_util_mean": 95.7,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 36541.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 0.112,
+    "total_s": 19.127,
+    "prompt_tokens": 54,
+    "out_tokens": 256,
+    "decode_tok_s": 13.41,
+    "gpu_util_mean": 95.0,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 36541.0
+   },
+   "sample_output": "```python\ndef divider_vout(vin, r1, r2):\n    \"\"\"\n    Calculate the output voltage of a resistive voltage divider.\n\n    The formula used is: Vout = Vin * (R2 / (R1 + R2))\n\n    Parameters\n    ----------\n    vin : float\n        Input voltage (in Volts). Must be a finite number.\n    r1 : float\n        Resistance of the first resistor (in Ohms). Must be positive.\n    r2 : float\n        Resistance of the second resistor (in Ohms). Must be positive.\n\n    Returns\n    -------\n    float\n        The calculated output voltage (in Volts).\n\n    Raises\n    ------\n    TypeError\n        If any input is not a n"
+  },
+  "long": {
+   "first_request": {
+    "ttft_s": 2.1671,
+    "total_s": 11.7427,
+    "prompt_tokens": 6889,
+    "out_tokens": 128,
+    "stream_chunks": 128,
+    "decode_tok_s": 13.26,
+    "gpu_util_mean": 91.6,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 36541.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 2.063,
+    "total_s": 11.641,
+    "prompt_tokens": 6889,
+    "out_tokens": 128,
+    "decode_tok_s": 13.25,
+    "gpu_util_mean": 92.9,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 36541.0
+   },
+   "sample_output": "Hello! As your lab TA, I see you're getting a discrepancy between your measured value (1.56 V) and the expected theoretical value (3.44 V). Since the manual specifies a voltage divider configuration with $R_1 = 1.0\\text{ k}\\Omega$ and $R_2 = 2.2\\text{ k}\\Omega$, let's look at the math first to understand what's happening.\n\nIf the supply voltage ($V_{in}$) were exactly 5.0 V, the expected output would be:\n$$V_{out} = 5.0"
+  }
+ }
+}

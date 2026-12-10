@@ -1,0 +1,82 @@
+{
+ "engine": "vllm-ngc",
+ "model": "qwen0.5b",
+ "idle_engine_mem_mib": 10475.0,
+ "profiles": {
+  "short": {
+   "first_request": {
+    "ttft_s": 0.9749,
+    "total_s": 1.2371,
+    "prompt_tokens": 52,
+    "out_tokens": 48,
+    "stream_chunks": 47,
+    "decode_tok_s": 179.29,
+    "gpu_util_mean": 10.2,
+    "gpu_util_max": 51.0,
+    "engine_mem_mib": 10475.0
+   },
+   "first_request_is_first_after_startup": true,
+   "warm_median": {
+    "ttft_s": 0.02,
+    "total_s": 0.284,
+    "prompt_tokens": 52,
+    "out_tokens": 48,
+    "decode_tok_s": 177.45,
+    "gpu_util_mean": 72.0,
+    "gpu_util_max": 72.0,
+    "engine_mem_mib": 10475.0
+   },
+   "sample_output": "The red probe should be connected to the DC/DC converter's power supply port for current measurement. This ensures that the probe receives the correct voltage and current values from the power source, which is crucial for accurate measurements of electrical currents."
+  },
+  "code": {
+   "first_request": {
+    "ttft_s": 0.0181,
+    "total_s": 1.4493,
+    "prompt_tokens": 71,
+    "out_tokens": 256,
+    "stream_chunks": 256,
+    "decode_tok_s": 178.17,
+    "gpu_util_mean": 92.0,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 10475.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 0.019,
+    "total_s": 1.449,
+    "prompt_tokens": 71,
+    "out_tokens": 256,
+    "decode_tok_s": 178.33,
+    "gpu_util_mean": 79.8,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 10475.0
+   },
+   "sample_output": "Certainly! Below is a Python function `divider_vout` that calculates the output voltage of a resistive voltage divider given the resistance values \\(r_1\\) and \\(r_2\\), as well as the supply voltage \\(V_s\\). The function includes input validation to ensure that both \\(r_1\\) and \\(r_2\\) are positive numbers.\n\n```python\ndef divider_vout(vin, r1, r2):\n    \"\"\"\n    Calculate the output voltage of a resistive voltage divider.\n    \n    Parameters:\n        vin (float): Supply voltage in volts.\n        r1 (float): Resistance value for the first resistor in ohms.\n        r2 (float): Resistance value for "
+  },
+  "long": {
+   "first_request": {
+    "ttft_s": 0.1717,
+    "total_s": 0.9191,
+    "prompt_tokens": 6904,
+    "out_tokens": 128,
+    "stream_chunks": 128,
+    "decode_tok_s": 169.91,
+    "gpu_util_mean": 95.0,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 10475.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 0.041,
+    "total_s": 0.784,
+    "prompt_tokens": 6904,
+    "out_tokens": 128,
+    "decode_tok_s": 170.89,
+    "gpu_util_mean": 68.0,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 10475.0
+   },
+   "sample_output": "To determine what needs to be checked first when measuring the output voltage (Vout) of your circuit, let's consider the following steps:\n\n### Step 1: Check the Measurement Method\n- **Voltage Divider**: The manual specifies using a voltage divider consisting of two resistors (R1 and R2). This method is commonly used for measuring voltages.\n- **DC Voltage Mode**: Ensure that you are using the correct DC voltage mode on your multimeter. Commonly, it uses \"common ground\" or \"ground\" as the reference point.\n\n### Step 2: Verify the Resistance Values\n- **R1 and R2"
+  }
+ }
+}

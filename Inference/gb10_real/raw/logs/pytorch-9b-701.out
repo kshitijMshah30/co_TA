@@ -1,0 +1,49 @@
+
+===== environment (t+0s) =====
+c001.rowdy.rcac.purdue.edu
+Thu Oct  8 09:17:26 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+torch 2.13.0a0+9186a08b2c.nv26.07 | cuda build 13.3 | transformers 5.6.1
+vllm 0.24.0+092c4842.dev
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm.sif python3 /scratch/rowdy/<purdue-user>/t23/serve_hf2.py --model /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served-model-name qwen3.5-9b --port 8000
+
+===== launch (t+37s) =====
+ready=1 startup_s=45.233334953
+[serve_hf2] cpu load 3.6s
+[serve_hf2] on cuda after 13.6s, 17.9 GB. READY.
+
+===== smoke request (t+82s) =====
+{"id": "chatcmpl-7a61770a8ecf48fdbb7e423f", "object": "chat.completion", "created": 1791508728, "model": "qwen3.5-9b", "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "A DMM (Digital Multimeter) measures electrical properties such as voltage, current, and resistance.\n"}}], "usage": {"prompt_tokens": 23, "completion_tokens": 23, "total_tokens": 46}}
+
+
+===== profiles (startup vs warm; short / code / long) (t+96s) =====
+[pytorch] short first: ttft 1.68s total 7.52s | warm: ttft 0.220s total 6.00s in=35 out=64 10.9 tok/s gpu 86.6% mem 17458.0 MiB
+[pytorch] code  first: ttft 0.23s total 23.57s | warm: ttft 0.218s total 23.56s in=54 out=256 10.9 tok/s gpu 89.5% mem 17462.0 MiB
+[pytorch] long  first: ttft 4.43s total 16.45s | warm: ttft 4.108s total 16.12s in=6889 out=128 10.6 tok/s gpu 88.0% mem 20018.0 MiB
+
+===== shared load test: closed loop conc 1/4/8 x ctx2k ctx4k ctx8k, 6 per cell (t+284s) =====
+[pytorch] closed ctx2k conc=1 n=6
+[pytorch] closed ctx2k conc=4 n=6
+[pytorch] closed ctx2k conc=8 n=6
+[pytorch] closed ctx4k conc=1 n=6
+[pytorch] closed ctx4k conc=4 n=6
+[pytorch] closed ctx4k conc=8 n=6
+[pytorch] closed ctx8k conc=1 n=6
+[pytorch] closed ctx8k conc=4 n=6
+[pytorch] closed ctx8k conc=8 n=6
+run db872f42 complete, ~54 queries -> /scratch/rowdy/<purdue-user>/t23/results/pytorch_qwen3.5-9b_701/results_pytorch.csv
+
+===== shared load test: open loop Poisson rates 0.1 0.2 on ctx4k (45s each) (t+1057s) =====
+[pytorch] open ctx4k rate=0.1/s for 45.0s
+[pytorch] open ctx4k rate=0.2/s for 45.0s
+run 4867dbb1 complete, ~rate-driven queries -> /scratch/rowdy/<purdue-user>/t23/results/pytorch_qwen3.5-9b_701/results_pytorch.csv
+
+===== results (t+1340s) =====
+73 /scratch/rowdy/<purdue-user>/t23/results/pytorch_qwen3.5-9b_701/results_pytorch.csv
+error rows: 0
+
+===== end (t+1343s) =====

@@ -1,0 +1,86 @@
+/usr/local/lib/python3.12/dist-packages/torch/library.py:356: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: flash_attn::_flash_attn_backward(Tensor dout, Tensor q, Tensor k, Tensor v, Tensor out, Tensor softmax_lse, Tensor(a6!)? dq, Tensor(a7!)? dk, Tensor(a8!)? dv, float dropout_p, float softmax_scale, bool causal, SymInt window_size_left, SymInt window_size_right, float softcap, Tensor? alibi_slopes, bool deterministic, Tensor? rng_state=None) -> Tensor
+    registered at /usr/local/lib/python3.12/dist-packages/torch/_library/custom_ops.py:922
+  dispatch key: ADInplaceOrView
+  previous kernel: no debug info
+       new kernel: registered at /usr/local/lib/python3.12/dist-packages/torch/_library/custom_ops.py:922 (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.57.3 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+[TensorRT-LLM] TensorRT LLM version: 1.2.1
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.bert_attention_plugin to auto.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.gpt_attention_plugin to auto.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.gemm_plugin to float16.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.gemm_swiglu_plugin to None.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.fp8_rowwise_gemm_plugin to None.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.nccl_plugin to auto.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.lora_plugin to None.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.dora_plugin to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.moe_plugin to auto.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.mamba_conv1d_plugin to auto.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.low_latency_gemm_plugin to None.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.low_latency_gemm_swiglu_plugin to None.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.gemm_allreduce_plugin to None.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.context_fmha to True.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.bert_context_fmha_fp32_acc to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.remove_input_padding to True.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.norm_quant_fusion to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.reduce_fusion to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.user_buffer to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.tokens_per_block to 32.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.use_paged_context_fmha to True.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.use_fp8_context_fmha to True.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.fuse_fp4_quant to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.multiple_profiles to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.paged_state to True.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.streamingllm to False.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.use_fused_mlp to True.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.pp_reduce_scatter to False.
+[10/09/2026-22:05:31] [TRT-LLM] [W] Implicitly setting QWenConfig.seq_length = 8192
+[10/09/2026-22:05:31] [TRT-LLM] [W] Implicitly setting QWenConfig.qwen_type = qwen2
+[10/09/2026-22:05:31] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_intermediate_size = 0
+[10/09/2026-22:05:31] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_shared_expert_intermediate_size = 0
+[10/09/2026-22:05:31] [TRT-LLM] [W] Implicitly setting QWenConfig.tie_word_embeddings = True
+[10/09/2026-22:05:31] [TRT-LLM] [W] Provided but not required tensors: {'rotary_inv_freq', 'embed_positions', 'embed_positions_for_gpt_attention'}
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.dtype to float16.
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.paged_kv_cache to True.
+[10/09/2026-22:05:31] [TRT-LLM] [W] Overriding paged_state to False
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.paged_state to False.
+[10/09/2026-22:05:31] [TRT-LLM] [W] remove_input_padding is enabled, while opt_num_tokens is not set, setting to max_batch_size*max_beam_width. 
+
+[10/09/2026-22:05:31] [TRT-LLM] [W] padding removal and fMHA are both enabled, max_input_len is not required and will be ignored
+[10/09/2026-22:05:31] [TRT-LLM] [I] Set PluginConfig.use_fp8_context_fmha to False.
+[10/09/2026-22:05:31] [TRT-LLM] [W] FP8 Context FMHA is disabled because it must be used together with the fp8 quantization workflow.
+[10/09/2026-22:05:32] [TRT] [I] [MemUsageChange] Init CUDA: CPU +1, GPU +0, now: CPU 755, GPU 10000 (MiB)
+[10/09/2026-22:05:33] [TRT-LLM] [I] Set PluginConfig.nccl_plugin to None.
+[10/09/2026-22:05:33] [TRT-LLM] [I] Total time of constructing network from module object 2.020979642868042 seconds
+[10/09/2026-22:05:33] [TRT-LLM] [I] Total optimization profiles added: 1
+[10/09/2026-22:05:33] [TRT-LLM] [I] Total time to initialize the weights in network Unnamed Network 0: 00:00:00
+[10/09/2026-22:05:33] [TRT-LLM] [I] Build TensorRT engine Unnamed Network 0
+[10/09/2026-22:05:38] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +288, GPU +708, now: CPU 1250, GPU 11039 (MiB)
+[10/09/2026-22:05:38] [TRT] [W] Unused Input: position_ids
+[10/09/2026-22:05:38] [TRT] [W] [RemoveDeadLayers] Input Tensor position_ids is unused or used only at compile-time, but is not being removed.
+[10/09/2026-22:05:38] [TRT] [I] Global timing cache in use. Profiling results in this builder pass will be stored.
+[10/09/2026-22:05:38] [TRT] [I] Compiler backend is used during engine build.
+[10/09/2026-22:05:44] [TRT] [I] [GraphReduction] The approximate region cut reduction algorithm is called.
+[10/09/2026-22:05:44] [TRT] [I] Detected 17 inputs and 1 output network tensors.
+[10/09/2026-22:05:48] [TRT] [I] Total Host Persistent Memory: 77248 bytes
+[10/09/2026-22:05:48] [TRT] [I] Total Device Persistent Memory: 0 bytes
+[10/09/2026-22:05:48] [TRT] [I] Max Scratch Memory: 48302080 bytes
+[10/09/2026-22:05:48] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 402 steps to complete.
+[10/09/2026-22:05:48] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 45.0422ms to assign 20 blocks to 402 nodes requiring 301997056 bytes.
+[10/09/2026-22:05:48] [TRT] [I] Total Activation Memory: 301995520 bytes
+[10/09/2026-22:05:48] [TRT] [I] Total Weights Memory: 1268723968 bytes
+[10/09/2026-22:05:48] [TRT] [I] Compiler backend is used during engine execution.
+[10/09/2026-22:05:48] [TRT] [I] Engine generation completed in 10.4749 seconds.
+[10/09/2026-22:05:48] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 1536 MiB
+[10/09/2026-22:05:48] [TRT-LLM] [I] Total time of building Unnamed Network 0: 00:00:15
+[10/09/2026-22:05:48] [TRT] [I] Serialized 27 bytes of code generator cache.
+[10/09/2026-22:05:48] [TRT] [I] Serialized 244611 bytes of compilation cache.
+[10/09/2026-22:05:48] [TRT] [I] Serialized 9 timing cache entries
+[10/09/2026-22:05:48] [TRT-LLM] [I] Timing cache serialized to model.cache
+[10/09/2026-22:05:48] [TRT-LLM] [I] Build phase peak memory: 6430.06 MB, children: 0.00 MB
+[10/09/2026-22:05:49] [TRT-LLM] [I] Serializing engine to /scratch/rowdy/<purdue-user>/t23/trt_engines/qwen0.5b/engine_v121/rank0.engine...
+[10/09/2026-22:05:50] [TRT-LLM] [I] Engine serialized. Total time: 00:00:01
+[10/09/2026-22:05:50] [TRT-LLM] [I] Total time of building all engines: 00:00:18

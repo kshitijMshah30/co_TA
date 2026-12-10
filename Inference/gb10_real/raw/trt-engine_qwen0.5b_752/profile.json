@@ -1,0 +1,82 @@
+{
+ "engine": "trt-engine",
+ "model": "qwen0.5b",
+ "idle_engine_mem_mib": 13672.0,
+ "profiles": {
+  "short": {
+   "first_request": {
+    "ttft_s": 1.0993,
+    "total_s": 1.1945,
+    "prompt_tokens": 52,
+    "out_tokens": 18,
+    "stream_chunks": 18,
+    "decode_tok_s": 178.66,
+    "gpu_util_mean": 2.8,
+    "gpu_util_max": 14.0,
+    "engine_mem_mib": 13673.0
+   },
+   "first_request_is_first_after_startup": true,
+   "warm_median": {
+    "ttft_s": 0.019,
+    "total_s": 0.13,
+    "prompt_tokens": 52,
+    "out_tokens": 18,
+    "decode_tok_s": 153.29,
+    "gpu_util_mean": 39.0,
+    "gpu_util_max": 39.0,
+    "engine_mem_mib": 13673.0
+   },
+   "sample_output": "The red probe should be connected to the DMM port that corresponds to the current measurement."
+  },
+  "code": {
+   "first_request": {
+    "ttft_s": 0.0187,
+    "total_s": 1.5214,
+    "prompt_tokens": 71,
+    "out_tokens": 256,
+    "stream_chunks": 256,
+    "decode_tok_s": 169.69,
+    "gpu_util_mean": 86.2,
+    "gpu_util_max": 94.0,
+    "engine_mem_mib": 13673.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 0.019,
+    "total_s": 1.531,
+    "prompt_tokens": 71,
+    "out_tokens": 256,
+    "decode_tok_s": 168.52,
+    "gpu_util_mean": 89.2,
+    "gpu_util_max": 94.0,
+    "engine_mem_mib": 13673.0
+   },
+   "sample_output": "Certainly! Below is a Python function `divider_vout` that calculates the output voltage of a resistive voltage divider given the input voltages `vin` and the resistances `r1` and `r2`. The function includes input validation to ensure that the resistances are positive and that the voltages are within the valid range for a voltage divider.\n\n```python\ndef divider_vout(vin, r1, r2):\n    \"\"\"\n    Calculate the output voltage of a resistive voltage divider.\n\n    Parameters:\n    vin (float): The input voltage.\n    r1 (float): The resistance in the first arm of the voltage divider.\n    r2 (float): The "
+  },
+  "long": {
+   "first_request": {
+    "ttft_s": 0.1883,
+    "total_s": 0.9983,
+    "prompt_tokens": 6904,
+    "out_tokens": 128,
+    "stream_chunks": 128,
+    "decode_tok_s": 156.79,
+    "gpu_util_mean": 84.0,
+    "gpu_util_max": 95.0,
+    "engine_mem_mib": 13673.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 0.057,
+    "total_s": 0.864,
+    "prompt_tokens": 6904,
+    "out_tokens": 128,
+    "decode_tok_s": 157.45,
+    "gpu_util_mean": 77.0,
+    "gpu_util_max": 94.0,
+    "engine_mem_mib": 13673.0
+   },
+   "sample_output": "To determine the first step in resolving the discrepancy between the measured Vout and the expected value, you should check the following:\n\n1. **Check the DMM (Digital Multimeter) settings:**\n   - Ensure that the DMM is set to the correct voltage range (DC voltage mode).\n   - Verify that the voltage range is set to the appropriate DC voltage level (e.g., 0.1V, 0.5V, 1V, etc.).\n\n2. **Verify the DMM's calibration:**\n   - Ensure that the DMM is calibrated correctly. This involves checking if the DMM is properly calibrated"
+  }
+ }
+}

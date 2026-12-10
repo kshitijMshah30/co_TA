@@ -1,0 +1,67 @@
+
+===== environment (t+0s) =====
+c002.rowdy.rcac.purdue.edu
+Thu Oct  8 21:29:59 EDT 2026
+NVIDIA GB10, 595.58.03
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+tensorrt_llm 0.21.0
+tensorrt 10.11.0.33
+
+===== 1. convert_checkpoint (HF -> TRT-LLM checkpoint) (t+52s) =====
+[2026-10-08 21:31:18] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+2026-10-08 21:31:29,867 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py:2406: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+0.21.0
+0it [00:00, ?it/s]4it [00:00, 31.21it/s]41it [00:00, 203.29it/s]82it [00:00, 285.90it/s]123it [00:00, 326.85it/s]164it [00:00, 355.41it/s]198it [00:00, 309.04it/s]
+Total time of converting checkpoints: 00:00:02
+convert rc=0 took 46s
+total 1969156
+drwxr-xr-x 2 <purdue-user> student         62 Oct  8 21:22 .
+drwxr-xr-x 4 <purdue-user> student         44 Oct  8 21:23 ..
+-rw-r--r-- 1 <purdue-user> student       1908 Oct  8 21:31 config.json
+-rw-r--r-- 1 <purdue-user> student 1277134464 Oct  8 21:31 rank0.safetensors
+
+===== 2. trtllm-build (TensorRT engine) (t+98s) =====
+/var/spool/slurm/job00706/slurm_script: line 36: 396278 Aborted                 (core dumped) $X trtllm-build --checkpoint_dir $W/ckpt --output_dir $W/engine --gemm_plugin float16 --max_batch_size 8 --max_input_len 12288 --max_seq_len 16384 > $W/build.log 2>&1
+38-[10/08/2026-21:32:17] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_shared_expert_intermediate_size = 0
+39-[10/08/2026-21:32:17] [TRT-LLM] [W] Implicitly setting QWenConfig.tie_word_embeddings = True
+40-[10/08/2026-21:32:17] [TRT-LLM] [I] Compute capability: (12, 1)
+41-[10/08/2026-21:32:17] [TRT-LLM] [I] SM count: 48
+42-[10/08/2026-21:32:17] [TRT-LLM] [I] SM clock: 3003 MHz
+43-[10/08/2026-21:32:17] [TRT-LLM] [I] int4 TFLOPS: 0
+44-[10/08/2026-21:32:17] [TRT-LLM] [I] int8 TFLOPS: 0
+45-[10/08/2026-21:32:17] [TRT-LLM] [I] fp8 TFLOPS: 0
+46-[10/08/2026-21:32:17] [TRT-LLM] [I] float16 TFLOPS: 0
+47-[10/08/2026-21:32:17] [TRT-LLM] [I] bfloat16 TFLOPS: 0
+48-[10/08/2026-21:32:17] [TRT-LLM] [I] float32 TFLOPS: 0
+49-[10/08/2026-21:32:17] [TRT-LLM] [W] Failed to infer cluster info for NVIDIA GB10, treat it as a L40 node with 123 GB memory. This setting makes no effect if you do not use auto parallel.
+50-[10/08/2026-21:32:17] [TRT-LLM] [W] Provided but not required tensors: {'embed_positions_for_gpt_attention', 'embed_positions', 'rotary_inv_freq'}
+51-[10/08/2026-21:32:17] [TRT-LLM] [I] Set dtype to float16.
+52-[10/08/2026-21:32:17] [TRT-LLM] [I] Set paged_kv_cache to True.
+53-[10/08/2026-21:32:17] [TRT-LLM] [W] Overriding paged_state to False
+54-[10/08/2026-21:32:17] [TRT-LLM] [I] Set paged_state to False.
+55-[10/08/2026-21:32:17] [TRT-LLM] [W] remove_input_padding is enabled, while opt_num_tokens is not set, setting to max_batch_size*max_beam_width. 
+56-
+57-[10/08/2026-21:32:17] [TRT-LLM] [W] padding removal and fMHA are both enabled, max_input_len is not required and will be ignored
+58-[10/08/2026-21:32:17] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+59-[10/08/2026-21:32:17] [TRT-LLM] [W] FP8 Context FMHA is disabled because it must be used together with the fp8 quantization workflow.
+60-[10/08/2026-21:32:18] [TRT] [I] [MemUsageChange] Init CUDA: CPU +2, GPU +0, now: CPU 692, GPU 10402 (MiB)
+61-[10/08/2026-21:33:05] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +1576, GPU +4623, now: CPU 2470, GPU 15271 (MiB)
+62-[10/08/2026-21:33:05] [TRT-LLM] [I] Set nccl_plugin to None.
+63:terminate called after throwing an instance of 'tensorrt_llm::common::TllmException'
+64-  what():  [TensorRT-LLM][ERROR] Assertion failed: Unsupported architecture (/workspace/tensorrt_llm/cpp/tensorrt_llm/kernels/contextFusedMultiHeadAttention/fmhaRunner.cpp:86)
+65-1       0x4003d1e0dfb8 tensorrt_llm::common::throwRuntimeError(char const*, int, char const*) + 120
+66-2       0x4003d20aeaec tensorrt_llm::kernels::FusedMHARunnerV2::FusedMHARunnerV2(tensorrt_llm::kernels::MHARunnerFixedParams) + 460
+67-3       0x4003d244a880 tensorrt_llm::kernels::FmhaDispatcher::FmhaDispatcher(tensorrt_llm::kernels::MHARunnerFixedParams) + 272
+68-4       0x4003d2027bc0 tensorrt_llm::common::op::AttentionOp::initialize() + 1360
+69-5       0x400588df6ac8 tensorrt_llm::plugins::GPTAttentionPlugin* tensorrt_llm::plugins::GPTAttentionPluginCommon::cloneImpl<tensorrt_llm::plugins::GPTAttentionPlugin>() const + 936
+build rc=134 took 96s
+total 0
+drwxr-xr-x 2 <purdue-user> student 10 Oct  8 21:23 .
+drwxr-xr-x 4 <purdue-user> student 65 Oct  8 21:31 ..
+
+===== end (t+194s) =====

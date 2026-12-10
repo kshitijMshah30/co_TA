@@ -1,0 +1,11 @@
+c003.rowdy.rcac.purdue.edu
+Thu Oct  8 09:23:46 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif
+torch 2.14.0a0+4fdf77b940.nv26.08 | cuda build 13.4 | transformers 5.5.4
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+tensorrt_llm 1.3.0rc29
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif trtllm-serve serve /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served_model_name qwen3.5-9b --host 127.0.0.1 --port 8000 --max_seq_len 16384 --kv_cache_free_gpu_memory_fraction 0.45 --no-telemetry --chat_template /scratch/rowdy/<purdue-user>/t23/qwen3.5_nothink.jinja --max_batch_size 16

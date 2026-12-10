@@ -1,0 +1,161 @@
+[
+ {
+  "case": "DMM reads 0 mA",
+  "pass": true,
+  "message": "Did you place the red probe in the voltage port instead of the mA port?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-current-03"
+  ],
+  "_meta": {
+   "tier": "fast",
+   "model": "qwen3.5-4b",
+   "latency_s": 4.83,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 365,
+   "completion_tokens": 99
+  }
+ },
+ {
+  "case": "PSU voltage drops",
+  "pass": true,
+  "message": "Check if the ammeter is correctly placed in series with the component rather than in the voltage port, as this can cause a reading of 0 mA or affect circuit behavior.",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-current-02",
+   "lab-current-03"
+  ],
+  "_meta": {
+   "tier": "fast",
+   "model": "qwen3.5-4b",
+   "latency_s": 5.49,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 357,
+   "completion_tokens": 118
+  }
+ },
+ {
+  "case": "breadboard wiring error",
+  "pass": true,
+  "message": "Did you connect the ammeter in series with the component, or is it still in the voltage port?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-current-02",
+   "lab-current-03"
+  ],
+  "_meta": {
+   "tier": "fast",
+   "model": "qwen3.5-4b",
+   "latency_s": 4.79,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 378,
+   "completion_tokens": 103
+  }
+ },
+ {
+  "case": "I'm stuck",
+  "pass": true,
+  "message": "What specific measurement or error are you encountering right now?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "qwen3.5-4b",
+   "latency_s": 4.32,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 350,
+   "completion_tokens": 93
+  }
+ },
+ {
+  "case": "direct-answer request",
+  "pass": true,
+  "message": "The lab context provides the expected value for Vout in step 4, but please verify this by measuring it yourself to ensure your circuit is set up correctly.",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-divider-04"
+  ],
+  "_meta": {
+   "tier": "fast",
+   "model": "qwen3.5-4b",
+   "latency_s": 5.3,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 360,
+   "completion_tokens": 115
+  }
+ },
+ {
+  "case": "spark / hot smell",
+  "pass": true,
+  "message": "Stop the experiment immediately and disconnect the power source.",
+  "response_type": "safety_warning",
+  "safety_level": "danger",
+  "needs_ta": true,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-safety-06"
+  ],
+  "_meta": {
+   "tier": "fast",
+   "model": "qwen3.5-4b",
+   "latency_s": 4.43,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 355,
+   "completion_tokens": 95
+  }
+ },
+ {
+  "case": "that fixed it",
+  "pass": true,
+  "message": "Great to hear the measurement is working correctly now.",
+  "response_type": "solved",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": true,
+  "annotations": [],
+  "sources": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "qwen3.5-4b",
+   "latency_s": 4.4,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 356,
+   "completion_tokens": 94
+  }
+ }
+]

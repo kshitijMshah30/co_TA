@@ -1,0 +1,73 @@
+-rwxr-xr-x 1 <purdue-user> student 70480 Oct  9 21:54 /scratch/rowdy/<purdue-user>/t23/shim/libsmshim.so
+
+===== environment (t+2s) =====
+c000.rowdy.rcac.purdue.edu
+Fri Oct  9 09:54:22 PM EDT 2026
+NVIDIA GB10, 595.58.03
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+tensorrt_llm 0.21.0
+tensorrt 10.11.0.33
+
+===== 1. convert_checkpoint (HF -> TRT-LLM checkpoint) (t+53s) =====
+checkpoint already converted, reusing
+convert rc=0 took 0s
+total 1247208
+drwxr-xr-x 2 <purdue-user> student         62 Oct  8 21:22 .
+drwxr-xr-x 5 <purdue-user> student        142 Oct  9 21:48 ..
+-rw-r--r-- 1 <purdue-user> student       1908 Oct  8 21:31 config.json
+-rw-r--r-- 1 <purdue-user> student 1277134464 Oct  8 21:31 rank0.safetensors
+
+===== 2. trtllm-build (TensorRT engine) (t+53s) =====
+/var/spool/slurm/job00747/slurm_script: line 44: 573748 Aborted                 (core dumped) $X trtllm-build --checkpoint_dir $W/ckpt --output_dir $W/engine${BTAG:-} --gemm_plugin float16 --max_batch_size 8 --max_input_len 12288 --max_seq_len 16384 ${BUILD_EXTRA:-} > $W/build${BTAG:-}.log 2>&1
+79-
+80-[10/09/2026-21:55:54] [TRT-LLM] [W] padding removal and fMHA are both enabled, max_input_len is not required and will be ignored
+81-[10/09/2026-21:55:54] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+82-[10/09/2026-21:55:54] [TRT-LLM] [W] FP8 Context FMHA is disabled because it must be used together with the fp8 quantization workflow.
+83-[10/09/2026-21:55:55] [TRT] [I] [MemUsageChange] Init CUDA: CPU +2, GPU +0, now: CPU 692, GPU 8641 (MiB)
+84-[smshim] cuDeviceGetAttribute(75) = 12 caller=0x40016c76cbb4
+85-[smshim] cuDeviceGetAttribute(76) = 1 caller=0x40016c76cbc8
+86-[smshim] reporting compute capability 12.1 as 12.0
+87-[10/09/2026-21:56:40] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +1577, GPU +4601, now: CPU 2471, GPU 13485 (MiB)
+88-[10/09/2026-21:56:40] [TRT-LLM] [I] Set nccl_plugin to None.
+89-[smshim] dlsym(cuDevicePrimaryCtxRetain)
+90-[smshim] dlsym(cuDevicePrimaryCtxRelease)
+91-[smshim] dlsym(cuDeviceGet)
+92-[smshim] dlsym(cuDeviceGetAttribute)
+93-[smshim] dlsym(cuDeviceTotalMem_v2)
+94-[smshim] dlsym(cuDeviceGetName)
+95-[smshim] dlsym(cuDeviceCanAccessPeer)
+96-[smshim] dlsym(cuDevicePrimaryCtxRetain)
+97-[smshim] dlsym(cuDevicePrimaryCtxRelease)
+98-[smshim] dlsym(cuDeviceGet)
+99-[smshim] dlsym(cuDeviceGetAttribute)
+100-[smshim] dlsym(cuDeviceTotalMem_v2)
+101-[smshim] dlsym(cuDeviceGetName)
+102-[smshim] dlsym(cuDeviceCanAccessPeer)
+103-[smshim] dlsym(cuDeviceGetAttribute)
+104:terminate called after throwing an instance of 'tensorrt_llm::common::TllmException'
+105-  what():  [TensorRT-LLM][ERROR] Assertion failed: Unsupported architecture (/workspace/tensorrt_llm/cpp/tensorrt_llm/kernels/contextFusedMultiHeadAttention/fmhaRunner.cpp:86)
+106-1       0x4003bde0dfb8 tensorrt_llm::common::throwRuntimeError(char const*, int, char const*) + 120
+107-2       0x4003be0aeaec tensorrt_llm::kernels::FusedMHARunnerV2::FusedMHARunnerV2(tensorrt_llm::kernels::MHARunnerFixedParams) + 460
+108-3       0x4003be44a880 tensorrt_llm::kernels::FmhaDispatcher::FmhaDispatcher(tensorrt_llm::kernels::MHARunnerFixedParams) + 272
+109-4       0x4003be027bc0 tensorrt_llm::common::op::AttentionOp::initialize() + 1360
+110-5       0x400575166ac8 tensorrt_llm::plugins::GPTAttentionPlugin* tensorrt_llm::plugins::GPTAttentionPluginCommon::cloneImpl<tensorrt_llm::plugins::GPTAttentionPlugin>() const + 936
+build rc=134 took 95s
+total 0
+drwxr-xr-x 2 <purdue-user> student  10 Oct  9 21:48 .
+drwxr-xr-x 5 <purdue-user> student 142 Oct  9 21:48 ..
+smshim lines in log: 41
+[c000:573770] [19] /usr/bin/python3(_PyEval_EvalFrameDefault+0x8a0)[0x563004]
+[c000:573770] [20] /usr/bin/python3[0x4c7068]
+[c000:573770] [21] /usr/bin/python3(PyObject_Call+0x118)[0x4c53f8]
+[c000:573770] [22] /usr/bin/python3(_PyEval_EvalFrameDefault+0x3d88)[0x5664ec]
+[c000:573770] [23] /usr/bin/python3(_PyObject_Call_Prepend+0x1b4)[0x4c4a34]
+[c000:573770] [24] /usr/bin/python3[0x528810]
+[c000:573770] [25] /usr/bin/python3(_PyObject_MakeTpCall+0x130)[0x4c2f20]
+[c000:573770] [26] /usr/bin/python3(_PyEval_EvalFrameDefault+0x8a0)[0x563004]
+[c000:573770] [27] /usr/bin/python3[0x4c7068]
+[c000:573770] [28] /usr/bin/python3(PyObject_Call+0x118)[0x4c53f8]
+[c000:573770] [29] /usr/bin/python3(_PyEval_EvalFrameDefault+0x3d88)[0x5664ec]
+[c000:573770] *** End of error message ***
+
+===== end (t+148s) =====
