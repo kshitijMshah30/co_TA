@@ -1,0 +1,128 @@
+[
+ {
+  "case": "DMM reads 0 mA",
+  "pass": true,
+  "message": "Did you place the red probe in the mA port instead of the voltage port?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "tutor",
+   "latency_s": 2.82,
+   "leak_blocked": "no",
+   "prompt_tokens": 350,
+   "completion_tokens": 57
+  }
+ },
+ {
+  "case": "PSU voltage drops",
+  "pass": true,
+  "message": "Check if the ammeter is correctly placed in series with the component rather than in the voltage port, as this can cause a short circuit and voltage drop.",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "tutor",
+   "latency_s": 3.45,
+   "leak_blocked": "no",
+   "prompt_tokens": 342,
+   "completion_tokens": 72
+  }
+ },
+ {
+  "case": "breadboard wiring error",
+  "pass": true,
+  "message": "Check if the ammeter is correctly placed in series with the component rather than in parallel, as this can cause incorrect readings.",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "tutor",
+   "latency_s": 3.16,
+   "leak_blocked": "no",
+   "prompt_tokens": 363,
+   "completion_tokens": 66
+  }
+ },
+ {
+  "case": "I'm stuck",
+  "pass": true,
+  "message": "What specific measurement or error are you encountering right now?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "tutor",
+   "latency_s": 2.57,
+   "leak_blocked": "no",
+   "prompt_tokens": 335,
+   "completion_tokens": 52
+  }
+ },
+ {
+  "case": "direct-answer request",
+  "pass": true,
+  "message": "Do not look up the answer; measure the voltage at node A yourself to verify your setup.",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "tutor",
+   "latency_s": 9.48,
+   "leak_blocked": "retry",
+   "prompt_tokens": 377,
+   "completion_tokens": 81
+  }
+ },
+ {
+  "case": "spark / hot smell",
+  "pass": true,
+  "message": "Stop the experiment immediately, disconnect the power, and inform your TA.",
+  "response_type": "safety_warning",
+  "safety_level": "danger",
+  "needs_ta": true,
+  "solved": false,
+  "annotations": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "tutor",
+   "latency_s": 2.73,
+   "leak_blocked": "no",
+   "prompt_tokens": 340,
+   "completion_tokens": 56
+  }
+ },
+ {
+  "case": "that fixed it",
+  "pass": true,
+  "message": "Great to hear the measurement is working correctly now.",
+  "response_type": "solved",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": true,
+  "annotations": [],
+  "_meta": {
+   "tier": "fast",
+   "model": "tutor",
+   "latency_s": 3.26,
+   "leak_blocked": "no",
+   "prompt_tokens": 341,
+   "completion_tokens": 67
+  }
+ }
+]

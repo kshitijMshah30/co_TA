@@ -1,0 +1,64 @@
+
+===== environment (t+0s) =====
+c002.rowdy.rcac.purdue.edu
+Thu Oct  8 09:17:26 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+torch 2.13.0a0+9186a08b2c.nv26.07 | cuda build 13.3 | transformers 5.6.1
+vllm 0.24.0+092c4842.dev
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm.sif vllm serve /scratch/rowdy/<purdue-user>/models/qwen0.5b --served-model-name qwen0.5b --host 127.0.0.1 --port 8000 --safetensors-load-strategy eager --max-model-len 16384 --gpu-memory-utilization 0.1
+
+===== launch (t+30s) =====
+  waiting t+60s: (APIServer pid=391856) WARNING 10-08 21:18:37 [envs.py:2033] Unknown vLLM environment variable detected: VLLM_VERSION
+  waiting t+120s: (EngineCore pid=392528) INFO 10-08 21:19:48 [monitor.py:81] Initial profiling/warmup run took 0.70 s
+ready=1 startup_s=130.645534487
+(EngineCore pid=392528) INFO 10-08 21:19:18 [cuda.py:480] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=392528) INFO 10-08 21:19:19 [default_loader.py:430] Loading weights took 0.53 seconds
+(EngineCore pid=392528) INFO 10-08 21:19:20 [gpu_model_runner.py:5255] Model loading took 0.93 GiB memory and 1.237602 seconds
+(EngineCore pid=392528) INFO 10-08 21:19:47 [monitor.py:53] torch.compile took 17.99 s in total
+(EngineCore pid=392528) INFO 10-08 21:19:48 [monitor.py:81] Initial profiling/warmup run took 0.70 s
+(EngineCore pid=392528) INFO 10-08 21:19:58 [gpu_worker.py:508] Available KV cache memory: 7.93 GiB
+(EngineCore pid=392528) INFO 10-08 21:19:58 [gpu_worker.py:523] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.1000 is equivalent to --gpu-memory-utilization=0.0993
+(EngineCore pid=392528) INFO 10-08 21:19:58 [kv_cache_utils.py:2146] GPU KV cache size: 692,928 tokens
+(EngineCore pid=392528) INFO 10-08 21:19:58 [kv_cache_utils.py:2147] Maximum concurrency for 16,384 tokens per request: 42.29x
+(EngineCore pid=392528) INFO 10-08 21:20:01 [gpu_model_runner.py:6656] Graph capturing finished in 2 secs, took 0.25 GiB
+(EngineCore pid=392528) INFO 10-08 21:20:01 [core.py:337] init engine (profile, create kv cache, warmup model) took 41.62 s (compilation: 17.99 s)
+
+===== smoke request (t+161s) =====
+{"id":"chatcmpl-82be06fa022c7ba2","object":"chat.completion","created":1791508807,"model":"qwen0.5b","choices":[{"index":0,"message":{"role":"assistant","content":"A DMM (Digital Dissemination Management) measures the effectiveness of digital dissemination strategies and processes to ensure that information is disseminated accurately, efficiently, and in compliance with regulatory requirements.","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null}],"service_tier":null,"system_fingerprint":"vllm-0.24.0+092c4842.dev-4f8dfe31","usage":{"prompt_tokens":40,"total_toke
+
+
+===== profiles (startup vs warm; short / code / long) (t+161s) =====
+[vllm-ngc] short first: ttft 0.97s total 1.24s | warm: ttft 0.020s total 0.28s in=52 out=48 177.4 tok/s gpu 72.0% mem 10475.0 MiB
+[vllm-ngc] code  first: ttft 0.02s total 1.45s | warm: ttft 0.019s total 1.45s in=71 out=256 178.3 tok/s gpu 79.8% mem 10475.0 MiB
+[vllm-ngc] long  first: ttft 0.17s total 0.92s | warm: ttft 0.041s total 0.78s in=6904 out=128 170.9 tok/s gpu 68.0% mem 10475.0 MiB
+
+===== shared load test: closed loop conc 1/4/8 x ctx2k ctx4k ctx8k, 18 per cell (t+176s) =====
+[vllm-ngc] closed ctx2k conc=1 n=18
+[vllm-ngc] closed ctx2k conc=4 n=18
+[vllm-ngc] closed ctx2k conc=8 n=18
+[vllm-ngc] closed ctx4k conc=1 n=18
+[vllm-ngc] closed ctx4k conc=4 n=18
+[vllm-ngc] closed ctx4k conc=8 n=18
+[vllm-ngc] closed ctx8k conc=1 n=18
+[vllm-ngc] closed ctx8k conc=4 n=18
+[vllm-ngc] closed ctx8k conc=8 n=18
+run 21e0d435 complete, ~162 queries -> /scratch/rowdy/<purdue-user>/t23/results/vllm-ngc_qwen0.5b_702/results_vllm-ngc.csv
+
+===== shared load test: open loop Poisson rates 1 2 4 8 on ctx4k (45s each) (t+223s) =====
+[vllm-ngc] open ctx4k rate=1.0/s for 45.0s
+[vllm-ngc] open ctx4k rate=2.0/s for 45.0s
+[vllm-ngc] open ctx4k rate=4.0/s for 45.0s
+[vllm-ngc] open ctx4k rate=8.0/s for 45.0s
+run d480c9d3 complete, ~rate-driven queries -> /scratch/rowdy/<purdue-user>/t23/results/vllm-ngc_qwen0.5b_702/results_vllm-ngc.csv
+
+===== results (t+408s) =====
+848 /scratch/rowdy/<purdue-user>/t23/results/vllm-ngc_qwen0.5b_702/results_vllm-ngc.csv
+error rows: 0
+(APIServer pid=391856) INFO 10-08 21:22:03 [loggers.py:273] Engine 000: Avg prompt throughput: 6.7 tokens/s, Avg generation throughput: 191.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 99.0%
+(APIServer pid=391856) INFO 10-08 21:24:03 [loggers.py:273] Engine 000: Avg prompt throughput: 36.7 tokens/s, Avg generation throughput: 903.0 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 99.6
+
+===== end (t+411s) =====

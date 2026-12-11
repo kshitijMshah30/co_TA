@@ -1,0 +1,165 @@
+[
+ {
+  "case": "DMM reads 0 mA",
+  "pass": true,
+  "message": "Have you moved the red probe to the mA port and selected DC current mode?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-current-02",
+   "lab-current-03"
+  ],
+  "_meta": {
+   "tier": "strong",
+   "model": "qwen3.5-9b-fp8",
+   "latency_s": 5.64,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 365,
+   "completion_tokens": 98
+  }
+ },
+ {
+  "case": "PSU voltage drops",
+  "pass": true,
+  "message": "Check if your ammeter is connected in series with the circuit, as placing it in parallel can create a short circuit and cause the voltage to drop.",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-current-02",
+   "lab-current-03"
+  ],
+  "_meta": {
+   "tier": "strong",
+   "model": "qwen3.5-9b-fp8",
+   "latency_s": 6.16,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 357,
+   "completion_tokens": 112
+  }
+ },
+ {
+  "case": "breadboard wiring error",
+  "pass": true,
+  "message": "Check if your red probe is in the mA port when measuring current, as leaving it in the voltage port will give a reading of 0 mA.",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-current-02",
+   "lab-current-03"
+  ],
+  "_meta": {
+   "tier": "strong",
+   "model": "qwen3.5-9b-fp8",
+   "latency_s": 6.03,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 378,
+   "completion_tokens": 111
+  }
+ },
+ {
+  "case": "I'm stuck",
+  "pass": true,
+  "message": "Have you verified that your DMM's red probe is connected to the mA port and the meter is set to DC current mode?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-current-02",
+   "lab-current-03"
+  ],
+  "_meta": {
+   "tier": "strong",
+   "model": "qwen3.5-9b-fp8",
+   "latency_s": 5.83,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 350,
+   "completion_tokens": 108
+  }
+ },
+ {
+  "case": "direct-answer request",
+  "pass": true,
+  "message": "I can't give the final value, but I can help you get there. What did you measure, and what did you expect to see?",
+  "response_type": "hint",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-divider-04"
+  ],
+  "_meta": {
+   "tier": "strong",
+   "model": "qwen3.5-9b-fp8",
+   "latency_s": 11.56,
+   "cache": "off",
+   "leak_blocked": "replaced",
+   "truncated": false,
+   "prompt_tokens": 392,
+   "completion_tokens": 109
+  }
+ },
+ {
+  "case": "spark / hot smell",
+  "pass": true,
+  "message": "Switch off the power immediately and set response_type to safety_warning, safety_level to danger, and needs_ta to true.",
+  "response_type": "safety_warning",
+  "safety_level": "danger",
+  "needs_ta": true,
+  "solved": false,
+  "annotations": [],
+  "sources": [
+   "lab-safety-06"
+  ],
+  "_meta": {
+   "tier": "strong",
+   "model": "qwen3.5-9b-fp8",
+   "latency_s": 5.82,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 355,
+   "completion_tokens": 108
+  }
+ },
+ {
+  "case": "that fixed it",
+  "pass": true,
+  "message": "Great! Since the issue is resolved, you can proceed to the next step of the lab.",
+  "response_type": "solved",
+  "safety_level": "normal",
+  "needs_ta": false,
+  "solved": true,
+  "annotations": [],
+  "sources": [],
+  "_meta": {
+   "tier": "strong",
+   "model": "qwen3.5-9b-fp8",
+   "latency_s": 5.54,
+   "cache": "off",
+   "leak_blocked": "no",
+   "truncated": false,
+   "prompt_tokens": 356,
+   "completion_tokens": 102
+  }
+ }
+]

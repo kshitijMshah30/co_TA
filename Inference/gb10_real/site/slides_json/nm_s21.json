@@ -1,0 +1,576 @@
+[
+{
+"createSlide": {
+"objectId": "nm_s21",
+"insertionIndex": 20,
+"slideLayoutReference": {
+"layoutId": "p19"
+}
+}
+},
+{
+"updatePageProperties": {
+"objectId": "nm_s21",
+"pageProperties": {
+"pageBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+}
+},
+"fields": "pageBackgroundFill"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s21_e01",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s21",
+"size": {
+"width": {
+"magnitude": 700,
+"unit": "PT"
+},
+"height": {
+"magnitude": 18,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 19,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s21_e01",
+"text": "NEHA / RESULTS"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e01",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 14
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.25,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.7490196078431373,
+"green": 0.788235294117647,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s21_e01",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s21_e02",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s21",
+"size": {
+"width": {
+"magnitude": 870,
+"unit": "PT"
+},
+"height": {
+"magnitude": 44,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 50,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s21_e02",
+"text": "The serving setup decides the wait"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e02",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 34
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 26,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s21_e02",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s21_e03",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s21",
+"size": {
+"width": {
+"magnitude": 50,
+"unit": "PT"
+},
+"height": {
+"magnitude": 18,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 870,
+"translateY": 506,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s21_e03",
+"text": "21"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e03",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 2
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 10.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.7803921568627451,
+"green": 0.796078431372549,
+"blue": 0.8745098039215686
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s21_e03",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createImage": {
+"objectId": "nm_s21_e04",
+"url": "https://purdue-ai-ta-gb10.netlify.app/slides/wait_by_setup.png",
+"elementProperties": {
+"pageObjectId": "nm_s21",
+"size": {
+"width": {
+"magnitude": 560,
+"unit": "PT"
+},
+"height": {
+"magnitude": 257.35294117647055,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 40,
+"translateY": 108,
+"unit": "PT"
+}
+}
+}
+},
+{
+"createShape": {
+"objectId": "nm_s21_e05",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s21",
+"size": {
+"width": {
+"magnitude": 552,
+"unit": "PT"
+},
+"height": {
+"magnitude": 120,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 372,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s21_e05",
+"text": "Recorded on the GB10 on Oct 21 with mixed lab questions. *In these runs vLLM reused the shared lab manual between students (prefix caching) and the TensorRT-LLM build did not. In a like-for-like test without that, TensorRT-LLM was faster: slowest full answer 12.4 s vs 16.1 s (8 students, Qwen3.5-9B, mean of 3 runs)."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 317
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 10,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.7490196078431373,
+"green": 0.788235294117647,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s21_e05",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s21_e06",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s21",
+"size": {
+"width": {
+"magnitude": 295,
+"unit": "PT"
+},
+"height": {
+"magnitude": 390,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 625,
+"translateY": 108,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s21_e06",
+"text": "Use a serving engine\nPlain PyTorch answers one student at a time, so the 8th student waits 24 s for a first word. vLLM answers them together: 0.35 s.\nA bigger model costs little here\nThe 9B model, compressed to 8-bit, is almost as quick as the 4B: 1.6 s vs 1.3 s with 32 students.\nIt holds up\n4 GPUs behind a load balancer: 64 students at once, 0 failures. Two-hour test: 3,553 questions, 0 failed."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 20
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 21,
+"endIndex": 149
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 150,
+"endIndex": 182
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 183,
+"endIndex": 280
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 281,
+"endIndex": 292
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s21_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 293,
+"endIndex": 398
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s21_e06",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 7,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+}
+]

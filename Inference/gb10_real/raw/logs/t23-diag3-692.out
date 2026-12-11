@@ -1,0 +1,106 @@
+c001.rowdy.rcac.purdue.edu
+Thu Oct  8 20:05:27 EDT 2026
+drwxr-xr-x 3 root root 4096 Oct  3 19:44 /localscratch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5  3.5T   28K  3.3T   1% /localscratch
+mkdir: cannot create directory '/localscratch/<purdue-user>': Permission denied
+ls: cannot access '/localscratch/<purdue-user>': No such file or directory
+
+===== A. NFS scratch, read() no mmap (t+1s) =====
+[  11.70s] file=/scratch/rowdy/<purdue-user>/models/qwen0.5b/model.safetensors mode=read
+[  12.11s] cuda init ok
+[  12.32s] read() 290 tensors into RAM
+[  12.33s] read->cuda ok
+[  12.33s] DONE
+rc=0
+
+===== B. NFS scratch, mmap->clone->cuda (t+17s) =====
+[  12.69s] file=/scratch/rowdy/<purdue-user>/models/qwen0.5b/model.safetensors mode=clone
+[  13.04s] cuda init ok
+[  13.19s] mmap->clone->cuda ok for 20 tensors
+[  13.19s] DONE
+rc=0
+
+===== C. local nvme ext4, mmap->cuda (t+33s) =====
+Traceback (most recent call last):
+    f = sorted(glob.glob(os.path.join(sys.argv[1], "*.safetensors")))[0]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+rc=1
+
+===== D. /dev/shm tmpfs, mmap->cuda (t+47s) =====
+[  12.01s] file=/dev/shm/<purdue-user>/qwen0.5b/model.safetensors mode=mmap
+[  12.35s] cuda init ok
+[  12.44s]   model.embed_tokens.weight (151936, 896) -> cuda ok
+[  12.44s]   model.layers.0.input_layernorm.weight (896,) -> cuda ok
+Timeout (0:01:30)!
+rc=1
+
+===== E. NFS scratch, mmap->cuda (expected to hang) (t+137s) =====
+[  10.50s] file=/scratch/rowdy/<purdue-user>/models/qwen0.5b/model.safetensors mode=mmap
+[  10.83s] cuda init ok
+[  10.90s]   model.embed_tokens.weight (151936, 896) -> cuda ok
+[  10.90s]   model.layers.0.input_layernorm.weight (896,) -> cuda ok
+Timeout (0:01:30)!
+  File "/scratch/rowdy/<purdue-user>/t23/mmapcheck.py", line 17 in <module>
+rc=1
+
+===== F. full transformers load+generate from local nvme (t+228s) =====
+[  27.91s] imports ok torch 2.13.0+cu130 transformers 5.17.0
+Traceback (most recent call last):
+    hf_hub_download(
+    validate_repo_id(arg_value)
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/localscratch/<purdue-user>/qwen0.5b'. Use `repo_type` argument if needed.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    raise OSError(f"{e}") from e
+OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/localscratch/<purdue-user>/qwen0.5b'. Use `repo_type` argument if needed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+    hf_hub_download(
+    validate_repo_id(arg_value)
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/localscratch/<purdue-user>/qwen0.5b'. Use `repo_type` argument if needed.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+    tok = AutoTokenizer.from_pretrained(p, local_files_only=True); say("tokenizer ok")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    raise OSError(f"{e}") from e
+OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/localscratch/<purdue-user>/qwen0.5b'. Use `repo_type` argument if needed.
+rc=1
+
+===== G. bare miniforge env, NFS mmap->cuda (t+260s) =====
+Traceback (most recent call last):
+  File "/scratch/rowdy/<purdue-user>/t23/mmapcheck.py", line 7, in <module>
+    from safetensors import safe_open
+ModuleNotFoundError: No module named 'safetensors'
+rc=0
+
+===== end (t+264s) =====

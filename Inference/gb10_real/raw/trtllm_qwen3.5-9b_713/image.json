@@ -1,0 +1,49 @@
+{
+ "engine": "trtllm",
+ "model": "qwen3.5-9b",
+ "max_tokens": 48,
+ "ok": true,
+ "first": {
+  "ttft_s": 1.881,
+  "total_s": 5.275,
+  "prompt_tokens": 237,
+  "out_tokens": 48,
+  "text": "Based on the image provided, here are the colors of each quadrant:\n\n- **Top-left**: Red  \n- **Top-right**: Green  \n- **Bottom-left**: Blue  \n- **Bottom-right**: Yellow  \n\nThis arrangement is commonly associated"
+ },
+ "warm": [
+  {
+   "ttft_s": 0.161,
+   "total_s": 3.567,
+   "prompt_tokens": 237,
+   "out_tokens": 48,
+   "text": "Based on the image provided, here are the colors of each quadrant:\n\n- **Top-left**: Red  \n- **Top-right**: Green  \n- **Bottom-left**: Blue  \n- **Bottom-right**: Yellow  \n\nThis arrangement is commonly associated"
+  },
+  {
+   "ttft_s": 0.157,
+   "total_s": 3.555,
+   "prompt_tokens": 237,
+   "out_tokens": 48,
+   "text": "Based on the image provided, here are the colors of each quadrant:\n\n- **Top-left**: Red  \n- **Top-right**: Green  \n- **Bottom-left**: Blue  \n- **Bottom-right**: Yellow  \n\nThis arrangement is commonly associated"
+  },
+  {
+   "ttft_s": 0.159,
+   "total_s": 3.566,
+   "prompt_tokens": 237,
+   "out_tokens": 48,
+   "text": "Based on the image provided, here are the colors of each quadrant:\n\n- **Top-left**: Red  \n- **Top-right**: Green  \n- **Bottom-left**: Blue  \n- **Bottom-right**: Yellow  \n\nThis arrangement is commonly associated"
+  }
+ ],
+ "colours_named": [
+  "red",
+  "green",
+  "blue",
+  "yellow"
+ ],
+ "conc4": {
+  "n": 12,
+  "ttft_p50": 0.377,
+  "ttft_max": 0.948,
+  "total_p50": 3.545,
+  "total_max": 4.109
+ }
+}

@@ -1,0 +1,151 @@
+
+===== environment (t+0s) =====
+c004.rowdy.rcac.purdue.edu
+Thu Oct  8 21:19:27 EDT 2026
+NVIDIA GB10, 595.58.03
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+tensorrt_llm 0.21.0
+tensorrt 10.11.0.33
+
+===== trtllm-serve help (0.21) (t+56s) =====
+[2026-10-08 21:20:50] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+2026-10-08 21:21:06,242 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py:2406: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+Usage: trtllm-serve [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  disaggregated             Running server in disaggregated mode
+  disaggregated_mpi_worker  Launching disaggregated MPI worker
+  serve                     Running an OpenAI API compatible server
+  --port INTEGER                  Port of the server.
+  --backend [pytorch]             Set to 'pytorch' for pytorch path. Default
+                                  is cpp path.
+  --log_level [internal_error|error|warning|info|verbose|debug|trace]
+                                  The logging level.
+  --max_beam_width INTEGER        Maximum number of beams for beam search
+                                  decoding.
+  --max_batch_size INTEGER        Maximum number of requests that the engine
+                                  can schedule.
+  --max_num_tokens INTEGER        Maximum number of batched input tokens after
+                                  padding is removed in each batch.
+  --max_seq_len INTEGER           Maximum total length of one request,
+                                  including prompt and outputs. If
+                                  unspecified, the value is deduced from the
+                                  model config.
+  --tp_size INTEGER               Tensor parallelism size.
+  --pp_size INTEGER               Pipeline parallelism size.
+  --ep_size INTEGER               expert parallelism size
+  --cluster_size INTEGER          expert cluster parallelism size
+  --gpus_per_node INTEGER         Number of GPUs per node. Default to None,
+                                  and it will be detected automatically.
+  --kv_cache_free_gpu_memory_fraction FLOAT
+                                  Free GPU memory fraction reserved for KV
+                                  Cache, after allocating model weights and
+                                  buffers.
+  --num_postprocess_workers INTEGER
+                                  [Experimental] Number of workers to
+                                  postprocess raw responses to comply with
+                                  OpenAI protocol.
+  --trust_remote_code             Flag for HF transformers.
+  --extra_llm_api_options TEXT    Path to a YAML file that overwrites the
+                                  parameters specified by trtllm-serve.
+  --reasoning_parser [deepseek-r1]
+                                  [Experimental] Specify the parser for
+                                  reasoning models.
+  --metadata_server_config_file TEXT
+                                  Path to metadata server config file
+  --server_role TEXT              Server role. Specify this value only if
+                                  running in disaggregated mode.
+  --help                          Show this message and exit.
+
+===== 1. convert_checkpoint (HF -> TRT-LLM checkpoint) (t+152s) =====
+[2026-10-08 21:22:25] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+2026-10-08 21:22:36,943 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py:2406: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+0.21.0
+0it [00:00, ?it/s]4it [00:00, 28.58it/s]41it [00:00, 197.83it/s]82it [00:00, 281.87it/s]122it [00:00, 323.18it/s]156it [00:00, 325.00it/s]193it [00:00, 337.51it/s]198it [00:00, 291.64it/s]
+Total time of converting checkpoints: 00:00:02
+convert rc=0 took 45s
+total 1247208
+drwxr-xr-x 2 <purdue-user> student         62 Oct  8 21:22 .
+drwxr-xr-x 3 <purdue-user> student         26 Oct  8 21:22 ..
+-rw-r--r-- 1 <purdue-user> student       1908 Oct  8 21:22 config.json
+-rw-r--r-- 1 <purdue-user> student 1277134464 Oct  8 21:22 rank0.safetensors
+
+===== 2. trtllm-build (TensorRT engine) (t+197s) =====
+21            0x4c53f8 PyObject_Call + 280
+22            0x5664ec _PyEval_EvalFrameDefault + 15752
+23            0x4c4a34 _PyObject_Call_Prepend + 436
+24            0x528810 /usr/bin/python3() [0x528810]
+25            0x4c5384 PyObject_Call + 164
+26            0x5664ec _PyEval_EvalFrameDefault + 15752
+27            0x4c7068 /usr/bin/python3() [0x4c7068]
+28            0x4c53f8 PyObject_Call + 280
+29            0x5664ec _PyEval_EvalFrameDefault + 15752
+30            0x4c7068 /usr/bin/python3() [0x4c7068]
+31            0x4c53f8 PyObject_Call + 280
+32            0x5664ec _PyEval_EvalFrameDefault + 15752
+33            0x4c4a34 _PyObject_Call_Prepend + 436
+34            0x528810 /usr/bin/python3() [0x528810]
+35            0x4c5384 PyObject_Call + 164
+36            0x5664ec _PyEval_EvalFrameDefault + 15752
+37            0x561354 PyEval_EvalCode + 304
+38            0x59a4b4 /usr/bin/python3() [0x59a4b4]
+39            0x680e64 /usr/bin/python3() [0x680e64]
+40            0x680a38 _PyRun_SimpleFileObject + 404
+41            0x680804 _PyRun_AnyFileObject + 84
+42            0x68b7fc Py_RunMain + 732
+43            0x68b3b8 Py_BytesMain + 40
+44      0x40002be884c4 /lib/aarch64-linux-gnu/libc.so.6(+0x284c4) [0x40002be884c4]
+45      0x40002be88598 __libc_start_main + 152
+46            0x5f52f0 _start + 48
+[c004:387673] *** Process received signal ***
+[c004:387673] Signal: Aborted (6)
+[c004:387673] Signal code:  (-6)
+[c004:387673] [ 0] linux-vdso.so.1(__kernel_rt_sigreturn+0x0)[0x40002bd00868]
+[c004:387673] [ 1] /lib/aarch64-linux-gnu/libc.so.6(+0x87608)[0x40002bee7608]
+[c004:387673] [ 2] /lib/aarch64-linux-gnu/libc.so.6(gsignal+0x1c)[0x40002be9cb3c]
+[c004:387673] [ 3] /lib/aarch64-linux-gnu/libc.so.6(abort+0xf4)[0x40002be87e00]
+[c004:387673] [ 4] /lib/aarch64-linux-gnu/libstdc++.so.6(_ZN9__gnu_cxx27__verbose_terminate_handlerEv+0x1d8)[0x40009d61d4d8]
+[c004:387673] [ 5] /lib/aarch64-linux-gnu/libstdc++.so.6(+0xaa570)[0x40009d61a570]
+[c004:387673] [ 6] /lib/aarch64-linux-gnu/libstdc++.so.6(__cxa_call_terminate+0x44)[0x40009d610dec]
+[c004:387673] [ 7] /lib/aarch64-linux-gnu/libstdc++.so.6(__gxx_personality_v0+0xa4)[0x40009d619964]
+[c004:387673] [ 8] /lib/aarch64-linux-gnu/libgcc_s.so.1(+0x17354)[0x40009d817354]
+[c004:387673] [ 9] /lib/aarch64-linux-gnu/libgcc_s.so.1(_Unwind_Resume+0x84)[0x40009d817924]
+[c004:387673] [10] /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so(_ZN12tensorrt_llm7kernels14FmhaDispatcherC2ENS0_20MHARunnerFixedParamsE+0x2fc)[0x4003c244aa6c]
+[c004:387673] [11] /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so(_ZN12tensorrt_llm6common2op11AttentionOp10initializeEv+0x550)[0x4003c2027bc0]
+[c004:387673] [12] /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libnvinfer_plugin_tensorrt_llm.so(_ZNK12tensorrt_llm7plugins24GPTAttentionPluginCommon9cloneImplINS0_18GPTAttentionPluginEEEPT_v+0x3a8)[0x400578f96ac8]
+[c004:387673] [13] /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1cc7a84)[0x400166ec7a84]
+[c004:387673] [14] /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1c553d8)[0x400166e553d8]
+[c004:387673] [15] /usr/local/lib/python3.12/dist-packages/tensorrt/tensorrt.so(+0x107eac)[0x400164ff7eac]
+[c004:387673] [16] /usr/local/lib/python3.12/dist-packages/tensorrt/tensorrt.so(+0x366a8)[0x400164f266a8]
+[c004:387673] [17] /usr/bin/python3[0x503574]
+[c004:387673] [18] /usr/bin/python3(_PyObject_MakeTpCall+0x78)[0x4c2e68]
+[c004:387673] [19] /usr/bin/python3(_PyEval_EvalFrameDefault+0x8a0)[0x563004]
+[c004:387673] [20] /usr/bin/python3[0x4c7068]
+[c004:387673] [21] /usr/bin/python3(PyObject_Call+0x118)[0x4c53f8]
+[c004:387673] [22] /usr/bin/python3(_PyEval_EvalFrameDefault+0x3d88)[0x5664ec]
+[c004:387673] [23] /usr/bin/python3(_PyObject_Call_Prepend+0x1b4)[0x4c4a34]
+[c004:387673] [24] /usr/bin/python3[0x528810]
+[c004:387673] [25] /usr/bin/python3(_PyObject_MakeTpCall+0x130)[0x4c2f20]
+[c004:387673] [26] /usr/bin/python3(_PyEval_EvalFrameDefault+0x8a0)[0x563004]
+[c004:387673] [27] /usr/bin/python3[0x4c7068]
+[c004:387673] [28] /usr/bin/python3(PyObject_Call+0x118)[0x4c53f8]
+[c004:387673] [29] /usr/bin/python3(_PyEval_EvalFrameDefault+0x3d88)[0x5664ec]
+[c004:387673] *** End of error message ***
+build rc=134 took 97s
+total 0
+drwxr-xr-x 2 <purdue-user> student 10 Oct  8 21:23 .
+drwxr-xr-x 4 <purdue-user> student 44 Oct  8 21:23 ..
+
+===== end (t+294s) =====

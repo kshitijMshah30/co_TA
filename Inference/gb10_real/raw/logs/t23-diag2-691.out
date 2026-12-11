@@ -1,0 +1,498 @@
+c000.rowdy.rcac.purdue.edu
+Thu Oct  8 19:54:53 EDT 2026
+
+===== loadcheck 0.5b: vllm-gb10.sif (t+0s) =====
+[  29.54s] imports ok torch 2.13.0+cu130 transformers 5.17.0
+[  29.93s] tokenizer ok
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:51,  5.66it/s]Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+Timeout (0:01:00)!
+Thread 0x000040012df3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 60 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012dc0f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d9ef180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d7cf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040012d5bf180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1240 in _materialize_copy
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1262 in _job
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 92 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x0000400008054640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 970 in materialize_tensors
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1008 in convert
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 1754 in convert_and_load_state_dict_in_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4456 in _load_pretrained_model
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4313 in from_pretrained
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402 in from_pretrained
+  File "/scratch/rowdy/<purdue-user>/t23/loadcheck.py", line 10 in <module>
+rc=124
+
+===== loadcheck 0.5b: vllm.sif (t+601s) =====
+[  26.97s] imports ok torch 2.13.0a0+9186a08b2c.nv26.07 transformers 5.6.1
+[  27.39s] tokenizer ok
+[2026-10-08T20:05:23.769] error: *** JOB 691 ON c000 CANCELLED AT 2026-10-08T20:05:23 DUE to SIGNAL Terminated ***

@@ -1,0 +1,19 @@
+
+===== environment (t+0s) =====
+c000.rowdy.rcac.purdue.edu
+Thu Oct  8 10:02:14 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/tritonserver_25_08-trtllm-python-py3.sif
+torch 2.8.0a0+5228986c39.nv25.05 | cuda build 12.9 | transformers 4.51.3
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+tensorrt_llm 0.21.0
+tensorrt 10.11.0.33
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/tritonserver_25_08-trtllm-python-py3.sif trtllm-serve serve /scratch/rowdy/<purdue-user>/t23/trt_engines/qwen0.5b/engine --tokenizer /scratch/rowdy/<purdue-user>/models/qwen0.5b --host 127.0.0.1 --port 8000 --max_batch_size 8
+
+===== launch (t+50s) =====
+  waiting t+60s: mpi4py.MPI.Exception: MPI_ERR_SPAWN: could not spawn processes
+  waiting t+120s: mpi4py.MPI.Exception: MPI_ERR_SPAWN: could not spawn processes
+[2026-10-08T22:05:21.803] error: *** JOB 716 ON c000 CANCELLED AT 2026-10-08T22:05:21 DUE to SIGNAL Terminated ***

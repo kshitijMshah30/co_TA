@@ -1,0 +1,1455 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GB10 TA Serving Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a lab bench. A sticky instrument bar, the live/replay console first, then the evidence as numbered
+   report sections. Light = graph-paper lab notebook, dark = oscilloscope screen. Series follow scope channel colours. */
+:root{
+  --bg:#f6f6f2; --panel:#ffffff; --panel2:#f0f0ea; --line:#dcdcd2; --line2:#c8c8bc;
+  --ink:#16191c; --ink2:#4a5058; --muted:#7a8088; --gridln:#e4e4dc;
+  --accent:#0b6e8a; --accent-ink:#ffffff;
+  --ch1:#a87c00; --ch2:#0086b3; --ch3:#c0307a; --ch4:#2f8a3c; --ch5:#6455c9; --ch6:#c4601c;
+  --good:#1f7a36; --warn:#a85d00; --crit:#b3261e;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1517; --panel:#111c1f; --panel2:#0e181b; --line:#203033; --line2:#2b3e42;
+  --ink:#e8f0ef; --ink2:#a9bbbb; --muted:#6f8686; --gridln:#18272a;
+  --accent:#36b6d0; --accent-ink:#06191d;
+  --ch1:#b88c0c; --ch2:#1f9fbd; --ch3:#cc4f8a; --ch4:#3a9e52; --ch5:#7f6ee0; --ch6:#d06d2c;
+  --good:#3fb563; --warn:#e0953a; --crit:#ef5b52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1517; --panel:#111c1f; --panel2:#0e181b; --line:#203033; --line2:#2b3e42;
+  --ink:#e8f0ef; --ink2:#a9bbbb; --muted:#6f8686; --gridln:#18272a;
+  --accent:#36b6d0; --accent-ink:#06191d;
+  --ch1:#b88c0c; --ch2:#1f9fbd; --ch3:#cc4f8a; --ch4:#3a9e52; --ch5:#7f6ee0; --ch6:#d06d2c;
+  --good:#3fb563; --warn:#e0953a; --crit:#ef5b52; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);
+  background-image:linear-gradient(var(--gridln) 1px,transparent 1px),linear-gradient(90deg,var(--gridln) 1px,transparent 1px);
+  background-size:24px 24px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;min-width:0;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;padding-block:10px;flex-wrap:wrap}
+.brand{font:700 18px/1 var(--display);letter-spacing:.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+@media (max-width:700px){nav{order:3;flex-basis:100%}}
+nav a{white-space:nowrap;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);text-decoration:none;padding:7px 8px;border-radius:6px}
+nav a:hover{background:var(--panel2);color:var(--ink)}
+.mode{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.1em;padding:7px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.mode i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.mode.live{color:var(--good);border-color:var(--good)} .mode.live i{background:var(--good);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.04;font-weight:700;letter-spacing:-.01em;max-width:18ch}
+h2{font-size:26px;font-weight:700}
+h3{font-size:15px;font-weight:600}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--ink2);max-width:64ch;margin:12px 0 0;font-size:16px}
+section{padding-block:44px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:baseline;margin-bottom:18px}
+.shead .num{font:600 13px/1 var(--mono);color:var(--muted);grid-row:span 2;padding-top:8px}
+.shead p{grid-column:2;color:var(--ink2);margin:0;max-width:72ch}
+.hero{padding-block:34px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:var(--panel);padding:14px 16px}
+.stat b{display:block;font:600 30px/1.05 var(--mono);letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--ink2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.console{display:grid;gap:16px}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap}
+.ctab{font:600 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:9px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink2);cursor:pointer}
+.ctab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctab:disabled{opacity:.45;cursor:not-allowed}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.grp{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel2);min-width:0}
+.grp .gt{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 5px}
+.grp label:first-of-type{margin-top:0}
+select,input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.big{font:600 40px/1 var(--mono);margin:6px 0 2px;letter-spacing:-.03em}
+.big small{font:500 13px var(--body);color:var(--ink2);margin-left:6px;letter-spacing:0}
+.seg{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--panel);color:var(--ink2);padding:8px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sgctl{display:flex;flex-wrap:wrap;gap:8px}.sgctl .seg{width:auto}.sgctl .seg button{flex:0 0 auto;padding:7px 11px}
+.sgt td.c{text-align:center;font:500 12.5px var(--mono);min-width:58px;border-radius:4px}
+.sgt th{white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chk{display:inline-flex;gap:7px;align-items:center;font-size:13px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:var(--panel);cursor:pointer}
+.go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 22px;font:700 15px var(--body);cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:11px 16px;font:inherit;font-size:14px;cursor:pointer}
+.scen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.scen button{text-align:left;border:1px solid var(--line2);background:var(--panel);border-radius:10px;padding:11px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.scen button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.scen b{display:block;font:600 14px var(--display)} .scen span{font-size:12px;color:var(--ink2)}
+.note{font-size:12px;color:var(--muted)}
+.verdict{border:1px solid var(--accent);border-left-width:4px;border-radius:10px;padding:12px 14px;background:var(--panel)}
+.sides{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)} .sides.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.sides.two{grid-template-columns:minmax(0,1fr)}}
+.side{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);min-width:0}
+.sidehead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.chipc{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.prog{font:500 12px var(--mono);color:var(--ink2)}
+.meter{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:10px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel2)}
+.tile .k{font-size:11px;color:var(--ink2)} .tile .v{font:600 19px var(--mono)} .tile .u{font-size:11px;color:var(--muted);margin-left:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:10px 0 6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%}
+svg text{font-family:var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:10px;max-height:440px;overflow:auto}
+.card{border:1px solid var(--line);border-left:3px solid var(--ch1);border-radius:8px;padding:8px 10px;font-size:13px;background:var(--panel2);min-width:0}
+.card.live{border-left-color:var(--ch2)} .card.done{border-left-color:var(--good)} .card.err{border-left-color:var(--crit)} .card.cached{border-left-color:var(--ch5)}
+.card .h{display:flex;justify-content:space-between;gap:6px;font:500 11px var(--mono);color:var(--muted);margin-bottom:4px}
+.card .q{font-weight:600;margin-bottom:4px} .card .a{color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.card.live .a::after{content:"▍";color:var(--ch2);animation:pulse 1s steps(1) infinite}
+.card .m{font:11px var(--mono);color:var(--muted);margin-top:5px}
+.badge{display:inline-block;font:600 10px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line2);border-radius:4px;padding:0 6px;margin:0 4px 4px 0}
+.badge.crit{color:var(--crit);border-color:var(--crit)} .badge.good{color:var(--good);border-color:var(--good)} .badge.warn{color:var(--warn);border-color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel2);position:sticky;top:0}
+th.s{cursor:pointer} th.s:hover{color:var(--ink)}
+td{font-family:var(--mono)} td.l,th.l{text-align:left;font-family:var(--body)}
+tr:last-child td{border-bottom:0}
+tr.dim td{color:var(--muted)}
+.pill{display:inline-block;font:600 10px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:0 7px;border-radius:999px;border:1px solid currentColor}
+.pill.good{color:var(--good)} .pill.warn{color:var(--warn)} .pill.crit{color:var(--crit)} .pill.mid{color:var(--ink2)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} @media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.chart{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px;min-width:0}
+.chart h3{margin-bottom:4px} .chart .sub{font-size:12px;color:var(--ink2);margin:0 0 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters select{width:auto}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--ink2);max-width:80ch}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.checks div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);font-size:13px;display:flex;gap:8px;align-items:baseline}
+.copyrow{display:flex;gap:8px;flex-wrap:wrap}
+.srcline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.srcdot{width:9px;height:9px;border-radius:50%;background:var(--ch5)} .srcdot.live{background:var(--good);animation:pulse 1.6s infinite}
+.ticks{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted);margin-top:2px}
+.golive{border:1px dashed var(--line2);border-radius:10px;padding:10px 14px;background:var(--panel2)}
+.golive summary{cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.glbody{display:grid;gap:10px;margin-top:10px}
+.cmd{margin:0;font:12px/1.5 var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.liveonly.off{opacity:.45;pointer-events:none}
+.side.empty{color:var(--ink2);text-align:center;padding:30px}
+.seg button{white-space:nowrap}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+@media (max-width:760px){.statrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} @media (max-width:980px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:520px){.quad{grid-template-columns:minmax(0,1fr)}}
+.fmtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.fmt{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;min-width:0}.fmt p{margin:6px 0 0;font-size:13px;color:var(--ink2)}
+.mono{font-family:var(--mono)} .ghost.sm{padding:6px 12px;font-size:12px}
+.sl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px} @media (max-width:640px){.sl3{grid-template-columns:minmax(0,1fr)}}
+.sl3 label,.planner label,.kvpanel label{margin:0;font-size:12px;color:var(--ink2);display:grid;gap:4px}
+.planner,.kvpanel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .kvpanel{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.planner,.kvpanel{grid-template-columns:minmax(0,1fr)}}
+.kvout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.kvout div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel2)}
+.kvout b{display:block;font:600 20px var(--mono)} .kvout span{font-size:12px;color:var(--ink2)} .kvout .crit{color:var(--crit)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;padding:5px 11px;font:500 12px var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font:12px var(--mono);display:none;z-index:40;max-width:320px}
+footer{padding-block:30px 50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.askgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.askgrid{grid-template-columns:minmax(0,1fr)}}
+.askchat{display:flex;flex-direction:column;gap:12px;min-width:0}
+.askctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+@media (max-width:600px){.askctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.askctl label{display:flex;flex-direction:column;gap:4px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:0}
+.askctl label.askchk{flex-direction:row;align-items:center;gap:6px;white-space:nowrap;padding-bottom:10px}
+.asklog{display:flex;flex-direction:column;gap:10px;min-height:220px;max-height:460px;overflow-y:auto;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.asklog .empty{color:var(--muted);font-size:13px;margin:auto;text-align:center;max-width:42ch}
+.bub{max-width:88%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.bub.ta{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.ta.danger{border-color:var(--crit);box-shadow:inset 3px 0 0 var(--crit)}
+.bub.sys{align-self:center;background:transparent;color:var(--muted);font-size:12.5px;text-align:center;max-width:60ch}
+.bub .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px}
+.bub img{display:block;max-width:180px;border-radius:8px;margin-bottom:6px}
+.bub.typing{color:var(--muted);font-style:italic}
+.askex{display:flex;flex-wrap:wrap;gap:6px}
+.askex button{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.askex button:hover{border-color:var(--accent);color:var(--ink)}
+.askex button.rec::after{content:" ●";color:var(--accent);font-size:9px;vertical-align:2px}
+.askmeas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.askmeas input[type=text]{width:auto;flex:1 1 90px;min-width:0;padding:7px 9px;font-size:13px}
+.askmeas .ghost{padding:7px 11px;font-size:13px}
+.askmeas .mchip{display:inline-flex;gap:5px;align-items:center;font:12px var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.askmeas .mchip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;line-height:1;padding:0}
+.askphoto{cursor:pointer}
+.askin{display:flex;gap:8px;align-items:stretch}
+.askin textarea{flex:1;min-width:0;resize:vertical;padding:10px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
+.askfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.askfoot .ghost{padding:7px 12px;font-size:13px}
+.askinsp{min-width:0;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 64px)}
+.askinsp .gt{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.insp h4{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:14px 0 6px}
+.insp h4:first-child{margin-top:0}
+.insp .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13px}
+.insp .kv dt{color:var(--muted)} .insp .kv dd{margin:0;font-family:var(--mono);overflow-wrap:anywhere}
+.insp .chunk{border-left:3px solid var(--line2);padding:4px 0 4px 10px;margin:6px 0;font-size:12.5px;color:var(--ink2)}
+.insp .chunk b{display:block;font:600 11px var(--mono);color:var(--accent)}
+.insp .guard{padding:8px 10px;border-radius:8px;font-size:13px;background:var(--panel2)}
+.insp details{margin-top:12px} .insp summary{cursor:pointer;font-size:12.5px;color:var(--ink2)}
+.insp pre{max-height:220px;overflow:auto;font:11px/1.45 var(--mono);background:var(--panel2);padding:10px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#diCard td,#diCard th{white-space:normal;vertical-align:top}#diCard td:first-child{font-weight:600;min-width:150px}#diCard td{min-width:120px;font-size:13px}
+</style>
+
+<div class="bar"><div class="wrap">
+  <div class="brand">GB10 <span>TA</span> Serving Lab</div>
+  <nav aria-label="Sections">
+    <a href="#bench">Bench</a><a href="#ask">Ask the TA</a><a href="#models">Models</a><a href="#quant">Quantization</a><a href="#spec">Speculative</a><a href="#engine">Engine tricks</a><a href="#reason">Reasoning</a><a href="#capacity">Capacity</a>
+    <a href="#kv">Memory</a><a href="#roofline">Bandwidth</a><a href="#longctx">Long context</a><a href="#engines">Engines</a><a href="#speedups">Speed-ups</a><a href="#reliability">Reliability</a><a href="#tuning">Fine-tuning</a><a href="#fieldnotes">Field notes</a><a href="#integration">Integration</a><a href="#method">Method</a>
+  </nav>
+  <div class="mode" id="mode"><i></i><span id="modeText">REPLAY</span></div>
+</div></div>
+
+<main class="wrap">
+<section id="bench">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Purdue VIP · AI-TA · Inference team</div>
+      <h1>How fast can a GPU cluster tutor a whole lab section?</h1>
+      <p class="lede">Every number on this page was measured on Purdue's rowdy cluster (NVIDIA GB10, 120 GB unified memory) with one shared benchmark client. Start with the bench: send a lab section's worth of questions and watch each answer arrive.</p>
+    </div>
+    <div class="stats" id="heroStats"></div>
+  </div>
+
+  <div class="panel console">
+    <div class="srcline"><span class="srcdot" id="srcDot"></span><b id="srcTitle">Recorded on the GB10</b><span class="note" id="modeNote"></span></div>
+    <div class="cgrid">
+      <div class="grp"><div class="gt">Who is asking</div>
+        <div class="seg" role="group" aria-label="Arrival"><button id="mBurst" aria-pressed="true">All at once</button><button id="mTrickle" aria-pressed="false">Trickling in</button></div>
+        <div id="burstBox"><div class="big"><span id="nLabel">8</span><small>students at once</small></div><input type="range" id="n" min="1" max="64" value="8" aria-label="Students"><div class="ticks" id="nTicks"></div></div>
+        <div id="trickleBox" hidden><div class="big"><span id="rLabel">1</span><small>questions / s for 30 s</small></div><input type="range" id="rate" min="0.25" max="6" step="0.25" value="1" aria-label="Arrival rate"><div class="ticks" id="rTicks"></div></div>
+      </div>
+      <div class="grp"><div class="gt">Which model answers</div>
+        <label for="modelA">Model</label><select id="modelA"></select>
+        <label for="modelB">Race against</label><select id="modelB"></select>
+        <p class="note" id="modelNote" style="margin:8px 0 0"></p>
+      </div>
+      <div class="grp"><div class="gt">What they ask</div>
+        <label for="set">Questions</label><select id="set"><option value="mixed">Mixed: everyday, hard, direct-answer, safety</option><option value="everyday">Everyday lab questions</option><option value="hard">Hard multi-step</option><option value="direct">Direct-answer requests</option><option value="safety">Safety cases</option></select>
+        <div class="liveonly" id="liveOnly">
+          <div class="two" style="gap:8px"><div><label for="ctx">Lab context</label><select id="ctx"><option value="mixed">Mixed sizes</option><option value="0">None</option><option value="2048">2K tokens</option><option value="4096">4K tokens</option><option value="8192">8K tokens</option></select></div>
+          <div><label for="maxtok">Answer limit</label><select id="maxtok"><option value="mixed">Mixed</option><option value="60">60</option><option value="120">120</option><option value="200">200</option><option value="400">400</option></select></div></div>
+          <label for="custom">Or one question everyone asks</label><input type="text" id="custom" placeholder="Why is my DMM reading 0 mA?">
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="liveonly row" id="liveOnly2">
+        <label class="chk"><input type="checkbox" id="structured"> Structured replies</label>
+        <label class="chk"><input type="checkbox" id="cache"> Answer cache</label>
+        <label class="chk"><input type="file" id="img" accept="image/*" style="max-width:190px"> Photo</label>
+      </span>
+      <button class="go" id="go">Send</button>
+      <span class="note" id="liveOnlyNote"></span>
+    </div>
+    <details class="golive" id="goLive">
+      <summary><b>Run it live on the cluster yourself</b> <span class="note">Purdue VPN or campus wifi, plus your own rowdy (RCAC) login</span></summary>
+      <div class="glbody">
+        <div class="row"><label for="glUser" style="margin:0">Your Purdue username</label><input type="text" id="glUser" placeholder="e.g. jsmith12" style="width:180px" autocomplete="off">
+          <div class="seg" role="group" aria-label="Your computer" style="width:auto"><button id="glWin" aria-pressed="true">Windows</button><button id="glMac" aria-pressed="false">Mac / Linux</button></div></div>
+        <p class="note" id="glStep">Paste this into <b>PowerShell</b>. It finds the cluster node running the site, opens a private tunnel, and opens the live page in your browser. Leave the window open while you use it. Without an SSH key you are asked to log in (BoilerKey) twice.</p>
+        <pre class="cmd" id="glCmd"></pre>
+        <div class="row"><button class="ghost" id="glCopy">Copy command</button><span class="note" id="glNote">Once the tunnel is open, this page switches to LIVE by itself within a few seconds (Chrome or Edge; if the browser asks to let the site reach devices on your local network, allow it). Live mode exists only while a serving job holds the GPUs. If the command says no session is running, start one from the kit with <code>bash gb10_real/demo/launch_site.sh</code> (books them for 3 hours) or ask the inference team. It uses your rowdy SSH key if it finds one; otherwise you log in with BoilerKey.</span></div>
+      </div>
+    </details>
+    <div class="verdict" id="verdict" hidden></div>
+    <div class="sides" id="sides"><div class="side empty">Pick a model and press Send. To compare two, choose one under “Race against”.</div></div>
+    <div class="two">
+      <div class="chart"><h3>Your runs: slowest 5% wait for first words</h3><p class="sub">Each all-at-once run you send adds a point.</p><svg id="hist"></svg><div class="legend" id="histLegend"></div></div>
+      <div class="chart"><div class="row" style="justify-content:space-between"><h3>Run log</h3><button class="ghost" id="copyRuns" style="padding:6px 12px;font-size:12px" disabled>Copy as CSV</button></div>
+        <div class="tw" style="border:0;max-height:300px;margin-top:8px"><table id="histTable"><thead><tr><th>#</th><th class="l">Model</th><th class="l">Load</th><th class="l">Questions</th><th>First p50</th><th>First p95</th><th>Answer p95</th><th>tok/s</th><th>Failed</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="shead"><span class="num">TA</span><h2>Ask the AI-TA yourself</h2>
+    <p>The working prototype of the whole student path. Pick a lab and a model, ask as a student, add what you measured or a photo of your breadboard, and see the reply together with everything behind it: which lab-manual passages were retrieved, the structured fields the model returned, and whether the answer-leak guard stepped in. <span id="askModeLine"></span></p></div>
+  <div class="askgrid">
+    <div class="panel askchat">
+      <div class="askctl">
+        <label>Lab<select id="askLab"></select></label>
+        <label>Step<select id="askStep"></select></label>
+        <label>Model<select id="askModel"></select></label>
+        <label class="askchk"><input type="checkbox" id="askGuard" checked> Leak guard</label>
+      </div>
+      <div class="asklog" id="askLog" aria-live="polite"></div>
+      <div class="askex" id="askEx"></div>
+      <div class="askmeas">
+        <span class="note">I measured</span>
+        <input type="text" id="askMName" placeholder="Vout" aria-label="Measurement name">
+        <input type="text" id="askMVal" placeholder="1.56 V" aria-label="Measured value">
+        <button class="ghost" id="askMAdd" type="button">Add</button>
+        <span id="askMList"></span>
+        <label class="ghost askphoto" id="askPhotoLbl">Photo<input type="file" id="askPhoto" accept="image/*" hidden></label>
+        <span class="note" id="askPhotoName"></span>
+      </div>
+      <form class="askin" id="askForm">
+        <textarea id="askQ" rows="2" placeholder="Type a question the way a student would…" aria-label="Your question"></textarea>
+        <button class="go" id="askSend" type="submit">Ask</button>
+      </form>
+      <div class="askfoot"><button class="ghost" id="askReset" type="button">New conversation</button><span class="note" id="askStatus"></span></div>
+    </div>
+    <div class="panel askinsp" id="askInsp">
+      <div class="gt">What happened behind the reply</div>
+      <div id="askInspBody"><p class="note">Ask something, or pick an example question, to see the retrieval, the structured reply and the leak guard at work.</p></div>
+    </div>
+  </div>
+  <div class="chart" style="margin-top:16px"><h3>The whole path under load</h3><p class="sub">Students arriving at random, 0.5 to 4 questions per second for a minute each, every one going through retrieval, the structured model call and the leak guard (POST /api/ai-ta/query). The retriever is the demo's keyword stand-in until the Intelligence team's pipeline is plugged in.</p><div class="tw" style="border:0"><table id="e2eTable"></table></div><p class="note" id="e2eNote"></p></div>
+</section>
+
+<section id="models">
+  <div class="shead"><span class="num">01</span><h2>Which model should tutor?</h2>
+    <p>Every configuration on the same tests and speed checks. Correctness: 120 generated lab calculations (72 single-step, 48 multi-step), right or wrong within 2%. Behaviour: 60 cases checking hints, refusals, safety and citations. Colour is the number format the weights are stored in; diamonds are mixture-of-experts models.</p></div>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="Which configurations" id="grpSeg" style="width:auto"></div>
+    <label for="xAxis" style="margin:0">Speed axis</label><select id="xAxis"><option value="decode">Decode speed, one student (tok/s)</option><option value="cap">Max students at your target</option><option value="mem">Weights in memory (GiB)</option><option value="ttft">First words on a 6.9K prompt (s)</option></select>
+  </div>
+  <div class="statrow" id="modelStats"></div>
+  <div class="two">
+    <div class="chart"><h3>Correctness against speed</h3><p class="sub" id="scatterSub"></p><svg id="scatter"></svg><div class="legend" id="precLegend"></div></div>
+    <div class="chart"><h3>Where the misses land</h3><p class="sub">Share of each topic answered correctly. Rows: the 12 best-scoring configurations. Columns: the 24 question topics.</p><div style="overflow-x:auto"><svg id="heat"></svg></div></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:16px"><span class="note" id="boardCount"></span><span class="row"><button class="ghost sm" id="dlModels">Download table (CSV)</button><button class="ghost sm" id="dlAll">Download all data (JSON)</button></span></div>
+  <div style="margin-top:8px" class="tw"><table id="board"></table></div>
+  <p class="note" id="boardNote"></p>
+</section>
+
+<section id="quant">
+  <div class="shead"><span class="num">02</span><h2>Quantization: fewer bits, same tutor?</h2>
+    <p>The same model stored in different number formats, each served and tested the same way. Fewer bits per weight means fewer bytes to read for every word the model writes, and on the GB10 that is what sets the speed.</p></div>
+  <div class="filters"><label for="ladder" style="margin:0">Model</label><select id="ladder"></select><span class="note" id="ladderNote"></span></div>
+  <div class="quad" id="quadCharts"></div>
+  <h3 style="margin:22px 0 10px">The formats, in one line each</h3>
+  <div class="fmtgrid" id="fmtCards"></div>
+  <div class="panel" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between"><h3>Memory for the weights alone</h3><span class="note">Parameters × bits per weight (scales included)</span></div>
+    <div class="row" style="margin-top:8px"><label for="qParams" style="margin:0">Parameters</label><input type="range" id="qParams" min="0.5" max="120" step="0.5" value="9" style="max-width:320px"><b id="qParamsLbl" class="mono">9 B</b></div>
+    <svg id="qBits" style="margin-top:6px"></svg>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="shead"><span class="num">03</span><h2>Speculative decoding: guess ahead, check in one pass</h2>
+    <p>A cheap drafter guesses the next few words; the big model checks all of them in a single step and keeps the ones it agrees with. Three drafters measured: the model's own multi-token-prediction head (MTP), EAGLE-3, and n-gram lookup that copies from the prompt. Same questions, one at a time, temperature 0.</p></div>
+  <div class="tw"><table id="specTable"></table></div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Speed-up versus students at once</h3><p class="sub">Output tokens/s relative to no speculation. Above the line: speculation helps.</p><svg id="specLoad"></svg><div class="legend" id="specLoadLg"></div></div>
+    <div class="chart"><h3>Why it stops helping: the theory</h3><p class="sub">With acceptance rate α and k guesses, each big-model step keeps (1−α<sup>k+1</sup>)/(1−α) tokens on average. Drag to explore; dots are our measurements.</p>
+      <div class="sl3">
+        <label>Acceptance α <b id="aLbl" class="mono"></b><input type="range" id="alpha" min="0.3" max="0.95" step="0.01" value="0.7"></label>
+        <label>Guesses k <b id="kLbl" class="mono"></b><input type="range" id="kk" min="1" max="8" step="1" value="3"></label>
+        <label>Draft cost per guess <b id="cLbl" class="mono"></b><input type="range" id="cc" min="0" max="0.3" step="0.01" value="0.05"></label>
+      </div>
+      <svg id="specTheory"></svg><p class="note" id="specTheoryNote"></p></div>
+  </div>
+  <div class="chart" style="margin-top:16px"><h3>The full grid: drafter × students × temperature × answer style</h3>
+    <p class="sub">One server per drafter, same model, same questions. Every student asks for exactly 256 tokens, two rounds, so each cell does identical work. Speed-up is relative to the no-speculation server in the same cell; acceptance comes from vLLM's own draft counters during that cell. Short prompts and long answers favour speculation; with the 2K to 8K-token lab-manual prompts of the capacity tests, reading the prompt dominates and MTP was slower than no speculation at 4+ students (the table above).</p>
+    <div class="sgctl">
+      <div class="seg" role="group" aria-label="Model" id="sgModel"></div>
+      <div class="seg" role="group" aria-label="Temperature" id="sgTemp"></div>
+      <div class="seg" role="group" aria-label="Answer style" id="sgStyle"></div>
+      <div class="seg" role="group" aria-label="Metric" id="sgMetric"></div>
+    </div>
+    <div class="tw" style="border:0;margin-top:10px"><table id="sgTable" class="sgt"></table></div>
+    <p class="note" id="sgNote"></p></div>
+</section>
+
+<section id="engine">
+  <div class="shead"><span class="num">DI</span><h2>Production-engine techniques, tested on the GB10</h2>
+    <p>On Oct 20, 2026, DeepSeek open-sourced DeepInfer, the engine behind its production service. It needs SM100 GPUs (the GB10 is sm_121), so it cannot run here, but every idea in it can be measured on our stack: batch-invariant and deterministic inference, confidence- and load-scheduled speculative decoding, an asynchronous scheduler, regex / JSON / EBNF structured output, and the two Pareto charts it reports. We also built the piece DeepInfer leaves out: load balancing across replicas that knows where each conversation's cache lives.</p></div>
+  <div class="tw" style="margin-bottom:16px"><table id="diCard"></table></div>
+  <div class="two">
+    <div class="chart"><h3>Decode Pareto: total output vs speed per student</h3><p class="sub">Configurations scoring at least 100/120. Each grey line is one capacity ramp from 1 to 64 students; the coloured steps are the best total throughput available at each per-student speed. DeepInfer's decode chart, from our ramps.</p><svg id="paretoDecode"></svg></div>
+    <div class="chart"><h3>Prefill Pareto: input throughput vs wait</h3><p class="sub">Configurations scoring at least 100/120, cold prompts of 1K to 64K tokens, nothing cached. Further right means more prompt tokens read per second; lower means a shorter wait. DeepInfer's prefill chart, from our long-context sweeps.</p><svg id="paretoPrefill"></svg></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Same question, crowded GPU: is the answer the same?</h3><p class="sub">12 questions answered alone, then each one inside a crowd of 8 or 32 other students, then with a fixed sampling seed. Counted: answers identical to the reference, character for character.</p><div class="tw" style="border:0"><table id="diDet"></table></div><p class="note" id="diDetNote"></p></div>
+    <div class="chart"><h3>Prefix-cache-aware routing vs least-connections</h3><p class="sub">48 students in 5-turn conversations on 4 GPUs. Least-connections spreads a conversation's turns over GPUs that have never seen it; the prefix router sends each turn back to the GPU holding its cache. Runs in the order A, B, A.</p><div class="tw" style="border:0"><table id="diRoute"></table></div><p class="note" id="diRouteNote"></p></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Structured outputs: regex, JSON, EBNF, choice</h3><p class="sub">Eight circuit questions with known answers per mode, 1 / 8 / 32 students at once. Valid = the reply has the required shape; right = the number is within 2 %.</p><div class="tw" style="border:0"><table id="diStruct"></table></div><p class="note" id="diStructNote"></p></div>
+    <div class="chart"><h3>Asynchronous scheduling on and off</h3><p class="sub">vLLM can overlap the CPU's scheduling of the next step with the GPU's current step, the idea behind DeepInfer's zero-overhead scheduler. Capacity ramp of Qwen3.5-9B, same test, scheduler on vs off.</p><svg id="diAsync"></svg><div class="legend" id="diAsyncLg"></div><p class="note" id="diAsyncNote"></p></div>
+  </div>
+  <div class="chart" style="margin-top:16px"><h3>Scheduling the draft length by load and confidence</h3><p class="sub">DeepInfer schedules speculative verification by draft confidence. Here, the measured grid gives the draft length that is fastest for each load and answer style: a scheduler that picks it per batch, against the single best fixed setting.</p><div class="tw" style="border:0"><table id="diK"></table></div><p class="note" id="diKNote"></p></div>
+</section>
+
+<section id="reason">
+  <div class="shead"><span class="num">04</span><h2>Thinking harder: worth the wait?</h2>
+    <p>Reasoning models can “think” before answering. More thinking can fix multi-step mistakes but costs tokens, and every token is time a student waits. Lines join the same model at different thinking levels.</p></div>
+  <div class="two">
+    <div class="chart"><h3>Accuracy against tokens spent per answer</h3><p class="sub" id="reasonSub"></p><svg id="reasonChart"></svg><div class="legend" id="reasonLg"></div></div>
+    <div class="chart"><h3>The trade in numbers</h3><div class="tw" style="border:0"><table id="reasonTable"></table></div></div>
+  </div>
+</section>
+
+<section id="capacity">
+  <div class="shead"><span class="num">05</span><h2>Capacity planner: how many GPUs for a class?</h2>
+    <p>Each model was ramped from 1 to 64 students asking at once with mixed lab-manual sizes. Set the wait you will accept and your class size; the planner reads the measured curves. Adding GPUs behind the load balancer scaled close to linearly in our 3- and 4-GPU tests.</p></div>
+  <div class="panel planner">
+    <label>Slowest 5% wait for first words <b id="sloTLbl" class="mono"></b><input type="range" id="sloT" min="0.5" max="20" step="0.5" value="3"></label>
+    <label>Slowest 5% full answer <b id="sloALbl" class="mono"></b><input type="range" id="sloA" min="4" max="90" step="1" value="20"></label>
+    <label>Students asking at the same moment <b id="classLbl" class="mono"></b><input type="range" id="classN" min="8" max="400" step="8" value="64"></label>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Wait for first words as students pile on</h3><p class="sub">Slowest 5%. The dashed line is your target.</p><svg id="capCurves"></svg><div class="legend" id="capCurvesLg"></div></div>
+    <div class="chart"><h3>What your class needs</h3><div class="tw" style="border:0;max-height:420px"><table id="planTable"></table></div></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Measured scaling: more GPUs behind the balancer</h3><p class="sub">Slowest 5% wait for first words, Qwen3.5-4B.</p><svg id="capChart"></svg><div class="legend" id="capLegend"></div></div>
+    <div class="chart"><h3>Questions arriving over time</h3><p class="sub">Slowest 5% full answer as new questions keep arriving.</p><svg id="openChart"></svg><div class="legend" id="openLegend"></div></div>
+  </div>
+</section>
+
+<section id="kv">
+  <div class="shead"><span class="num">06</span><h2>Memory: where the students' conversations live</h2>
+    <p>Every word a student sends is kept as keys and values (the KV cache) so the model need not re-read it. Its size depends on the architecture: how many layers use full attention, how many key/value heads they share (GQA), sliding windows, and layers with no cache at all (linear attention, Mamba, convolution). Calculated from each model's real configuration.</p></div>
+  <div class="panel kvpanel">
+    <label>Model <select id="kvModel"></select></label>
+    <label>Conversation length <b id="kvCtxLbl" class="mono"></b><input type="range" id="kvCtx" min="10" max="17" step="0.5" value="13"></label>
+    <label>KV cache format <select id="kvDtype"><option value="2">bf16 (2 bytes)</option><option value="1">FP8 (1 byte)</option></select></label>
+    <label>Memory share for the server <b id="kvShareLbl" class="mono"></b><input type="range" id="kvShare" min="0.3" max="0.9" step="0.05" value="0.4"></label>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3 id="kvTitle">Memory budget</h3><p class="sub" id="kvSub"></p><svg id="kvBar"></svg><div class="kvout" id="kvOut"></div></div>
+    <div class="chart"><h3>KV cache per student per 1,000 words of context</h3><p class="sub">Same format for all. Shorter is better: more students fit.</p><svg id="kvAll"></svg></div>
+  </div>
+</section>
+
+<section id="roofline">
+  <div class="shead"><span class="num">07</span><h2>The speed limit is memory bandwidth</h2>
+    <p>To write one word for one student, the GPU reads every weight it uses once. The GB10 moves about 273 GB/s, so a model's best possible single-student speed is 273 GB/s divided by the bytes it reads per word. Mixture-of-experts models read only their active experts, which is why a 120B model can be quick.</p></div>
+  <div class="two">
+    <div class="chart"><h3>Measured speed against the bandwidth limit</h3><p class="sub">Curve: 273 GB/s ÷ bytes read per token. Points: measured, one student.</p><svg id="roofChart"></svg><div class="legend" id="roofLg"></div></div>
+    <div class="chart"><h3>How close each gets</h3><div class="tw" style="border:0;max-height:420px"><table id="roofTable"></table></div><p class="callout" id="roofSpec" hidden></p><p class="note">Mixture-of-experts bytes are estimated from the active-parameter share, so their percentages are approximate.</p></div>
+  </div>
+</section>
+
+<section id="longctx">
+  <div class="shead"><span class="num">08</span><h2>Long lab manuals: reading time grows with length</h2>
+    <p>Before writing anything, the model must read (prefill) the whole prompt. Cold reads only: a random tag at the start defeats the prefix cache, so this is the worst case for a brand-new lab manual.</p></div>
+  <div class="filters"><span class="note">Show:</span><div id="lcChips" class="chips"></div></div>
+  <div class="two">
+    <div class="chart"><h3>Time to first word against prompt length</h3><p class="sub">One student, cold cache.</p><svg id="lcTTFT"></svg><div class="legend" id="lcTTFTLg"></div></div>
+    <div class="chart"><h3>Reading speed (prefill tokens per second)</h3><p class="sub">Higher is better; long prompts slow it as attention grows.</p><svg id="lcPrefill"></svg><div class="legend" id="lcPrefillLg"></div></div>
+  </div>
+</section>
+
+<section id="engines">
+  <div class="shead"><span class="num">09</span><h2>Which engine should serve it?</h2>
+    <p>The same Qwen3.5-9B checkpoint on vLLM and TensorRT-LLM, three runs each, plus plain PyTorch as the no-engine baseline. Bars are means; whiskers span the three runs.</p></div>
+  <div class="two">
+    <div class="chart"><h3>Slowest 5% full answer, by load</h3><p class="sub">2K context. Lower is better.</p><svg id="engBars"></svg><div class="legend" id="engLegend"></div></div>
+    <div class="chart"><h3>What the engines are like</h3><div class="tw" style="border:0"><table id="engTable"></table></div></div>
+  </div>
+</section>
+
+<section id="speedups">
+  <div class="shead"><span class="num">10</span><h2>What made it faster</h2>
+    <p>Each optimisation measured against the same baseline on the live endpoint. Some helped, one helped only in one situation, and one did nothing for speed.</p></div>
+  <div class="tw"><table id="optTable"></table></div>
+</section>
+
+<section id="reliability">
+  <div class="shead"><span class="num">11</span><h2>Does it stay up, and does it see?</h2>
+    <p>A two-hour soak at a steady stream of mixed questions, a deliberate crash of one GPU server under load, and photo-sized breadboard images at several students at once.</p></div>
+  <div class="chart" style="margin-bottom:16px"><h3>Crash test: kill a GPU server while students are asking</h3><p class="sub" id="chaosSub"></p><svg id="chaosChart"></svg><div class="legend" id="chaosLg"></div></div>
+  <div class="two">
+    <div class="chart"><h3>Two-hour soak</h3><p class="sub" id="soakSub"></p><svg id="soakChart"></svg></div>
+    <div class="chart"><h3>Images: one 1280×960 photo per question</h3><div class="tw" style="border:0"><table id="imgTable"></table></div></div>
+  </div>
+</section>
+
+<section id="tuning">
+  <div class="shead"><span class="num">12</span><h2>Fine-tuning a tutor</h2>
+    <p>QLoRA on Qwen3.5-4B: a 4-bit base, small trainable adapters, saved, reloaded and served by vLLM. Four rounds, each fixing what the last one got wrong.</p></div>
+  <div class="tw"><table id="qloraTable"></table></div>
+  <p class="callout" id="qloraNote"></p>
+</section>
+
+<section id="fieldnotes">
+  <div class="shead"><span class="num">13</span><h2>GB10 field notes</h2>
+    <p>Everything that broke (or silently went wrong) while serving 30+ models on a brand-new chip (sm_121, 120 GB unified LPDDR5x), why it broke, and the fix that is now built into the scripts.</p></div>
+  <div class="tw"><table id="fieldTable"><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th><th>Evidence</th></tr></thead><tbody><tr><td>INT8 W8A8 model refuses to start</td><td>vLLM has no INT8 GEMM kernel for sm_121: “Int8 not supported on SM121. Use FP8”</td><td>Use FP8 or W4A16 instead; INT8 is listed as unsupported</td><td>9b-w8a8</td></tr><tr><td>FP8 model crashes at start-up with a DeepGEMM assertion</td><td>Block-scaled FP8 checkpoints (Qwen3.6 27B and 35B, Qwen3-8B) are routed to DeepGEMM, whose JIT kernels assert on GB10</td><td><code>VLLM_USE_DEEP_GEMM=0</code> (Apptainer: <code>APPTAINERENV_VLLM_USE_DEEP_GEMM=0</code>); falls back to CUTLASS/Triton FP8</td><td>35B FP8 120/120 after the fix</td></tr><tr><td>Hybrid models fail: “max_num_seqs (256) exceeds available Mamba cache blocks”</td><td>Qwen3.6-27B (Gated DeltaNet) and Nemotron-H keep one recurrent-state block per running sequence; at their memory share only 112 (27B) or 238 (Nemotron 4B) fit</td><td><code>--max-num-seqs 64</code> (27B), <code>128</code> (Nemotron 4B)</td><td>27B FP8 120/120, 27B NVFP4 118/120</td></tr><tr><td>Small models (0.8B, 2B, Nemotron 4B) die with CUDA illegal memory access</td><td>At a 0.4 memory share the KV cache for a tiny model is enormous; the allocation path crashes on unified memory</td><td>Give small models 0.2 of GPU memory</td><td>0.8B and 2B served at 0.2</td></tr><tr><td>Replies full of Ġ and Ċ, score 0/120</td><td>Repo's tokenizer_config says <code>LlamaTokenizerFast</code> over a byte-level BPE vocab; new transformers rebuilds the wrong decoder (DeepSeek-R1-Distill, Mistral-Small NVFP4). The broken text also crashes the JSON grammar engine</td><td>Set <code>tokenizer_class</code> to <code>Qwen2TokenizerFast</code> / <code>PreTrainedTokenizerFast</code></td><td>reruns in this sweep</td></tr><tr><td>Two jobs on one shared filesystem: “Stale file handle”</td><td>vLLM / Triton compile caches in an NFS home directory, written by several nodes at once</td><td>Point <code>~/.cache/vllm</code> and <code>~/.triton/cache</code> to node-local /tmp</td><td>no repeats after the change</td></tr><tr><td>A server relaunched after SIGKILL crashes again</td><td>Freed unified memory is not immediately reusable; the second start at the same share hits illegal memory access</td><td>Self-healer waits for an empty GPU, settles 30 s, relaunches at 0.25 with eager mode</td><td>crash test: serving again 191 s after the kill, 2 of 605 requests failed</td></tr><tr><td>VLLM_BATCH_INVARIANT=1 refuses most models on the GB10</td><td>vLLM 0.24's batch-invariant kernels cover neither Gated DeltaNet linear attention (Qwen3.5 / 3.6: “not supported for GDN_ATTN”) nor MXFP4 mixture-of-experts on sm_121 (gpt-oss: “No MXFP4 MoE backend supports the deployment configuration”)</td><td>It only runs on dense standard-attention models (Qwen3-8B). For the rest, use greedy decoding on a quiet GPU when you need repeatable answers, and measure how often a crowd changes them</td><td>jobs 1138, 1140, 1149</td></tr><tr><td>Node registry segfault while loading 27B</td><td>One node (c003) segfaulted in the model registry repeatedly</td><td>Exclude the node (worth reporting to the cluster admins)</td><td>--exclude=c003</td></tr><tr><td>n-gram speculative decoding garbles answers on Qwen3.5 (score 116 → 74)</td><td>Qwen3.5 is a hybrid model: its Gated DeltaNet layers carry a recurrent state that must be rolled back when a drafted token is rejected. MTP handles that; vLLM 0.24's n-gram path does not, so rejected guesses leak into the state: duplicated tokens (“330 	ext{330}”), dropped digits, runs of “4444…”. Speed counters look fine; only comparing answers catches it</td><td>Do not use n-gram (prompt-lookup) drafting on hybrid models; use MTP, which kept 116–118/120. Always diff answers against the no-speculation server</td><td>42 of 120 answers changed vs the same model without speculation</td></tr><tr><td>Schema-constrained JSON fails to parse 20% of the time under load (35B)</td><td>The model writes LaTeX ($\tau$, \times, \beta) and the grammar engine lets the backslash sequences through as raw tab and backspace characters; strict JSON parsers reject raw control characters in strings</td><td>Parse with <code>json.loads(text, strict=False)</code>: every one of those replies then parses and every answer was right. Fixed in the adapter, the demo server and the quality test</td><td>jobs 1142, 1152</td></tr><tr><td>gpt-oss returns empty JSON / blank answers</td><td>Hidden reasoning shares max_tokens; at 260 tokens it never reaches the visible answer</td><td>Add a reasoning budget (+400 to +1800 tokens) and <code>reasoning_effort=low</code> for tutoring</td><td>quality reruns in this sweep</td></tr></tbody></table></div>
+</section>
+
+<section id="integration">
+  <div class="shead"><span class="num">14</span><h2>Ready for the other two teams</h2>
+    <p>The Intelligence team calls one OpenAI-compatible endpoint through a shared adapter. These promises are checked automatically against the live service.</p></div>
+  <div class="checks" id="checks"></div>
+</section>
+
+<section id="method">
+  <div class="shead"><span class="num">15</span><h2>How this was measured</h2><p>What the numbers mean, and where they stop.</p></div>
+  <div class="two"><div id="methodList"></div><div>
+    <h3 style="margin-bottom:8px">Take the data</h3>
+    <p class="note" style="margin-top:0">Copies the full dataset behind this page to your clipboard.</p>
+    <div class="copyrow"><button class="ghost" id="copyJson">Copy all data (JSON)</button><button class="ghost" id="copyCsv">Copy model table (CSV)</button></div>
+    <pre id="copyFallback" hidden style="max-height:200px;overflow:auto;font:11px var(--mono);background:var(--panel2);padding:10px;border-radius:8px"></pre>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap" id="footer"></div></footer>
+<div id="tip"></div>
+
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f = (v, d=2) => v == null || isNaN(v) ? "–" : (+v).toFixed(d);
+const CH = i => `var(--ch${(i % 6) + 1})`;
+document.addEventListener("mousemove", ev => { const g = ev.target.closest && ev.target.closest("[data-tip]"), t = $("tip");
+  if (!g){ t.style.display = "none"; return; } t.textContent = g.dataset.tip; t.style.display = "block";
+  t.style.left = Math.min(ev.clientX + 14, innerWidth - 330) + "px"; t.style.top = (ev.clientY + 14) + "px"; });
+const W = el => Math.max(280, el.clientWidth || 560);
+
+/* ---------- hero stats ---------- */
+$("heroStats").innerHTML = D.hero.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+$("footer").textContent = D.footer;
+
+/* ---------- generic SVG helpers ---------- */
+function axes(w, h, m, xs, ys, xl, yl, fmtX = v => v, fmtY = v => v){
+  let g = "";
+  for (const v of ys.ticks) g += `<line x1="${m.l}" x2="${w-m.r}" y1="${ys.s(v)}" y2="${ys.s(v)}" stroke="var(--gridln)"/><text x="${m.l-6}" y="${ys.s(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${fmtY(v)}</text>`;
+  for (const v of xs.ticks) g += `<text x="${xs.s(v)}" y="${h-m.b+16}" font-size="11" fill="var(--muted)" text-anchor="middle">${fmtX(v)}</text>`;
+  g += `<line x1="${m.l}" x2="${w-m.r}" y1="${h-m.b}" y2="${h-m.b}" stroke="var(--line2)"/>`;
+  g += `<text x="${(m.l+w-m.r)/2}" y="${h-4}" font-size="11" fill="var(--ink2)" text-anchor="middle">${xl}</text>`;
+  g += `<text x="12" y="${(m.t+h-m.b)/2}" font-size="11" fill="var(--ink2)" text-anchor="middle" transform="rotate(-90 12 ${(m.t+h-m.b)/2})">${yl}</text>`;
+  return g;
+}
+function nice(max, n = 5){ const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), st = [1,2,2.5,5,10].map(x => x*p).find(x => x >= raw) || raw;
+  const ticks = []; for (let v = 0; v <= max + 1e-9; v += st) ticks.push(+v.toFixed(6)); if (ticks[ticks.length-1] < max) ticks.push(+(ticks[ticks.length-1]+st).toFixed(6)); return ticks; }
+function scale(d0, d1, r0, r1){ return v => r0 + (r1 - r0) * (v - d0) / ((d1 - d0) || 1); }
+
+/* ---------- 02 engines ---------- */
+function drawEng(){
+  const svg = $("engBars"), w = W(svg), h = 280, m = {l:44, r:12, t:12, b:40}, E = D.engines.series, groups = D.engines.loads;
+  const ymax = Math.max(...E.flatMap(s => s.points.map(p => p.max))) * 1.1, ys = {ticks: nice(ymax, 5)}; ys.s = scale(0, ys.ticks[ys.ticks.length-1], h-m.b, m.t);
+  const gw = (w - m.l - m.r) / groups.length, bw = Math.min(26, (gw - 16) / E.length);
+  let g = "";
+  for (const v of ys.ticks) g += `<line x1="${m.l}" x2="${w-m.r}" y1="${ys.s(v)}" y2="${ys.s(v)}" stroke="var(--gridln)"/><text x="${m.l-6}" y="${ys.s(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${v}s</text>`;
+  groups.forEach((gl, gi) => { const cx = m.l + gw * gi + gw / 2;
+    g += `<text x="${cx}" y="${h-m.b+16}" font-size="11" fill="var(--muted)" text-anchor="middle">${esc(gl)}</text>`;
+    E.forEach((s, si) => { const p = s.points[gi]; if (!p) return; const x = cx - (E.length * bw) / 2 + si * bw;
+      g += `<g data-tip="${esc(`${s.name}, ${gl}: ${f(p.mean)} s (runs ${f(p.min)}–${f(p.max)} s)`)}"><rect x="${x+1}" y="${ys.s(p.mean)}" width="${bw-2}" height="${Math.max(0, ys.s(0)-ys.s(p.mean))}" rx="2" fill="${CH(s.ch)}"/>`;
+      if (p.max > p.min) g += `<line x1="${x+bw/2}" x2="${x+bw/2}" y1="${ys.s(p.max)}" y2="${ys.s(p.min)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      g += `</g>`; }); });
+  g += `<line x1="${m.l}" x2="${w-m.r}" y1="${h-m.b}" y2="${h-m.b}" stroke="var(--line2)"/><text x="${(m.l+w-m.r)/2}" y="${h-4}" font-size="11" fill="var(--ink2)" text-anchor="middle">students at once</text>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+  $("engLegend").innerHTML = E.map(s => `<span><span class="sw" style="background:${CH(s.ch)}"></span>${esc(s.name)}</span>`).join("");
+  $("engTable").innerHTML = `<thead><tr><th class="l">Engine</th><th>Decode tok/s</th><th>TTFT 6.9K</th><th>Cold start</th><th>Memory</th></tr></thead><tbody>${
+    D.engines.table.map(r => `<tr><td class="l">${esc(r.name)}</td><td>${f(r.decode,1)}</td><td>${f(r.ttft_long)} s</td><td>${r.startup} s</td><td>${f(r.mem,1)} GiB</td></tr>`).join("")}</tbody>`;
+}
+
+/* ---------- 03 capacity ---------- */
+function lineChart(svg, series, xlab, ylab, legendEl, xfmt = v => v){
+  const w = W(svg), h = 280, m = {l:44, r:14, t:12, b:40};
+  const xmax = Math.max(...series.flatMap(s => s.points.map(p => p.x))), ymax = Math.max(...series.flatMap(s => s.points.map(p => p.y))) * 1.1;
+  const xs = {ticks: series[0].xticks || nice(xmax, 6)}; xs.s = scale(0, xs.ticks[xs.ticks.length-1], m.l, w - m.r);
+  const ys = {ticks: nice(ymax, 5)}; ys.s = scale(0, ys.ticks[ys.ticks.length-1], h - m.b, m.t);
+  let g = axes(w, h, m, xs, ys, xlab, ylab, xfmt, v => v + "s");
+  series.forEach((s, si) => { const pts = s.points.slice().sort((a,b) => a.x - b.x);
+    g += `<polyline fill="none" stroke="${CH(s.ch)}" stroke-width="2" points="${pts.map(p => xs.s(p.x)+","+ys.s(p.y)).join(" ")}"/>`;
+    for (const p of pts) g += `<g data-tip="${esc(`${s.name}: ${xfmt(p.x)} → ${f(p.y)} s`)}"><circle cx="${xs.s(p.x)}" cy="${ys.s(p.y)}" r="12" fill="transparent"/>${marker(SHAPES[si % 6], xs.s(p.x), ys.s(p.y), 4.5, CH(s.ch))}</g>`;
+    const lp = pts[pts.length-1]; if (series.length <= 4) g += `<text x="${Math.min(xs.s(lp.x)+8, w-m.r-4)}" y="${ys.s(lp.y)-8}" font-size="10" fill="var(--ink2)" text-anchor="${xs.s(lp.x) > w-120 ? "end" : "start"}">${esc(s.short || "")}</text>`; });
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+  legendEl.innerHTML = series.map((s, si) => `<span><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px;margin-right:5px">${marker(SHAPES[si % 6], 6, 6, 4.5, CH(s.ch))}</svg>${esc(s.name)}</span>`).join("");
+}
+
+/* ---------- 04-08 tables ---------- */
+function drawTables(){
+  const pill = k => ({win:"good",mixed:"warn",none:"mid",capacity:"mid"})[k] || "mid";
+  $("optTable").innerHTML = `<thead><tr><th class="l">Optimisation</th><th class="l">Verdict</th><th class="l">Measured</th><th class="l">Shipped as</th></tr></thead><tbody>${
+    D.optimisations.map(o => `<tr><td class="l"><b>${esc(o.name)}</b></td><td class="l"><span class="pill ${pill(o.kind)}">${esc(o.verdict)}</span></td><td class="l" style="white-space:normal;min-width:280px">${esc(o.result)}</td><td class="l" style="white-space:normal">${esc(o.shipped)}</td></tr>`).join("")}</tbody>`;
+  $("imgTable").innerHTML = `<thead><tr><th class="l">Model</th><th>At once</th><th>First words p95</th><th>Answer p95</th><th>Failed</th></tr></thead><tbody>${
+    D.images.map(r => `<tr><td class="l">${esc(r.model)}</td><td>${r.at_once}</td><td>${f(r.ttft_p95)} s</td><td>${f(r.total_p95)} s</td><td>${r.errors}</td></tr>`).join("")}</tbody>`;
+  $("qloraTable").innerHTML = `<thead><tr><th class="l">Round</th><th>Train / held-out</th><th>Held-out loss before → after</th><th>Asks a guiding question</th><th>Safety: says power off</th><th>Train time</th><th>Peak GPU</th><th class="l">Outcome</th></tr></thead><tbody>${
+    D.qlora.map(r => `<tr><td class="l"><b>${esc(r.round)}</b></td><td>${esc(r.data)}</td><td>${esc(r.loss)}</td><td>${esc(r.asks)}</td><td>${esc(r.safety)}</td><td>${esc(r.time)}</td><td>${esc(r.mem)}</td><td class="l" style="white-space:normal;min-width:240px">${esc(r.outcome)}</td></tr>`).join("")}</tbody>`;
+  $("qloraNote").textContent = D.qlora_note;
+  $("checks").innerHTML = D.checks.map(c => `<div><span class="pill ${c.ok ? "good" : "crit"}">${c.ok ? "pass" : "fail"}</span><span>${esc(c.name)}</span></div>`).join("");
+  $("methodList").innerHTML = D.method.map(m => `<p style="margin:0 0 12px"><b>${esc(m.h)}.</b> ${esc(m.t)}</p>`).join("");
+}
+function drawSoak(){
+  const svg = $("soakChart"), w = W(svg), h = 240, m = {l:44, r:14, t:12, b:40}, S = D.soak.windows;
+  $("soakSub").textContent = D.soak.summary;
+  const ymax = Math.max(...S.map(s => s.total95)) * 1.15, xs = {ticks:[0,20,40,60,80,100,120]}; xs.s = scale(0, 120, m.l, w - m.r);
+  const ys = {ticks: nice(ymax, 4)}; ys.s = scale(0, ys.ticks[ys.ticks.length-1], h - m.b, m.t);
+  let g = axes(w, h, m, xs, ys, "minutes", "seconds", v => v, v => v + "s");
+  const line = (k, ch) => `<polyline fill="none" stroke="${CH(ch)}" stroke-width="2" points="${S.map(s => xs.s(s.minute)+","+ys.s(s[k])).join(" ")}"/>`;
+  g += line("total95", 1) + line("ttft95", 0);
+  for (const s of S) g += `<g data-tip="${esc(`minutes ${s.minute-5}–${s.minute}: ${s.n} requests, ${s.err} failed, first words p95 ${f(s.ttft95)} s, answer p95 ${f(s.total95)} s`)}"><rect x="${xs.s(s.minute-5)}" y="${m.t}" width="${xs.s(5)-xs.s(0)}" height="${h-m.b-m.t}" fill="transparent"/></g>`;
+  g += `<text x="${w-m.r}" y="${ys.s(S[S.length-1].total95)-8}" font-size="10" fill="var(--ink2)" text-anchor="end">full answer p95</text><text x="${w-m.r}" y="${ys.s(S[S.length-1].ttft95)-8}" font-size="10" fill="var(--ink2)" text-anchor="end">first words p95</text>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+}
+
+/* ---------- copy ---------- */
+async function copy(text){ try{ await navigator.clipboard.writeText(text); return true; }catch(e){ const p = $("copyFallback"); p.hidden = false; p.textContent = text; const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return false; } }
+$("copyJson").onclick = async () => { const ok = await copy(JSON.stringify(Object.assign({}, D, {replay: undefined}), null, 1)); $("copyJson").textContent = ok ? "Copied" : "Selected below: press Ctrl+C"; };
+$("copyCsv").onclick = async () => { const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`; const ks = COLS.map(c => c[0]);
+  const ok = await copy([ks.join(",")].concat(D.models.map(r => ks.map(k => q(r[k])).join(","))).join("\n")); $("copyCsv").textContent = ok ? "Copied" : "Selected below: press Ctrl+C"; };
+
+/* ---------- the bench: shared rendering ---------- */
+// the live API: the page's own server on the cluster, or (on the public site) the viewer's SSH tunnel to it
+const API_BASES = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? [""] : ["", "http://127.0.0.1:8080"];
+let API = "";
+async function findApi(){
+  const bases = [...API_BASES];
+  try{ const r = await fetch("live.json", {cache: "no-store"}); if (r.ok){ const j = await r.json(); if (j.api) bases.splice(1, 0, j.api.replace(/\/$/, "")); } }catch(e){}   // public address of the cluster session, when one is open
+  for (const b of bases){
+    try{ const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 3000);
+      const r = await fetch(b + "/api/status", {signal: ctl.signal}); clearTimeout(to);
+      if (r.ok){ const s = await r.json(); if (s.pools && s.pools.some(p => p.ok)) return {base: b, s}; } }catch(e){}
+  }
+  return null;
+}
+let MODELS = [], running = false, last = [], image = "", mode = "burst", timer = null, liveOK = false;
+const engineName = e => e === "pytorch" ? "PyTorch" : e === "trtllm" ? "TensorRT-LLM" : "vLLM";
+const labelOf = m => `${m.model} · ${engineName(m.engine)}${m.gpus > 1 ? ` · ${m.gpus} GPUs` : ""}`;
+function sideHTML(i, label, ch){ return `<div class="side" id="side${i}"><div class="sidehead"><h3><span class="chipc" style="background:${CH(ch)}"></span>${esc(label)}</h3><span class="prog" data-k="prog">starting…</span></div>
+  <div class="meter"><i data-k="bar"></i></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">First words, typical</div><div class="v"><span data-k="t50">–</span><span class="u">s</span></div></div>
+    <div class="tile"><div class="k">First words, slowest 5%</div><div class="v"><span data-k="t95">–</span><span class="u">s</span></div></div>
+    <div class="tile"><div class="k">Full answer, slowest 5%</div><div class="v"><span data-k="a95">–</span><span class="u">s</span></div></div>
+    <div class="tile"><div class="k">Output speed</div><div class="v"><span data-k="thr">–</span><span class="u">tok/s</span></div></div>
+  </div>
+  <div class="legend"><span><span class="sw" style="background:var(--ch1)"></span>Waiting for first words</span><span><span class="sw" style="background:var(--ch2)"></span>Answer streaming</span><span id="cacheLg${i}" hidden><span class="sw" style="background:var(--ch5)"></span>From cache</span></div>
+  <svg class="tl"></svg><div class="cards"></div></div>`; }
+const setTile = (S, k, v) => { const el = S.el.querySelector(`[data-k="${k}"]`); if (el) el.textContent = v; };
+function drawTimeline(S, maxT){
+  const svg = S.el.querySelector(".tl"), st = S.students.filter(Boolean), n = st.length, now = (performance.now() - S.t0) / 1000;
+  const w = W(svg), rowH = Math.max(4, Math.min(14, 240 / Math.max(n, 1))), h = Math.max(80, n * rowH + 40), L = 30, R = w - 10, top = 8;
+  const x = t => L + (R - L) * t / maxT, step = maxT > 80 ? 20 : maxT > 40 ? 10 : maxT > 16 ? 4 : maxT > 8 ? 2 : 1; let g = "";
+  for (let t = 0; t <= maxT; t += step) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${h-22}" stroke="var(--gridln)"/><text x="${x(t)}" y="${h-7}" font-size="10" fill="var(--muted)" text-anchor="middle">${t}s</text>`;
+  st.forEach((s, i) => { const y = top + i * rowH, hh = Math.max(2, rowH - 2), a = s.at || 0, end = s.total != null ? a + s.total : now, fw = s.ttft != null ? a + s.ttft : end;
+    const info = `Student ${s.id+1}${s.backend && s.backend !== "cache" ? " · GPU node " + s.backend : ""}: ${s.cached ? "answered from cache" : `first words ${s.ttft != null ? s.ttft.toFixed(2)+" s" : "waiting"}${s.total != null ? ", done in " + s.total.toFixed(2) + " s" : ""}`}`;
+    g += `<g data-tip="${esc(info)}"><rect x="${L}" y="${y}" width="${R-L}" height="${rowH}" fill="transparent"/>`;
+    if (s.cached) g += `<rect x="${x(a)}" y="${y}" width="3" height="${hh}" rx="1" fill="var(--ch5)"/>`;
+    else { g += `<rect x="${x(a)}" y="${y}" width="${Math.max(0, x(fw)-x(a)-1)}" height="${hh}" rx="2" fill="${s.error ? "var(--crit)" : "var(--ch1)"}"/>`;
+      if (s.ttft != null) g += `<rect x="${x(fw)+1}" y="${y}" width="${Math.max(0, x(end)-x(fw)-1)}" height="${hh}" rx="2" fill="var(--ch2)"/>`; }
+    g += `</g>`; });
+  if (!S.finished) g += `<line x1="${x(Math.min(now, maxT))}" x2="${x(Math.min(now, maxT))}" y1="${top}" y2="${h-22}" stroke="var(--ink2)" stroke-dasharray="3 3"/>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g + `<line x1="${L}" x2="${L}" y1="${top}" y2="${h-22}" stroke="var(--line2)"/>`;
+}
+function tick(){
+  const maxT = Math.max(2, ...last.map(S => Math.max(S.finished ? 0 : (performance.now() - S.t0) / 1000, ...S.students.filter(Boolean).map(s => (s.at||0) + (s.total||0))))) * 1.05;
+  last.forEach(S => { drawTimeline(S, maxT); const st = S.students.filter(Boolean), d = st.filter(s => s.total != null).length;
+    setTile(S, "prog", S.finished ? `done · ${d} answered` : `${d} of ${st.length} answered · ${((performance.now() - S.t0) / 1000).toFixed(1)} s`);
+    S.el.querySelector('[data-k="bar"]').style.width = (S.finished ? 100 : st.length ? 100 * d / st.length : 0) + "%"; });
+}
+function badges(p){ if (!p) return ""; let b = `<span class="badge">${esc(p.response_type)}</span>`;
+  if (p.safety_level && p.safety_level !== "normal") b += `<span class="badge crit">⚠ ${esc(p.safety_level)}</span>`;
+  if (p.needs_ta) b += `<span class="badge warn">needs a TA</span>`; if (p.solved) b += `<span class="badge good">✓ solved</span>`; return `<div>${b}</div>`; }
+function handle(S, ev){
+  const card = id => S.el.querySelector(`[data-c="${id}"]`);
+  if (ev.type === "start"){ S.students[ev.id] = {id:ev.id, q:ev.question, at:ev.at, text:""};
+    S.el.querySelector(".cards").insertAdjacentHTML("beforeend", `<div class="card" data-c="${ev.id}"><div class="h"><span>Student ${ev.id+1}</span><span class="t">waiting…</span></div><div class="q">${esc(ev.question)}</div><div class="b"></div><div class="a"></div><div class="m"></div></div>`); }
+  else if (ev.type === "first"){ const s = S.students[ev.id]; if (!s) return; s.ttft = ev.ttft; s.backend = ev.backend; const c = card(ev.id); c.classList.add("live"); c.querySelector(".t").textContent = `first ${ev.ttft.toFixed(2)} s`; }
+  else if (ev.type === "delta"){ const s = S.students[ev.id]; if (!s) return; s.text += ev.text; card(ev.id).querySelector(".a").textContent = s.text; }
+  else if (ev.type === "done"){ const s = S.students[ev.id], c = card(ev.id); if (!s) return;
+    Object.assign(s, {total:ev.total, error:ev.error, tokens:ev.tokens, ptoks:ev.prompt_tokens, tok_s:ev.tok_s, backend:ev.backend || s.backend, parsed:ev.parsed, cached:!!ev.cached});
+    if (s.ttft == null && !ev.error) s.ttft = ev.ttft;
+    c.classList.remove("live"); c.classList.add(ev.error ? "err" : ev.cached ? "cached" : "done");
+    if (ev.parsed){ s.text = ev.parsed.message || ""; c.querySelector(".b").innerHTML = badges(ev.parsed); c.querySelector(".a").textContent = s.text; }
+    if (ev.cached){ c.querySelector(".t").textContent = `cache · ${(ev.total*1000).toFixed(0)} ms`; const lg = S.el.querySelector('[id^="cacheLg"]'); if (lg) lg.hidden = false; }
+    else c.querySelector(".t").textContent = ev.error ? "failed" : `first ${ev.ttft.toFixed(2)} · done ${ev.total.toFixed(2)} s`;
+    c.querySelector(".m").textContent = ev.error ? "" : ev.cached ? "answered from the cache" : `${ev.prompt_tokens ?? "?"} in · ${ev.tokens} out · ${ev.tok_s} tok/s${s.backend ? " · " + s.backend : ""}`;
+    if (ev.error) c.querySelector(".a").textContent = ev.error; }
+  else if (ev.type === "wave_done"){ S.finished = true; S.summary = ev;
+    setTile(S,"t50",f(ev.ttft_p50)); setTile(S,"t95",f(ev.ttft_p95)); setTile(S,"a95",f(ev.total_p95)); setTile(S,"thr",Math.round(ev.throughput_tok_s)); }
+}
+function verdict(){
+  const v = $("verdict"); if (last.length < 2 || !last.every(S => S.summary)){ v.hidden = true; return; }
+  const [A, B] = last, a = A.summary, b = B.summary, fw = a.ttft_p50 <= b.ttft_p50 ? A : B, sl = fw === A ? B : A;
+  const r1 = sl.summary.ttft_p50 / Math.max(fw.summary.ttft_p50, 0.001), fin = a.total_p95 <= b.total_p95 ? A : B;
+  const r2 = Math.max(a.total_p95, b.total_p95) / Math.max(Math.min(a.total_p95, b.total_p95), 0.001);
+  v.innerHTML = (r1 < 1.1 && r2 < 1.1) ? `<b>About even.</b> Both gave first words and finished within 10% of each other.`
+    : `<b>${esc(fw.label)}</b> gave first words <b>${r1.toFixed(1)}×</b> sooner (typical ${f(fw.summary.ttft_p50)} s vs ${f(sl.summary.ttft_p50)} s). Slowest full answer: <b>${esc(fin.label)}</b>, ${r2.toFixed(1)}× quicker (${f(Math.min(a.total_p95, b.total_p95))} s vs ${f(Math.max(a.total_p95, b.total_p95))} s). Same questions, same moment, separate GPUs.`;
+  v.hidden = false;
+}
+function startSides(defs){
+  $("verdict").hidden = true; $("sides").className = "sides" + (defs.length > 1 ? " two" : "");
+  $("sides").innerHTML = defs.map((d, i) => sideHTML(i, d.label, d.ch)).join("");
+  const meta = last.meta; last = defs.map((d, i) => ({label:d.label, el:$("side" + i), students:[], t0:performance.now()})); last.meta = meta;
+  clearInterval(timer); timer = setInterval(tick, 200);
+}
+function finishAll(){ clearInterval(timer); tick(); verdict(); running = false; logRuns(); setGo(); }
+
+/* ---------- bench controller: one set of controls, live on the cluster or recorded runs ---------- */
+const GRID = D.grid || null, SETNAME = {mixed:"mixed", everyday:"everyday", hard:"hard", direct:"direct-answer", safety:"safety"};
+let runs = [], playToken = 0;
+const nVal = () => liveOK || !GRID ? +$("n").value : GRID.ns[+$("n").value];
+const rVal = () => liveOK || !GRID ? +$("rate").value : GRID.rates[+$("rate").value];
+const sel = id => MODELS.find(m => m.key === $(id).value);
+const ptLimited = () => !liveOK && GRID && [sel("modelA"), sel("modelB")].some(m => m && m.engine === "pytorch");
+function setGo(){
+  $("nLabel").textContent = nVal(); $("rLabel").textContent = rVal();
+  $("go").textContent = running ? "Running…" : mode === "burst" ? `Send ${nVal()} student${nVal() === 1 ? "" : "s"}` : `Start ${rVal()}/s for 30 s`;
+  $("go").disabled = running || !MODELS.length;
+}
+function configureControls(){
+  const n = $("n"), r = $("rate");
+  if (liveOK){ n.min = 1; n.max = 64; n.step = 1; r.min = 0.25; r.max = 6; r.step = 0.25;
+    $("nTicks").innerHTML = "<span>1</span><span>64</span>"; $("rTicks").innerHTML = "<span>0.25</span><span>6</span>"; }
+  else if (GRID){ const cap = ptLimited() ? GRID.ns.indexOf(GRID.pt_max_n) : GRID.ns.length - 1, rcap = ptLimited() ? GRID.rates.indexOf(GRID.pt_max_rate) : GRID.rates.length - 1;
+    n.min = 0; n.max = cap; n.step = 1; if (+n.value > cap) n.value = cap; r.min = 0; r.max = rcap; r.step = 1; if (+r.value > rcap) r.value = rcap;
+    $("nTicks").innerHTML = GRID.ns.slice(0, cap + 1).map(v => `<span>${v}</span>`).join(""); $("rTicks").innerHTML = GRID.rates.slice(0, rcap + 1).map(v => `<span>${v}</span>`).join(""); }
+  for (const id of ["liveOnly", "liveOnly2"]) $(id).hidden = !liveOK;
+  $("liveOnlyNote").textContent = liveOK ? "" : "Recorded runs use mixed question sizes. To ask your own question, attach a photo or set sizes, use “Run it live” below.";
+  $("modelNote").textContent = ptLimited() ? `Plain PyTorch answers one student at a time, so it was recorded up to ${GRID.pt_max_n} at once.` : "";
+  setGo();
+}
+function fillModels(){
+  for (const id of ["modelA","modelB"]){ const s = $(id), keep = s.value;
+    s.innerHTML = (id === "modelB" ? `<option value="">No race</option>` : "") + MODELS.map(m => `<option value="${esc(m.key)}">${esc(m.label || labelOf(m))}</option>`).join("");
+    if ([...s.options].some(o => o.value === keep)) s.value = keep;
+    else if (id === "modelA"){ const best = [...s.options].find(o => /35b-a3b/i.test(o.value)); if (best) s.value = best.value; } }   // open on the recommended model
+}
+async function status(){
+  const was = liveOK;
+  try{
+    const f = await findApi(); if (!f) throw 0;
+    const s = f.s, ms = []; API = f.base;
+    for (const p of s.pools) for (const m of p.models) if (p.ok) ms.push({key:p.name + "|" + m, pool:p.name, model:m, engine:p.engine, gpus:p.gpus});
+    if (!ms.length) throw 0; liveOK = true; MODELS = ms;
+  }catch(e){ liveOK = false; MODELS = GRID ? GRID.models : []; }
+  $("mode").className = "mode" + (liveOK ? " live" : ""); $("modeText").textContent = liveOK ? "LIVE · " + MODELS.length + " MODELS" : "RECORDED";
+  $("srcDot").className = "srcdot" + (liveOK ? " live" : ""); $("goLive").hidden = liveOK;
+  $("srcTitle").textContent = liveOK ? "Live on the GB10 cluster" : GRID ? "Recorded on the GB10 cluster" : "No recordings in this build";
+  $("modeNote").textContent = liveOK ? "Every press sends real questions to the GPUs." : GRID ? `Every combination was run for real on ${GRID.recorded} and plays back at real speed with the real answers. ${D.live_hint}` : D.live_hint;
+  if (liveOK && !was) $("n").value = 8;
+  if (!liveOK && GRID && !status.init){ status.init = true; $("n").value = GRID.ns.indexOf(8); $("rate").value = GRID.rates.indexOf(1); }
+  fillModels(); configureControls(); askSync();
+}
+// re-stream a recorded wave: first words, then the text revealed at its real pace, then done
+function eventsFor(w){
+  const ev = []; let end = 0;
+  w.st.forEach(([qi, at, ttft, total, tok, pt, be, err, text], id) => {
+    const a = at * 1000; ev.push({t:a, type:"start", id, question:GRID.q[qi], at});
+    if (err || ttft == null){ ev.push({t:a + (total || 0) * 1000, type:"done", id, error:err || "failed", total:total || 0}); return; }
+    const f0 = a + ttft * 1000, f1 = a + total * 1000; end = Math.max(end, f1);
+    ev.push({t:f0, type:"first", id, ttft, backend:be});
+    const steps = Math.max(1, Math.round((f1 - f0) / 150));
+    for (let k = 1; k <= steps; k++){ const i0 = Math.round(text.length * (k - 1) / steps), i1 = Math.round(text.length * k / steps);
+      if (i1 > i0) ev.push({t:f0 + (f1 - f0) * k / (steps + 1), type:"delta", id, text:text.slice(i0, i1)}); }
+    ev.push({t:f1, type:"done", id, ttft, total, tokens:tok, prompt_tokens:pt, backend:be, tok_s: total > ttft ? +(tok / (total - ttft)).toFixed(1) : null}); });
+  ev.push(Object.assign({t:end + 50, type:"wave_done"}, w.sum));
+  return ev.sort((x, y) => x.t - y.t);
+}
+function play(ms){
+  const token = ++playToken, key = m => `${m.key}|${mode}|${mode === "burst" ? nVal() : rVal()}|${mode === "burst" ? $("set").value : "mixed"}`;
+  const ws = ms.map(m => GRID.waves[key(m)]);
+  if (ws.some(w => !w)){ $("sides").className = "sides"; $("sides").innerHTML = `<div class="side empty">That combination was not recorded. Try fewer students or another model.</div>`; running = false; setGo(); return; }
+  startSides(ms.map((m, i) => ({label:m.label, ch:i})));
+  const lists = ws.map(eventsFor), pos = lists.map(() => 0), t0 = performance.now();
+  last.forEach(S => S.t0 = t0);
+  (function pump(){ if (token !== playToken) return; const now = performance.now() - t0; let all = true;
+    lists.forEach((L, i) => { while (pos[i] < L.length && L[pos[i]].t <= now) handle(last[i], L[pos[i]++]); if (pos[i] < L.length) all = false; });
+    if (all){ finishAll(); return; } requestAnimationFrame(pump); })();
+}
+async function runSide(S, body, m){
+  try{ const r = await fetch(API + "/api/wave", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({...body, pool:m.pool, model:m.model})});
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for (;;){ const {value, done} = await rd.read(); if (done) break; buf += dec.decode(value, {stream:true});
+      let k; while ((k = buf.indexOf("\n\n")) >= 0){ const line = buf.slice(0, k); buf = buf.slice(k + 2); if (line.startsWith("data: ")) handle(S, JSON.parse(line.slice(6))); } }
+  }catch(e){ setTile(S, "prog", "connection lost"); } S.finished = true;
+}
+$("go").onclick = async () => {
+  const A = sel("modelA"), B = sel("modelB"); if (!A || running) return;
+  const ms = [A]; if (B && B.key !== A.key) ms.push(B); running = true; setGo();
+  last.meta = {mode, x: mode === "burst" ? nVal() : rVal(), set: mode === "burst" ? $("set").value : "mixed", src: liveOK ? "live" : "recorded", ms};
+  if (!liveOK) return play(ms);
+  last.meta.set = $("set").value;
+  startSides(ms.map((m, i) => ({label:labelOf(m), ch:i})));
+  const body = {mode, n:nVal(), rate:rVal(), duration:30, set:$("set").value, seed:Date.now() % 100000,
+    context_tokens: $("ctx").value === "mixed" ? "mixed" : +$("ctx").value, max_tokens: $("maxtok").value === "mixed" ? "mixed" : +$("maxtok").value,
+    structured:$("structured").checked, cache:$("cache").checked, image: image || undefined, question: $("custom").value.trim() || undefined};
+  await Promise.all(last.map((S, i) => runSide(S, body, ms[i]))); finishAll();
+};
+// run log + history chart (colour follows the model, in the order it first appears)
+function logRuns(){
+  const meta = last.meta; if (!meta) return;
+  last.forEach((S, i) => { if (!S.summary || S.logged) return; S.logged = true; const m = meta.ms[i];
+    runs.push(Object.assign({key:m.key, label:S.label, mode:meta.mode, x:meta.x, set:meta.set, src:meta.src}, S.summary)); });
+  drawHist(); $("copyRuns").disabled = !runs.length;
+}
+function drawHist(){
+  const svg = $("hist"), w = W(svg), h = 230, m = {l:44, r:14, t:12, b:40}, rs = runs.filter(r => r.mode === "burst");
+  const keys = [...new Set(runs.map(r => r.key))], col = k => CH(keys.indexOf(k));
+  if (!rs.length){ svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = `<text x="${w/2}" y="${h/2}" font-size="12" fill="var(--muted)" text-anchor="middle">Send a few runs with different numbers of students</text>`; $("histLegend").innerHTML = ""; }
+  else { const xmax = Math.max(8, ...rs.map(r => r.x)), ymax = Math.max(1, ...rs.map(r => r.ttft_p95)) * 1.15;
+    const xs = {ticks: nice(xmax, 4)}; xs.s = scale(0, xs.ticks[xs.ticks.length-1], m.l, w - m.r); const ys = {ticks: nice(ymax, 4)}; ys.s = scale(0, ys.ticks[ys.ticks.length-1], h - m.b, m.t);
+    let g = axes(w, h, m, xs, ys, "students at once", "first words p95", v => v, v => v + "s");
+    keys.forEach((k, ki) => { const pts = rs.filter(r => r.key === k).sort((a, b) => a.x - b.x); if (!pts.length) return;
+      if (pts.length > 1) g += `<polyline fill="none" stroke="${col(k)}" stroke-width="2" points="${pts.map(p => xs.s(p.x)+","+ys.s(p.ttft_p95)).join(" ")}"/>`;
+      for (const p of pts) g += `<g data-tip="${esc(`${p.label}: ${p.x} students (${SETNAME[p.set] || p.set}), first words p95 ${f(p.ttft_p95)} s, answer p95 ${f(p.total_p95)} s`)}"><circle cx="${xs.s(p.x)}" cy="${ys.s(p.ttft_p95)}" r="12" fill="transparent"/>${marker(SHAPES[ki % 6], xs.s(p.x), ys.s(p.ttft_p95), 4.5, col(k))}</g>`; });
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+    $("histLegend").innerHTML = keys.filter(k => rs.some(r => r.key === k)).map(k => `<span><span class="sw" style="background:${col(k)}"></span>${esc(runs.find(r => r.key === k).label)}</span>`).join(""); }
+  $("histTable").tBodies[0].innerHTML = runs.map((r, i) => `<tr><td>${i+1}</td><td class="l"><span class="chipc" style="background:${col(r.key)}"></span>${esc(r.label)}</td><td class="l">${r.mode === "burst" ? r.x + " at once" : r.x + "/s for 30 s"}${r.src === "recorded" ? " · rec" : ""}</td><td class="l">${esc(SETNAME[r.set] || r.set)}</td><td>${f(r.ttft_p50)} s</td><td>${f(r.ttft_p95)} s</td><td>${f(r.total_p95)} s</td><td>${Math.round(r.throughput_tok_s)}</td><td>${r.errors}</td></tr>`).join("");
+}
+$("copyRuns").onclick = async () => { const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`, ks = ["label","mode","x","set","src","n","errors","ttft_p50","ttft_p95","total_p50","total_p95","throughput_tok_s"];
+  const ok = await copy([ks.join(",")].concat(runs.map(r => ks.map(k => q(r[k])).join(","))).join("\n")); $("copyRuns").textContent = ok ? "Copied" : "Selected in the data section"; };
+let glOS = "win";
+function glDraw(){
+  const L = D.live, u = ($("glUser").value.trim().replace(/[^A-Za-z0-9._-]/g, "") || "YOUR_USERNAME"), host = `${u}@${L.host}`, look = `scontrol show hostnames $(squeue -h -u ${L.owner} -n ${L.job} -t R -o %N) | head -1`, url = `http://127.0.0.1:${L.port}`;
+  $("glCmd").textContent = glOS === "win"
+    ? `$k = "$HOME/.ssh/id_ed25519_rowdy"; $o = @(); if (Test-Path $k) { $o = @('-i', $k) }; $h = ssh @o ${host} '${look}'; if (-not $h) { "No live session is running right now. Start one from the kit with: bash gb10_real/demo/launch_site.sh (books the GPUs for 3 hours), or ask the inference team." } else { Start-Process cmd -ArgumentList '/c timeout /t 8 >nul & start ${url}' -WindowStyle Hidden; "Live: ${url}  (close this window to stop)"; ssh @o -N -L ${L.port}:\${h}:8080 ${host} }`
+    : `k=~/.ssh/id_ed25519_rowdy; o=; [ -f $k ] && o="-i $k"; h=$(ssh $o ${host} '${look}'); if [ -z "$h" ]; then echo "No live session is running right now. Start one from the kit with: bash gb10_real/demo/launch_site.sh (books the GPUs for 3 hours), or ask the inference team."; else (sleep 8; open ${url} 2>/dev/null || xdg-open ${url}) & echo "Live: ${url}  (Ctrl+C to stop)"; ssh $o -N -L ${L.port}:$h:8080 ${host}; fi`;
+  $("glStep").innerHTML = (glOS === "win" ? "Paste this into <b>PowerShell</b>." : "Paste this into <b>Terminal</b>.") + " It finds the cluster node running the site, opens a private tunnel, and opens the live page in your browser. Leave the window open while you use it. Without an SSH key you are asked to log in (BoilerKey) twice.";
+}
+$("glUser").oninput = glDraw;
+$("glWin").onclick = () => { glOS = "win"; $("glWin").setAttribute("aria-pressed", true); $("glMac").setAttribute("aria-pressed", false); glDraw(); };
+$("glMac").onclick = () => { glOS = "mac"; $("glMac").setAttribute("aria-pressed", true); $("glWin").setAttribute("aria-pressed", false); glDraw(); };
+$("glCopy").onclick = async () => { const ok = await copy($("glCmd").textContent); $("glCopy").textContent = ok ? "Copied" : "Select the command above and copy it"; };
+glDraw();
+$("n").oninput = setGo; $("rate").oninput = setGo; $("modelA").onchange = configureControls; $("modelB").onchange = configureControls;
+$("mBurst").onclick = () => { mode = "burst"; $("mBurst").setAttribute("aria-pressed", true); $("mTrickle").setAttribute("aria-pressed", false); $("burstBox").hidden = false; $("trickleBox").hidden = true; setGo(); };
+$("mTrickle").onclick = () => { mode = "trickle"; $("mTrickle").setAttribute("aria-pressed", true); $("mBurst").setAttribute("aria-pressed", false); $("burstBox").hidden = true; $("trickleBox").hidden = false; setGo(); };
+$("img").onchange = () => { const fl = $("img").files[0]; if (!fl) return; const r = new FileReader(); r.onload = () => { image = r.result; }; r.readAsDataURL(fl); };
+
+const SHAPES = ["circle","square","diamond","triangle","circle","square"];
+function marker(shape, x, y, r, fill){
+  if (shape === "square") return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="1.5" fill="${fill}" stroke="var(--panel)" stroke-width="2"/>`;
+  if (shape === "diamond") return `<path d="M${x} ${y-r-1.5}L${x+r+1.5} ${y}L${x} ${y+r+1.5}L${x-r-1.5} ${y}Z" fill="${fill}" stroke="var(--panel)" stroke-width="2"/>`;
+  if (shape === "triangle") return `<path d="M${x} ${y-r-1}L${x+r+1} ${y+r}L${x-r-1} ${y+r}Z" fill="${fill}" stroke="var(--panel)" stroke-width="2"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="var(--panel)" stroke-width="2"/>`;
+}
+/* ================= GB10 Inference Lab: models, quantization, speculation, reasoning, capacity, memory, roofline, long context ================= */
+const PREC = D.precisions, precCol = p => CH(Math.max(0, PREC.indexOf(p)));
+const isMoE = m => m.active && m.params && m.active < m.params * 0.8;
+const byId = Object.fromEntries(D.models.map(m => [m.id, m]));
+const SLO = {t: 3, a: 20};
+function maxStudents(m, t = SLO.t, a = SLO.a){
+  const c = m && m.capacity; if (!c || !c.length) return null;
+  let best = 0; for (const s of c){ if (s.errors > 0.1 * s.n) break; if ((s.ttft_p95 ?? 1e9) <= t && (s.total_p95 ?? 1e9) <= a) best = s.students; else break; }
+  return best;
+}
+const fmtN = (v, d = 1) => v == null || isNaN(v) ? "–" : (+v).toFixed(d);
+function precLegend(el, list){ el.innerHTML = (list || PREC).map(p => `<span><span class="sw" style="background:${precCol(p)}"></span>${esc(p)}</span>`).join("") +
+  `<span><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px;margin-right:5px">${marker("circle", 6, 6, 4.5, "var(--ink2)")}</svg>dense</span><span><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px;margin-right:5px">${marker("diamond", 6, 6, 4.5, "var(--ink2)")}</svg>mixture of experts</span>`; }
+function download(name, text, type){
+  try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  copy(text);
+}
+
+/* ---------- 01 models ---------- */
+const GROUPS = [["all", "All configs"], ["base", "Models"], ["quant", "Quantization"], ["spec", "Speculative"], ["reason", "Reasoning"]];
+let grp = "base";
+function inGroup(m){ return grp === "all" ? true : grp === "base" ? (m.group === "base" || m.group === "tune") : m.group === grp || (grp === "quant" && m.id === "9b"); }
+$("grpSeg").innerHTML = GROUPS.map(([k, l]) => `<button data-g="${k}" aria-pressed="${k === grp}">${l}</button>`).join("");
+$("grpSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; grp = b.dataset.g; $("grpSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawModels(); };
+function drawStats(){
+  const t = D.models.filter(m => m.score120 != null), served = D.models.filter(m => m.decode_tok_s);
+  const best = t.slice().sort((a, b) => b.score120 - a.score120 || (b.decode_tok_s || 0) - (a.decode_tok_s || 0))[0];
+  const fastest = served.filter(m => m.group === "base" && (m.score120 || 0) >= 100).sort((a, b) => b.decode_tok_s - a.decode_tok_s)[0];
+  const cap = D.models.filter(m => m.capacity).map(m => [m, maxStudents(m)]).sort((a, b) => b[1] - a[1])[0];
+  const makers = new Set(served.map(m => m.maker)).size;
+  $("modelStats").innerHTML = [
+    [served.length, `configurations served on the GB10, from ${makers} makers`],
+    best ? [`${best.score120}/120`, `best correctness: ${best.name}`] : null,
+    fastest ? [`${fmtN(fastest.decode_tok_s, 0)} tok/s`, `fastest one-student speed with ≥100/120: ${fastest.name}`] : null,
+    cap ? [cap[1], `most students at your target on one GPU: ${cap[0].name}`] : null,
+  ].filter(Boolean).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+function drawScatter(){
+  const svg = $("scatter"), w = W(svg), h = 340, m = {l:46, r:18, t:14, b:42}, ax = $("xAxis").value;
+  const get = {cap: p => maxStudents(p), decode: p => p.decode_tok_s, mem: p => p.weights_gib, ttft: p => p.ttft_long}[ax];
+  const better = (ax === "cap" || ax === "decode") ? "high" : "low";
+  const pts = D.models.filter(p => inGroup(p) && p.score120 != null && get(p) != null);
+  $("scatterSub").textContent = `${pts.length} configurations. ${ax === "cap" ? `Max students with first words ≤ ${SLO.t} s and full answer ≤ ${SLO.a} s (set in the capacity planner).` : ""} Ringed: best trade-off frontier.`;
+  if (!pts.length){ svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="var(--muted)" font-size="12">Results for this group are still running on the cluster.</text>`; return; }
+  const xmax = Math.max(...pts.map(get)) * 1.1 || 1, xs = {ticks: nice(xmax, 5)}; xs.s = scale(0, xs.ticks[xs.ticks.length-1], m.l, w - m.r);
+  const ylo = Math.max(0, Math.floor((Math.min(...pts.map(p => p.score120)) - 8) / 20) * 20), ys = {ticks: []}; for (let v = ylo; v <= 120; v += 20) ys.ticks.push(v); ys.s = scale(ylo, 120, h - m.b, m.t);
+  const dom = (a, b) => b.score120 >= a.score120 && (better === "high" ? get(b) >= get(a) : get(b) <= get(a)) && (b.score120 > a.score120 || get(b) !== get(a));
+  const front = new Set(pts.filter(a => !pts.some(b => b !== a && dom(a, b))).map(p => p.id));
+  let g = axes(w, h, m, xs, ys, {cap: "max students at your target (one GPU)", decode: "decode speed, one student (tok/s)", mem: "weights in memory (GiB)", ttft: "first words on a 6.9K prompt (s)"}[ax], "correct / 120");
+  for (const p of pts){ const x = xs.s(get(p)), y = ys.s(p.score120);
+    if (front.has(p.id)) g += `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+    g += `<g data-tip="${esc(`${p.name} · ${p.precision}${isMoE(p) ? " · MoE " + p.active + "B active of " + p.params + "B" : " · " + p.params + "B"}: ${p.score120}/120 (${p.correct72} basic + ${p.hard48} hard), decode ${fmtN(p.decode_tok_s)} tok/s, ${fmtN(p.weights_gib)} GiB, max ${maxStudents(p) ?? "–"} students`)}"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/>${marker(isMoE(p) ? "diamond" : "circle", x, y, 5.5, precCol(p.precision))}</g>`;
+    if (front.has(p.id)) g += `<text x="${Math.min(x + 9, w - m.r - 60)}" y="${y - 9}" font-size="10" fill="var(--ink2)">${esc(p.short)}</text>`; }
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g; precLegend($("precLegend"));
+}
+function drawHeat(){
+  const svg = $("heat"), rows = D.models.filter(m => inGroup(m) && m.by_topic && m.score120 != null).sort((a, b) => b.score120 - a.score120).slice(0, 12);
+  if (!rows.length){ svg.innerHTML = ""; return; }
+  const topics = Object.keys(rows[0].by_topic), cw = 22, rh = 20, L = 118, T = 92, w = L + topics.length * cw + 8, h = T + rows.length * rh + 6;
+  let g = topics.map((t, j) => `<text transform="translate(${L + j*cw + cw/2 + 4},${T - 6}) rotate(-60)" font-size="9.5" fill="var(--ink2)">${esc(t.replace(/_/g, " "))}</text>`).join("");
+  rows.forEach((m, i) => { g += `<text x="${L - 6}" y="${T + i*rh + 14}" font-size="10.5" fill="var(--ink2)" text-anchor="end">${esc(m.short)}</text>`;
+    topics.forEach((t, j) => { const [a, b] = String(m.by_topic[t] || "0/1").split("/").map(Number), v = b ? a / b : 0;
+      g += `<rect data-tip="${esc(`${m.name} · ${t.replace(/_/g, " ")}: ${a}/${b}`)}" x="${L + j*cw}" y="${T + i*rh}" width="${cw - 2}" height="${rh - 2}" rx="3" fill="var(--ch2)" fill-opacity="${0.12 + 0.88 * v}"/>`;
+      if (v < 1) g += `<text x="${L + j*cw + cw/2 - 1}" y="${T + i*rh + 13}" font-size="9" text-anchor="middle" fill="var(--ink)">${a}</text>`; }); });
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.width = w + "px"; svg.style.maxWidth = "none"; svg.innerHTML = g;
+}
+let sortKey = "score120", sortDir = -1;
+const COLS = [["name","Configuration","l"],["maker","Maker","l"],["precision","Format","l"],["params","Params (B)",""],["correct72","Basic /72",""],["hard48","Hard /48",""],["score120","Total /120",""],
+  ["behaviour60","Behaviour /60",""],["leaks","Leaks",""],["behaviour60_guard","With guard /60",""],["leaks_guard","Leaks with guard",""],["decode_tok_s","Decode tok/s",""],["roof_eff","% of bandwidth limit",""],["ttft_long","First words 6.9K (s)",""],["weights_gib","Weights GiB",""],["maxS","Max students",""],["status","Status","l"]];
+function rowsForBoard(){ return D.models.filter(inGroup).map(m => Object.assign({}, m, {maxS: maxStudents(m)})); }
+function drawBoard(){
+  const rows = rowsForBoard().sort((a,b) => { const x = a[sortKey], y = b[sortKey]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+  const fc = (k, r) => { const v = r[k]; if (v == null) return "–"; if (k === "params") return isMoE(r) ? `${r.active} / ${v}` : v; if (k === "roof_eff") return Math.round(v * 100) + "%";
+    if (k === "decode_tok_s") return fmtN(v, 1); if (["ttft_long","weights_gib"].includes(k)) return fmtN(v, 2); return esc(v); };
+  $("board").innerHTML = `<thead><tr>${COLS.map(([k, lab, c]) => `<th class="s ${c}" data-k="${k}" aria-sort="${sortKey===k?(sortDir>0?"ascending":"descending"):"none"}">${lab}${sortKey===k?(sortDir>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr class="${r.status_kind==="crit"?"dim":""}">${COLS.map(([k,,c]) => k === "status" ? `<td class="l"><span class="pill ${r.status_kind}">${esc(r.status)}</span></td>`
+      : k === "name" ? `<td class="l">${marker ? `<svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px;margin-right:6px">${marker(isMoE(r) ? "diamond" : "circle", 6, 6, 4.5, precCol(r.precision))}</svg>` : ""}${esc(r.name)}</td>` : `<td class="${c}">${fc(k, r)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("board").querySelectorAll("th.s").forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; drawBoard(); });
+  $("boardCount").textContent = `${rows.length} configurations shown · click a column to sort`;
+  $("boardNote").textContent = D.board_note;
+}
+function drawModels(){ drawStats(); drawScatter(); drawHeat(); drawBoard(); }
+$("xAxis").onchange = drawScatter;
+$("dlModels").onclick = () => { const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`, ks = COLS.map(c => c[0]).concat(["active","group","engine","c_latency","out_tokens","prefix_hit_rate"]);
+  download("gb10_models.csv", [ks.join(",")].concat(rowsForBoard().map(r => ks.map(k => q(r[k])).join(","))).join("\n"), "text/csv"); $("dlModels").textContent = "Downloaded (also copied)"; };
+$("dlAll").onclick = () => { download("gb10_inference_lab.json", JSON.stringify(Object.assign({}, D, {grid: undefined}), null, 1), "application/json"); $("dlAll").textContent = "Downloaded (also copied)"; };
+
+/* ---------- 02 quantization ---------- */
+const FMTS = [
+  ["bf16", "16 bits", "The original weights. 8-bit exponent, 7-bit fraction. The quality reference."],
+  ["FP8", "8 bits", "E4M3 floating point with a scale per channel; Blackwell tensor cores multiply FP8 directly. Half the bytes of bf16."],
+  ["FP8-dynamic", "8 bits", "FP8 weights, with activation scales computed on the fly for every token instead of calibrated once."],
+  ["INT8 (W8A8)", "8 bits", "8-bit integer weights and activations, calibrated on sample text. Not usable on the GB10: vLLM 0.24 has no INT8 kernel for Blackwell (sm_121) and says to use FP8 instead."],
+  ["INT4 (W4A16)", "≈4.25 bits", "4-bit integer weights in groups of 128 with a 16-bit scale each; unpacked to 16-bit inside the matrix kernel (Marlin)."],
+  ["NVFP4", "≈4.5 bits", "NVIDIA's 4-bit float (E2M1) with an FP8 scale for every 16 weights plus a tensor scale. Native FP4 tensor cores on Blackwell."],
+  ["MXFP4", "≈4.25 bits", "Open-compute 4-bit float with a power-of-two scale per 32 weights. gpt-oss ships its experts this way."],
+  ["FP8 KV cache", "8 bits", "Not the weights: the stored conversation (keys and values) in FP8, so about twice as many tokens fit."],
+];
+const BITS = [["bf16", 16], ["FP8 / INT8", 8.06], ["INT4 W4A16", 4.25], ["NVFP4", 4.5], ["MXFP4", 4.25]];
+$("fmtCards").innerHTML = FMTS.map(([n, b, t]) => `<div class="fmt"><div class="row" style="justify-content:space-between"><b>${esc(n)}</b><span class="mono note">${esc(b)}</span></div><p>${esc(t)}</p></div>`).join("");
+$("ladder").innerHTML = D.ladders.map((l, i) => `<option value="${i}">${esc(l.name)}</option>`).join("");
+function miniBars(svg, items, val, fmt, title, better){
+  const w = W(svg), h = 222, m = {l: 8, r: 8, t: 40, b: 46}, max = Math.max(...items.map(val).filter(v => v != null), 0) * 1.18 || 1;
+  const bw = Math.min(54, (w - m.l - m.r) / Math.max(items.length, 1) - 10), y = v => h - m.b - (h - m.t - m.b) * v / max;
+  let g = `<text x="${m.l}" y="14" font-size="11.5" fill="var(--ink)" font-weight="600">${esc(title)}</text><text x="${m.l}" y="28" font-size="10" fill="var(--muted)">${better}</text>`;
+  items.forEach((it, i) => { const v = val(it), x = m.l + (i + 0.5) * (w - m.l - m.r) / items.length - bw / 2;
+    if (v == null){ const ns = it.status === "not supported on GB10"; g += `<text x="${x + bw/2}" y="${h - m.b - 6}" font-size="10" text-anchor="middle" fill="${ns ? "var(--crit)" : "var(--muted)"}">${ns ? "no GB10 kernel" : it.status === "did not start" ? "failed" : "pending"}</text>`; }
+    else { g += `<g data-tip="${esc(`${it.name}: ${fmt(v)}`)}"><rect x="${x}" y="${y(v)}" width="${bw}" height="${h - m.b - y(v)}" rx="3" fill="${precCol(it.precision)}"/></g><text x="${x + bw/2}" y="${y(v) - 5}" font-size="10.5" text-anchor="middle" fill="var(--ink)">${fmt(v)}</text>`; }
+    g += `<text x="${x + bw/2}" y="${h - m.b + 14}" font-size="10" text-anchor="middle" fill="var(--ink2)">${esc(it.qlabel)}</text>`; });
+  g += `<line x1="${m.l}" x2="${w - m.r}" y1="${h - m.b}" y2="${h - m.b}" stroke="var(--line2)"/>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+}
+function drawQuant(){
+  const L = D.ladders[+$("ladder").value], items = L.ids.map((id, i) => Object.assign({}, byId[id] || {name: id, precision: "bf16"}, {qlabel: L.labels[i]}));
+  $("ladderNote").textContent = L.note || "";
+  $("quadCharts").innerHTML = ["qa","qb","qc","qd"].map(id => `<div class="chart"><svg id="${id}"></svg></div>`).join("");
+  miniBars($("qa"), items, m => m.decode_tok_s, v => fmtN(v, 1), "Decode speed, one student (tok/s)", "higher is better");
+  miniBars($("qb"), items, m => m.weights_gib, v => fmtN(v, 1), "Weights in memory (GiB)", "lower is better");
+  miniBars($("qc"), items, m => m.score120, v => v, "Lab calculations right, of 120", "higher is better");
+  miniBars($("qd"), items, m => maxStudents(m), v => v, `Max students at ${SLO.t} s / ${SLO.a} s`, "higher is better");
+}
+function drawBits(){
+  const P = +$("qParams").value, svg = $("qBits"), w = W(svg), h = 150, L = 92, R = w - 70, max = P * 16 / 8 * 1.0;
+  $("qParamsLbl").textContent = P + " B parameters";
+  let g = ""; BITS.forEach(([n, b], i) => { const gib = P * 1e9 * b / 8 / 2**30, y = 8 + i * 28, x = L + (R - L) * gib / (P * 1e9 * 2 / 2**30);
+    g += `<text x="${L - 8}" y="${y + 13}" font-size="11" fill="var(--ink2)" text-anchor="end">${n}</text><rect x="${L}" y="${y}" width="${Math.max(2, x - L)}" height="18" rx="3" fill="${CH(i)}"/><text x="${x + 6}" y="${y + 13}" font-size="11" fill="var(--ink)">${gib.toFixed(1)} GiB${gib > 119 * 0.9 ? " · does not fit" : ""}</text>`; });
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+}
+$("ladder").onchange = drawQuant; $("qParams").oninput = drawBits;
+
+/* ---------- 03 speculative decoding ---------- */
+function specRows(){ return D.models.filter(m => m.group === "spec"); }
+function drawSpec(){
+  const rows = specRows();
+  $("specTable").innerHTML = `<thead><tr><th class="l">Configuration</th><th class="l">Drafter</th><th>Guesses</th><th>Acceptance</th><th>Tokens kept per step</th><th>1 student tok/s</th><th>Speed-up</th><th>Exact match vs no speculation</th><th>tok/s @ 8</th><th>tok/s @ 32</th><th>Max students</th></tr></thead><tbody>${
+    rows.map(m => { const cap = k => (m.capacity || []).find(s => s.students === k); const s = m.spec || {}, base = m.id === m.base;
+      return `<tr><td class="l">${esc(m.name)}</td><td class="l">${base ? "none" : esc(m.short.replace(/-\d$/, ""))}</td><td>${base ? "–" : (m.id.match(/(\d)$/) || [, "3"])[1]}</td>
+        <td>${s.acceptance != null ? Math.round(s.acceptance * 100) + "%" : "–"}</td><td>${s.mean_accepted_per_draft != null ? fmtN(1 + s.mean_accepted_per_draft, 2) : base ? "1.00" : "–"}</td>
+        <td>${fmtN(m.decode_tok_s)}</td><td>${base ? "1.00×" : m.speedup_1 ? fmtN(m.speedup_1, 2) + "×" : "–"}</td>
+        <td>${base ? "reference" : m.exact_match != null ? `<span class="pill ${m.exact_match >= 0.98 ? "good" : m.exact_match >= 0.9 ? "warn" : "crit"}">${Math.round(m.exact_match * 100)}% of ${m.exact_n}</span>` : "–"}</td>
+        <td>${fmtN(cap(8)?.tok_s, 0)}</td><td>${fmtN(cap(32)?.tok_s, 0)}</td><td>${maxStudents(m) ?? "–"}</td></tr>`; }).join("")}</tbody>`;
+  // speed-up vs load from the capacity curves
+  const svg = $("specLoad"), w = W(svg), h = 260, mg = {l:44, r:14, t:12, b:40}, series = [];
+  rows.filter(m => m.id !== m.base && m.capacity).forEach((m, i) => { const b = byId[m.base]; if (!b || !b.capacity) return;
+    const pts = m.capacity.map(s => { const bs = b.capacity.find(x => x.students === s.students); return bs && bs.tok_s ? {x: s.students, y: s.tok_s / bs.tok_s} : null; }).filter(Boolean);
+    if (pts.length) series.push({name: m.name, ch: i, points: pts}); });
+  if (!series.length){ svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="var(--muted)" font-size="12">Speculative runs are still on the cluster queue.</text>`; $("specLoadLg").innerHTML = ""; }
+  else { const xs = {ticks: [0, 8, 16, 32, 48, 64]}; xs.s = scale(0, 64, mg.l, w - mg.r); const ymax = Math.max(1.6, ...series.flatMap(s => s.points.map(p => p.y))) * 1.08, ys = {ticks: nice(ymax, 4)}; ys.s = scale(0, ys.ticks[ys.ticks.length-1], h - mg.b, mg.t);
+    let g = axes(w, h, mg, xs, ys, "students at once", "speed-up", v => v, v => v + "×");
+    g += `<line x1="${mg.l}" x2="${w-mg.r}" y1="${ys.s(1)}" y2="${ys.s(1)}" stroke="var(--ink2)" stroke-dasharray="4 3"/>`;
+    series.forEach((s, si) => { g += `<polyline fill="none" stroke="${CH(si)}" stroke-width="2" points="${s.points.map(p => xs.s(p.x)+","+ys.s(p.y)).join(" ")}"/>`;
+      s.points.forEach(p => g += `<g data-tip="${esc(`${s.name}: ${p.x} students → ${p.y.toFixed(2)}×`)}"><circle cx="${xs.s(p.x)}" cy="${ys.s(p.y)}" r="11" fill="transparent"/>${marker(SHAPES[si % 6], xs.s(p.x), ys.s(p.y), 4, CH(si))}</g>`); });
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+    $("specLoadLg").innerHTML = series.map((s, si) => `<span><span class="sw" style="background:${CH(si)}"></span>${esc(s.name)}</span>`).join(""); }
+  drawSpecTheory(); drawSpecGrid();
+}
+const SG = {model: "9b", temp: 0, style: "calc", metric: "agg"};
+const SG_MODELS = {"9b": {name: "Qwen3.5-9B", rows: [["none","No speculation"],["mtp1","MTP, 1 ahead"],["mtp2","MTP, 2 ahead"],["mtp3","MTP, 3 ahead"],["mtp4","MTP, 4 ahead"],["ngram4","n-gram, 4 ahead ⚠ wrong answers"]]},
+                   "qwen3-8b": {name: "Qwen3-8B", rows: [["none","No speculation"],["eagle3","EAGLE-3, 3 ahead"]]}};
+const SG_METRICS = {agg: ["Total speed-up", "all students' tokens/s together, ÷ no speculation"], user: ["Per-student speed-up", "median one student's decode speed, ÷ no speculation"],
+                    acc: ["Acceptance", "share of drafted tokens the model kept"], tok: ["Total tokens/s", "raw throughput"]};
+function sgSeg(id, opts, key){
+  $(id).innerHTML = opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(SG[key]) === String(v)}">${esc(l)}</button>`).join("");
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => { SG[key] = key === "temp" ? +b.dataset.v : b.dataset.v; drawSpecGrid(); });
+}
+function drawSpecGrid(){
+  const G = D.specgrid || {}, have = Object.keys(G);
+  const models = Object.keys(SG_MODELS).filter(m => have.some(l => l.startsWith("sg-" + m + "-")));
+  if (!models.length){ $("sgTable").innerHTML = `<tbody><tr><td class="l" style="color:var(--muted)">The grid runs are queued on the cluster; this table fills in as each drafter finishes.</td></tr></tbody>`;
+    ["sgModel","sgTemp","sgStyle","sgMetric"].forEach(i => $(i).innerHTML = ""); $("sgNote").textContent = ""; return; }
+  if (!models.includes(SG.model)) SG.model = models[0];
+  sgSeg("sgModel", models.map(m => [m, SG_MODELS[m].name]), "model");
+  sgSeg("sgTemp", [[0, "Temperature 0"], [0.7, "Temperature 0.7"]], "temp");
+  sgSeg("sgStyle", [["calc", "Calculation"], ["explain", "Explanation"]], "style");
+  sgSeg("sgMetric", Object.entries(SG_METRICS).map(([k, v]) => [k, v[0]]), "metric");
+  const cellOf = (row, n) => (G["sg-" + SG.model + "-" + row] || []).find(c => c.temp === SG.temp && c.style === SG.style && c.students === n);
+  const ns = [...new Set(Object.values(G).flat().map(c => c.students))].sort((a, b) => a - b);
+  let best = null;
+  const body = SG_MODELS[SG.model].rows.filter(([r]) => G["sg-" + SG.model + "-" + r]).map(([r, label]) => `<tr><td class="l">${esc(label)}</td>${ns.map(n => {
+    const c = cellOf(r, n), b = cellOf("none", n);
+    if (!c) return `<td class="c" style="color:var(--muted)">–</td>`;
+    let v, txt, bg = "transparent";
+    if (SG.metric === "agg" || SG.metric === "user"){
+      const k = SG.metric === "agg" ? "agg_tok_s" : "user_tok_s";
+      v = b && b[k] && c[k] ? c[k] / b[k] : null; txt = v == null ? "–" : v.toFixed(2) + "×";
+      if (v != null && r !== "none"){ const t = Math.min(1, Math.abs(Math.log2(v)) / 1.2); bg = `color-mix(in srgb, var(${v >= 1 ? "--good" : "--crit"}) ${Math.round(8 + 52 * t)}%, transparent)`;
+        if (!best || v > best.v) best = {v, label, n}; }
+    } else if (SG.metric === "acc"){ v = c.acceptance; txt = v == null ? "–" : Math.round(v * 100) + "%";
+      if (v != null) bg = `color-mix(in srgb, var(--accent) ${Math.round(8 + 52 * v)}%, transparent)`;
+    } else { v = c.agg_tok_s; txt = fmtN(v, 0); }
+    const tip = `${label} · ${n} student${n > 1 ? "s" : ""} · temp ${SG.temp} · ${SG.style}: ${fmtN(c.agg_tok_s, 0)} tok/s total, ${fmtN(c.user_tok_s, 1)} tok/s per student${c.acceptance != null ? ", acceptance " + Math.round(c.acceptance * 100) + "%" : ""}${c.accepted_per_draft != null ? ", " + c.accepted_per_draft + " tokens kept per draft" : ""}`;
+    return `<td class="c" data-tip="${esc(tip)}" style="background:${bg}">${txt}</td>`; }).join("")}</tr>`).join("");
+  $("sgTable").innerHTML = `<thead><tr><th class="l">Drafter</th>${ns.map(n => `<th>${n} student${n > 1 ? "s" : ""}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+  const cells = Object.entries(G).filter(([l]) => l.startsWith("sg-" + SG.model + "-")).reduce((a, [, v]) => a + v.length, 0);
+  $("sgNote").textContent = `${SG_METRICS[SG.metric][0]}: ${SG_METRICS[SG.metric][1]}. ${cells} measured cells for ${SG_MODELS[SG.model].name}.` +
+    (best ? ` Best here: ${best.label} at ${best.n} student${best.n > 1 ? "s" : ""}, ${best.v.toFixed(2)}×.` : "");
+}
+function drawSpecTheory(){
+  const a = +$("alpha").value, k = +$("kk").value, c = +$("cc").value; $("aLbl").textContent = Math.round(a * 100) + "%"; $("kLbl").textContent = k; $("cLbl").textContent = Math.round(c * 100) + "%";
+  const E = (al, kk) => (1 - Math.pow(al, kk + 1)) / (1 - al), sp = (al, kk, cc) => E(al, kk) / (1 + kk * cc);
+  const svg = $("specTheory"), w = W(svg), h = 240, mg = {l:44, r:14, t:12, b:40}, xs = {ticks: [1,2,3,4,5,6,7,8]}; xs.s = scale(0.5, 8.5, mg.l, w - mg.r);
+  const ys = {ticks: [0, 1, 2, 3, 4]}; ys.s = scale(0, 4, h - mg.b, mg.t);
+  let g = axes(w, h, mg, xs, ys, "guesses per step (k)", "speed-up, one student", v => v, v => v + "×");
+  g += `<line x1="${mg.l}" x2="${w-mg.r}" y1="${ys.s(1)}" y2="${ys.s(1)}" stroke="var(--ink2)" stroke-dasharray="4 3"/>`;
+  const line = [...Array(8)].map((_, i) => xs.s(i + 1) + "," + ys.s(Math.min(4, sp(a, i + 1, c)))).join(" ");
+  g += `<polyline fill="none" stroke="var(--ch2)" stroke-width="2.5" points="${line}"/>`;
+  g += `<circle cx="${xs.s(k)}" cy="${ys.s(Math.min(4, sp(a, k, c)))}" r="6" fill="var(--ch2)" stroke="var(--panel)" stroke-width="2"/>`;
+  specRows().filter(m => m.id !== m.base && m.speedup_1 && /mtp|eagle|ngram/.test(m.id)).forEach(m => { const kk = +(m.id.match(/(\d)$/) || [, 3])[1];
+    g += `<g data-tip="${esc(`${m.name}: measured ${m.speedup_1}× at acceptance ${m.spec ? Math.round(m.spec.acceptance * 100) + "%" : "?"}`)}"><circle cx="${xs.s(kk)}" cy="${ys.s(Math.min(4, m.speedup_1))}" r="11" fill="transparent"/>${marker("square", xs.s(kk), ys.s(Math.min(4, m.speedup_1)), 4.5, "var(--ch3)")}</g>`; });
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+  $("specTheoryNote").innerHTML = `At α = ${Math.round(a*100)}% and k = ${k}, each big-model step keeps <b>${E(a, k).toFixed(2)}</b> tokens on average, a <b>${sp(a, k, c).toFixed(2)}×</b> speed-up for one student. Under load the GPU is already busy, so checking rejected guesses costs real throughput: see the left chart. Squares: our measured runs.`;
+}
+["alpha","kk","cc"].forEach(id => $(id).oninput = drawSpecTheory);
+
+/* ---------- 04 reasoning ---------- */
+function drawReason(){
+  const ids = new Set(); D.models.filter(m => m.group === "reason").forEach(m => { ids.add(m.id); ids.add(m.base); });
+  const pts = [...ids].map(id => byId[id]).filter(m => m && m.score120 != null && m.out_tokens), bases = [...new Set(pts.map(m => m.group === "reason" ? m.base : m.id))];
+  const level = m => m.group !== "reason" ? (m.id.startsWith("gpt-oss") ? "medium, 600-token cap" : "thinking off") : m.effort ? m.effort : "thinking on";
+  const svg = $("reasonChart"), w = W(svg), h = 300, mg = {l:46, r:16, t:12, b:42};
+  $("reasonSub").textContent = pts.length ? `${pts.length} runs. Tokens include the hidden thinking.` : "Reasoning runs are still on the cluster queue.";
+  if (!pts.length){ svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = ""; $("reasonTable").innerHTML = ""; return; }
+  const xmax = Math.max(...pts.map(m => m.out_tokens)) * 1.12, xs = {ticks: nice(xmax, 5)}; xs.s = scale(0, xs.ticks[xs.ticks.length-1], mg.l, w - mg.r);
+  const ylo = Math.max(0, Math.floor((Math.min(...pts.map(p => p.score120)) - 8) / 20) * 20), ys = {ticks: []}; for (let v = ylo; v <= 120; v += 20) ys.ticks.push(v); ys.s = scale(ylo, 120, h - mg.b, mg.t);
+  let g = axes(w, h, mg, xs, ys, "tokens written per answer (mean)", "correct / 120");
+  bases.forEach((b, bi) => { const grp = pts.filter(m => m.id === b || m.base === b).sort((x, y) => x.out_tokens - y.out_tokens);
+    if (grp.length > 1) g += `<polyline fill="none" stroke="${CH(bi)}" stroke-width="2" points="${grp.map(m => xs.s(m.out_tokens)+","+ys.s(m.score120)).join(" ")}"/>`;
+    grp.forEach(m => g += `<g data-tip="${esc(`${m.name} (${level(m)}): ${m.score120}/120, ${Math.round(m.out_tokens)} tokens, ${fmtN(m.c_latency)} s per answer`)}"><circle cx="${xs.s(m.out_tokens)}" cy="${ys.s(m.score120)}" r="12" fill="transparent"/>${marker(SHAPES[bi % 6], xs.s(m.out_tokens), ys.s(m.score120), 5, CH(bi))}</g>`); });
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+  $("reasonLg").innerHTML = bases.map((b, bi) => `<span><span class="sw" style="background:${CH(bi)}"></span>${esc((byId[b] || {}).name || b)}</span>`).join("");
+  $("reasonTable").innerHTML = `<thead><tr><th class="l">Model</th><th class="l">Level</th><th>Basic</th><th>Hard</th><th>Tokens</th><th>s / answer</th></tr></thead><tbody>${
+    pts.sort((a, b) => (a.base + a.out_tokens).localeCompare(b.base + b.out_tokens)).map(m => `<tr><td class="l">${esc((byId[m.group === "reason" ? m.base : m.id] || m).name)}</td><td class="l">${esc(level(m))}</td><td>${m.correct72}</td><td>${m.hard48}</td><td>${Math.round(m.out_tokens)}</td><td>${fmtN(m.c_latency)}</td></tr>`).join("")}</tbody>`;
+}
+
+/* ---------- 05 capacity planner ---------- */
+let capPick = null;
+function drawPlanner(){
+  SLO.t = +$("sloT").value; SLO.a = +$("sloA").value; const N = +$("classN").value;
+  $("sloTLbl").textContent = SLO.t + " s"; $("sloALbl").textContent = SLO.a + " s"; $("classLbl").textContent = N + " students";
+  const ms = D.models.filter(m => m.capacity && m.capacity.length && m.score120 != null).map(m => Object.assign({}, m, {maxS: maxStudents(m)}));
+  ms.sort((a, b) => (b.maxS || 0) - (a.maxS || 0) || b.score120 - a.score120);
+  $("planTable").innerHTML = `<thead><tr><th class="l">Configuration</th><th>Correct</th><th>Max per GPU</th><th>GPUs for ${N}</th></tr></thead><tbody>${
+    ms.map(m => `<tr><td class="l"><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px;margin-right:6px">${marker(isMoE(m) ? "diamond" : "circle", 6, 6, 4.5, precCol(m.precision))}</svg>${esc(m.name)}</td><td>${m.score120}</td><td>${m.maxS || "0"}</td><td>${m.maxS ? Math.ceil(N / m.maxS) : "does not meet target"}</td></tr>`).join("")}</tbody>`;
+  if (!capPick) capPick = ms.slice(0, 5).map(m => m.id);
+  const series = capPick.map(id => ms.find(m => m.id === id)).filter(Boolean).map((m, i) => ({name: m.name, short: m.short, ch: i, points: m.capacity.filter(s => s.ttft_p95 != null).map(s => ({x: s.students, y: s.ttft_p95}))}));
+  const svg = $("capCurves");
+  if (series.length){ lineChart(svg, series, "students asking at once", "first words p95", $("capCurvesLg"));
+    const vb = svg.getAttribute("viewBox").split(" ").map(Number), ymaxTxt = [...svg.querySelectorAll("text")].map(t => parseFloat(t.textContent)).filter(v => !isNaN(v));
+    const w = vb[2], h = vb[3], mg = {l:44, r:14, t:12, b:40}, ymax = Math.max(...series.flatMap(s => s.points.map(p => p.y))) * 1.1, top = nice(ymax, 5).slice(-1)[0];
+    if (SLO.t <= top){ const y = (h - mg.b) - (h - mg.b - mg.t) * SLO.t / top; svg.insertAdjacentHTML("beforeend", `<line x1="${mg.l}" x2="${w - mg.r}" y1="${y}" y2="${y}" stroke="var(--crit)" stroke-dasharray="5 4"/><text x="${w - mg.r}" y="${y - 5}" font-size="10" fill="var(--crit)" text-anchor="end">your target ${SLO.t} s</text>`); } }
+  if (typeof drawScatter === "function" && $("xAxis").value === "cap") drawScatter();
+  drawBoard(); drawQuant(); drawSpec();
+}
+["sloT","sloA","classN"].forEach(id => $(id).oninput = drawPlanner);
+
+/* ---------- 06 KV-cache calculator ---------- */
+const kvModels = D.models.filter(m => m.arch && m.arch.layers && m.group === "base" && m.decode_tok_s);
+$("kvModel").innerHTML = kvModels.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+if (byId["9b"] && kvModels.includes(byId["9b"])) $("kvModel").value = "9b";
+function kvPerToken(a, bytes, ctx){
+  // bytes of K+V for one sequence of `ctx` tokens, summed over attention layers; sliding layers are capped at their window
+  const lt = a.layer_types || [], full = a.attn_layers != null ? a.attn_layers : a.layers, slide = lt.some(x => x.includes("sliding")) ? a.layers - (a.attn_layers || 0) : 0;
+  const per = 2 * a.kv_heads * a.head_dim * bytes;
+  const linear = lt.some(x => x.includes("linear") || x.includes("conv") || x.includes("mamba"));
+  const fullL = linear || slide ? full : (a.attn_pattern_layers || a.layers);
+  return per * (fullL * ctx + slide * Math.min(ctx, a.sliding || ctx));
+}
+function drawKV(){
+  const m = byId[$("kvModel").value]; if (!m) return; const a = m.arch, bytes = +$("kvDtype").value, ctx = Math.round(Math.pow(2, +$("kvCtx").value)), share = +$("kvShare").value;
+  $("kvCtxLbl").textContent = ctx.toLocaleString() + " tokens"; $("kvShareLbl").textContent = Math.round(share * 100) + "% of 119.7 GiB";
+  const per = kvPerToken(a, bytes, ctx), budget = 119.7 * share, weights = m.weights_gib || m.params * 2, overhead = 3.5, kvBudget = budget - weights - overhead, perGiB = per / 2**30, fit = Math.max(0, Math.floor(kvBudget / perGiB));
+  $("kvTitle").textContent = `${m.name}: memory budget`;
+  const lt = a.layer_types || [], notes = [];
+  if (lt.some(x => x.includes("linear"))) notes.push(`only ${a.attn_layers} of ${a.layers} layers use full attention; the rest are linear attention with a fixed-size state`);
+  if (lt.some(x => x.includes("conv"))) notes.push(`${a.attn_layers} attention layers, the rest are short convolutions with no cache`);
+  if (lt.some(x => x.includes("sliding"))) notes.push(`${a.layers - a.attn_layers} layers only look back ${a.sliding} tokens`);
+  if (a.kv_heads < a.heads) notes.push(`${a.heads} query heads share ${a.kv_heads} key/value heads (GQA, ${a.heads / a.kv_heads}× smaller cache)`);
+  if (/Nemotron/i.test(a.arch || "")) notes.push("hybrid Mamba-Transformer: most layers are Mamba blocks with a fixed-size state");
+  $("kvSub").textContent = notes.length ? "Why: " + notes.join("; ") + "." : `${a.layers} layers, ${a.kv_heads} KV heads of size ${a.head_dim}.`;
+  const svg = $("kvBar"), w = W(svg), h = 96, L = 8, R = w - 8, x = v => L + (R - L) * v / budget, kvUsed = Math.min(kvBudget, fit * perGiB);
+  let g = `<rect x="${L}" y="20" width="${x(weights) - L}" height="34" rx="3" fill="var(--ch1)" data-tip="Weights ${weights.toFixed(1)} GiB"/>`;
+  g += `<rect x="${x(weights)}" y="20" width="${Math.max(0, x(weights + overhead) - x(weights))}" height="34" fill="var(--line2)" data-tip="Activations, CUDA graphs and runtime ≈ ${overhead} GiB"/>`;
+  if (kvBudget > 0) g += `<rect x="${x(weights + overhead)}" y="20" width="${Math.max(0, x(weights + overhead + kvUsed) - x(weights + overhead))}" height="34" fill="var(--ch2)" data-tip="KV cache for ${fit} students at ${ctx} tokens"/>`;
+  g += `<text x="${L}" y="14" font-size="10.5" fill="var(--ink2)">weights ${weights.toFixed(1)} GiB</text><text x="${R}" y="14" font-size="10.5" fill="var(--ink2)" text-anchor="end">server budget ${budget.toFixed(1)} GiB</text>`;
+  g += `<text x="${L}" y="74" font-size="10.5" fill="var(--muted)">gold: weights · grey: runtime · blue: conversations that fit</text>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+  $("kvOut").innerHTML = kvBudget <= 0 ? `<b class="crit">The weights alone do not fit in this memory share.</b>` :
+    `<div><b>${(per / ctx / 1024).toFixed(1)} KiB</b><span>KV per token per student</span></div><div><b>${(perGiB * 1024).toFixed(0)} MiB</b><span>one student at ${ctx.toLocaleString()} tokens</span></div><div><b>${fit.toLocaleString()}</b><span>students with a full ${ctx.toLocaleString()}-token conversation at once</span></div>`;
+  // all models at 1,000 tokens
+  const all = kvModels.map(x => ({m: x, v: kvPerToken(x.arch, bytes, 1000) / 2**20})).sort((p, q) => p.v - q.v), s2 = $("kvAll"), w2 = W(s2), rh = 19, L2 = 150, h2 = all.length * rh + 26, mx = Math.max(...all.map(p => p.v)) * 1.12;
+  let g2 = ""; all.forEach((p, i) => { const y = 4 + i * rh, ww = (w2 - L2 - 60) * p.v / mx;
+    g2 += `<text x="${L2 - 6}" y="${y + 12}" font-size="10.5" fill="${p.m.id === m.id ? "var(--ink)" : "var(--ink2)"}" text-anchor="end" font-weight="${p.m.id === m.id ? 700 : 400}">${esc(p.m.short)}</text><rect x="${L2}" y="${y}" width="${Math.max(2, ww)}" height="${rh - 5}" rx="3" fill="${precCol(p.m.precision)}" opacity="${p.m.id === m.id ? 1 : 0.75}"/><text x="${L2 + ww + 5}" y="${y + 12}" font-size="10" fill="var(--ink2)">${p.v.toFixed(1)} MiB</text>`; });
+  s2.setAttribute("viewBox", `0 0 ${w2} ${h2}`); s2.innerHTML = g2;
+}
+["kvModel","kvCtx","kvDtype","kvShare"].forEach(id => $(id).oninput = drawKV);
+
+/* ---------- 07 roofline ---------- */
+function drawRoof(){
+  const pts = D.models.filter(m => m.roof_tok_s && m.decode_tok_s && (m.group === "base" || m.group === "quant")), svg = $("roofChart"), w = W(svg), h = 320, mg = {l:46, r:16, t:12, b:42};
+  if (!pts.length){ svg.innerHTML = ""; return; }
+  const gbOf = m => 273 / m.roof_tok_s, xmax = Math.max(...pts.map(gbOf)) * 1.08, ymax = Math.max(...pts.map(m => Math.max(m.decode_tok_s, Math.min(m.roof_tok_s, 400)))) * 1.08;
+  const xs = {ticks: nice(xmax, 5)}; xs.s = scale(0, xs.ticks[xs.ticks.length-1], mg.l, w - mg.r); const ys = {ticks: nice(Math.min(ymax, 420), 5)}; ys.s = scale(0, ys.ticks[ys.ticks.length-1], h - mg.b, mg.t);
+  let g = axes(w, h, mg, xs, ys, "GB read per generated token", "tokens / s, one student");
+  const top = ys.ticks[ys.ticks.length-1], curve = []; for (let gb = 273 / top; gb <= xs.ticks[xs.ticks.length-1]; gb += xs.ticks[xs.ticks.length-1] / 120) curve.push(xs.s(gb) + "," + ys.s(273 / gb));
+  g += `<polyline fill="none" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="5 4" points="${curve.join(" ")}"/><text x="${xs.s(xs.ticks[xs.ticks.length-1]) - 4}" y="${ys.s(273 / xs.ticks[xs.ticks.length-1]) - 6}" font-size="10" fill="var(--ink2)" text-anchor="end">273 GB/s limit</text>`;
+  pts.forEach(m => g += `<g data-tip="${esc(`${m.name}: ${fmtN(m.decode_tok_s)} tok/s measured, limit ${fmtN(m.roof_tok_s)} (${Math.round(m.roof_eff * 100)}%)`)}"><circle cx="${xs.s(gbOf(m))}" cy="${ys.s(m.decode_tok_s)}" r="12" fill="transparent"/>${marker(isMoE(m) ? "diamond" : "circle", xs.s(gbOf(m)), ys.s(m.decode_tok_s), 5, precCol(m.precision))}</g>`);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g; precLegend($("roofLg"));
+  $("roofTable").innerHTML = `<thead><tr><th class="l">Model</th><th>GB / token</th><th>Limit tok/s</th><th>Measured</th><th>% of limit</th></tr></thead><tbody>${
+    pts.sort((a, b) => b.roof_eff - a.roof_eff).map(m => `<tr><td class="l">${esc(m.name)}</td><td>${fmtN(gbOf(m), 2)}</td><td>${fmtN(m.roof_tok_s)}</td><td>${fmtN(m.decode_tok_s)}</td><td>${Math.round(m.roof_eff * 100)}%</td></tr>`).join("")}</tbody>`;
+  const sp = D.models.filter(m => m.group === "spec" && m.roof_eff > 1).sort((a, b) => b.roof_eff - a.roof_eff)[0];
+  if (sp && $("roofSpec")){ $("roofSpec").hidden = false; $("roofSpec").innerHTML = `<b>The one way past the limit: speculative decoding.</b> ${esc(sp.name)} writes ${fmtN(sp.decode_tok_s)} tokens/s, <b>${Math.round(sp.roof_eff * 100)}%</b> of the bandwidth limit, because each pass over the weights checks several drafted tokens at once.`; }
+}
+
+/* ---------- 08 long context ---------- */
+const lcModels = D.models.filter(m => m.longctx && m.longctx.some(r => r.ttft_s) && (m.group === "base" || m.group === "quant"));
+let lcPick = new Set(lcModels.slice().sort((a, b) => (b.score120 || 0) - (a.score120 || 0)).slice(0, 6).map(m => m.id));
+function drawLC(){
+  $("lcChips").innerHTML = lcModels.map(m => `<button class="chip" aria-pressed="${lcPick.has(m.id)}" data-id="${m.id}">${esc(m.short)}</button>`).join("") || `<span class="note">Long-context runs are still on the cluster queue.</span>`;
+  const agg = (m, k) => { const by = {}; m.longctx.filter(r => r[k] != null).forEach(r => (by[r.prompt_tokens ? Math.round(r.target) : r.target] ||= []).push(r[k])); return Object.entries(by).map(([x, v]) => ({x: +x, y: v.sort((a, b) => a - b)[Math.floor(v.length / 2)]})); };
+  const sel = lcModels.filter(m => lcPick.has(m.id));
+  if (!sel.length){ $("lcTTFT").innerHTML = ""; $("lcPrefill").innerHTML = ""; return; }
+  lineChart($("lcTTFT"), sel.map((m, i) => ({name: m.name, short: m.short, ch: i, points: agg(m, "ttft_s")})), "prompt tokens", "first word", $("lcTTFTLg"), v => v >= 1000 ? (v / 1000) + "K" : v);
+  lineChart($("lcPrefill"), sel.map((m, i) => ({name: m.name, short: m.short, ch: i, points: agg(m, "prefill_tok_s").map(p => ({x: p.x, y: p.y / 1000}))})), "prompt tokens", "K tok/s", $("lcPrefillLg"), v => v >= 1000 ? (v / 1000) + "K" : v);
+  $("lcPrefill").querySelectorAll("text").forEach(t => { if (/s$/.test(t.textContent) && !isNaN(parseFloat(t.textContent))) t.textContent = t.textContent.replace(/s$/, "K"); });
+}
+$("lcChips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; lcPick.has(b.dataset.id) ? lcPick.delete(b.dataset.id) : lcPick.add(b.dataset.id); drawLC(); };
+
+
+function drawChaos(){
+  const C = D.chaos, svg = $("chaosChart"); if (!C || !svg){ if (svg) svg.closest(".chart").hidden = true; return; }
+  const w = W(svg), h = 270, m = {l:44, r:14, t:22, b:40}, keys = C.nodes.concat(["failed"]);
+  const tmax = Math.max(...C.bins.map(b => b.t)) + 20, ymax = Math.max(...C.bins.map(b => keys.reduce((a, k) => a + (b[k] || 0), 0))) * 1.6;
+  const xs = {ticks: nice(tmax, 6)}; xs.s = scale(0, xs.ticks[xs.ticks.length-1], m.l, w - m.r); const ys = {ticks: nice(ymax, 4)}; ys.s = scale(0, ys.ticks[ys.ticks.length-1], h - m.b, m.t);
+  let g = axes(w, h, m, xs, ys, "seconds into the test", "requests per 20 s", v => v, v => v);
+  const col = k => k === "failed" ? "var(--crit)" : CH(C.nodes.indexOf(k)), bw = Math.max(2, xs.s(20) - xs.s(0) - 2);
+  C.bins.forEach(b => { let y0 = 0; keys.forEach(k => { const v = b[k] || 0; if (!v) return;
+    g += `<rect data-tip="${esc(`${b.t}–${b.t + 20} s: ${k === "failed" ? v + " failed" : v + " answered by " + k}`)}" x="${xs.s(b.t) + 1}" y="${ys.s(y0 + v)}" width="${bw}" height="${ys.s(y0) - ys.s(y0 + v)}" fill="${col(k)}"/>`; y0 += v; }); });
+  const lab = e => /SIGKILL/.test(e.what) ? "killed" : /unhealthy/.test(e.what) ? "detected" : /relaunching/.test(e.what) ? "relaunch" : /healthy again/.test(e.what) ? "back" : null;
+  C.events.filter(e => lab(e)).forEach((e, i) => { const x = xs.s(e.t);
+    g += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${h - m.b}" stroke="var(--ink2)" stroke-dasharray="3 3"/><text x="${x + 3}" y="${m.t + 4 + (i % 3) * 12}" font-size="10" fill="var(--ink2)">${lab(e)} ${e.t}s</text>`; });
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+  const kill = C.events.find(e => /SIGKILL/.test(e.what)), back = C.events.find(e => /healthy again/.test(e.what));
+  $("chaosSub").textContent = `Two GPUs behind the balancer, one question per second for 10 minutes. ${C.failed} of ${C.requests} requests failed (${(100 * C.failed / C.requests).toFixed(1)}%), all at the moment of the kill.` + (kill && back ? ` The watchdog cleaned the node and the server was back serving ${back.t - kill.t} s later.` : "");
+  $("chaosLg").innerHTML = keys.map(k => `<span><span class="sw" style="background:${col(k)}"></span>${k === "failed" ? "failed" : "answered by " + k}</span>`).join("");
+}
+function drawLab(){ drawModels(); drawQuant(); drawBits(); drawSpec(); drawReason(); drawPlanner(); drawKV(); drawRoof(); drawLC(); drawChaos(); drawDI(); }
+
+/* ---------- boot ---------- */
+function drawAll(){ drawLab(); drawEng(); lineChart($("capChart"), D.capacity, "students at once", "first words p95", $("capLegend"));
+  lineChart($("openChart"), D.openloop, "new questions per second", "full answer p95", $("openLegend"), v => v); drawSoak(); }
+drawTables(); drawAll(); drawHist(); status();
+setInterval(() => { if (!liveOK && !running) findApi().then(f => { if (f) status(); }); }, 8000);   // switch to live as soon as a tunnel opens
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { drawAll(); drawHist(); if (last.length) tick(); }, 150); });
+// ---- Ask the AI-TA: the student path end to end (live: POST /api/ai-ta/query; public page: recorded real answers)
+var ASK = {hist: [], meas: {}, photo: "", photoName: "", busy: false, init: false};
+var ASKLABS = (D.labs && D.labs.labs) || [];
+var askLabOf = () => ASKLABS.find(l => l.id === $("askLab").value) || ASKLABS[0];
+function askModels(){
+  if (liveOK) return MODELS.filter(m => m.engine !== "pytorch").map(m => ({key: m.key, pool: m.pool, model: m.model,
+    label: (m.model === "tutor" ? "Qwen3.5-4B tutor adapter" : m.model) + (m.engine === "trtllm" ? " · TensorRT-LLM" : " · vLLM")}));
+  return (D.ask && D.ask.models) || [];
+}
+var askRec = (key, lab, q) => (((D.ask || {}).answers || {})[key] || {})[lab]?.[q];
+function askSync(){
+  if (!$("askLab")) return;
+  if (!ASK.init){ ASK.init = true;
+    $("askLab").innerHTML = ASKLABS.map(l => `<option value="${esc(l.id)}">${esc(l.title)}</option>`).join("");
+    $("askLab").onchange = () => { askSteps(); askReset(); };
+    $("askModel").onchange = () => { askExamples(); askReset(); };
+    $("askForm").onsubmit = e => { e.preventDefault(); askSend($("askQ").value.trim()); };
+    $("askQ").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); askSend($("askQ").value.trim()); } };
+    $("askReset").onclick = askReset;
+    $("askMAdd").onclick = () => { const k = $("askMName").value.trim(), v = $("askMVal").value.trim(); if (!k || !v) return;
+      ASK.meas[k] = v; $("askMName").value = ""; $("askMVal").value = ""; askMeasDraw(); };
+    $("askPhoto").onchange = askPhotoPick;
+    askSteps();
+  }
+  const keep = $("askModel").value, ms = askModels();
+  $("askModel").innerHTML = ms.map(m => `<option value="${esc(m.key)}">${esc(m.label)}</option>`).join("") || `<option value="">No model available</option>`;
+  if ([...$("askModel").options].some(o => o.value === keep)) $("askModel").value = keep;
+  else { const best = [...$("askModel").options].find(o => /35b-a3b/i.test(o.value)); if (best) $("askModel").value = best.value; }   // recommended model first
+  $("askPhotoLbl").hidden = !liveOK;
+  $("askModeLine").textContent = liveOK
+    ? "Live: every question goes to the GPUs on the cluster, and you can type anything."
+    : D.ask ? `On this public page the GPUs are out of reach (they are Purdue-only), so the example questions play real answers recorded on the cluster on ${D.ask.recorded}. Type your own question in live mode.`
+            : "Live mode only: the GPUs are Purdue-only.";
+  askExamples(); askEmpty();
+}
+function askSteps(){ const l = askLabOf(); $("askStep").innerHTML = (l ? l.steps : []).map((s, i) => `<option value="${i + 1}">${esc(s)}</option>`).join(""); askExamples(); }
+function askExamples(){
+  const l = askLabOf(), key = $("askModel").value; if (!l) return;
+  $("askEx").innerHTML = l.examples.map(q => `<button type="button" class="${!liveOK && askRec(key, l.id, q) ? "rec" : ""}" data-q="${esc(q)}">${esc(q)}</button>`).join("");
+  $("askEx").querySelectorAll("button").forEach(b => b.onclick = () => askSend(b.dataset.q));
+}
+function askMeasDraw(){
+  $("askMList").innerHTML = Object.entries(ASK.meas).map(([k, v]) => `<span class="mchip">${esc(k)} = ${esc(v)}<button type="button" aria-label="Remove ${esc(k)}" data-k="${esc(k)}">×</button></span>`).join("");
+  $("askMList").querySelectorAll("button").forEach(b => b.onclick = () => { delete ASK.meas[b.dataset.k]; askMeasDraw(); });
+}
+function askPhotoPick(){
+  const f = $("askPhoto").files[0]; if (!f) return;
+  const img = new Image(), rd = new FileReader();
+  rd.onload = () => { img.onload = () => { const s = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      ASK.photo = c.toDataURL("image/jpeg", 0.85); ASK.photoName = f.name; $("askPhotoName").textContent = f.name + " attached"; };
+    img.src = rd.result; };
+  rd.readAsDataURL(f);
+}
+function askEmpty(){ if (!$("askLog").children.length) $("askLog").innerHTML = `<div class="empty">Ask a question as a student would, or tap one of the examples below.${liveOK ? "" : " Examples marked ● have real recorded answers for this model."}</div>`; }
+function askReset(){ ASK.hist = []; $("askLog").innerHTML = ""; $("askInspBody").innerHTML = `<p class="note">New conversation.</p>`; askEmpty(); }
+function askBubble(cls, html){ const e = $("askLog").querySelector(".empty"); if (e) e.remove();
+  const d = document.createElement("div"); d.className = "bub " + cls; d.innerHTML = html; $("askLog").appendChild(d); $("askLog").scrollTop = 1e9; return d; }
+function askPills(o, dbg){
+  const p = [`<span class="pill mid">${esc((o.response_type || "").replace(/_/g, " "))}</span>`];
+  if (o.safety_level && o.safety_level !== "normal") p.push(`<span class="pill ${o.safety_level === "danger" ? "crit" : "warn"}">${esc(o.safety_level)}</span>`);
+  if (o.needs_ta) p.push(`<span class="pill warn">calls a TA</span>`);
+  if (o.solved) p.push(`<span class="pill good">solved</span>`);
+  if (dbg && (dbg.guard === "retried" || dbg.guard === "replaced")) p.push(`<span class="pill warn">leak guard: ${esc(dbg.guard)}</span>`);
+  if (dbg && dbg.latency_s != null) p.push(`<span class="pill mid">${fmtN(dbg.latency_s, 1)} s</span>`);
+  return `<div class="meta">${p.join("")}</div>`;
+}
+function askInspect(req, o, recorded){
+  const d = o._debug || {}, g = d.guard || "off";
+  const gtxt = {clean: "Checked: the reply contains none of this lab's protected answers.",
+                retried: `The first reply gave away ${esc((d.leaked_first_try || []).join(", "))}. The guard asked again with a stronger instruction and the second reply was clean.`,
+                replaced: `Both replies gave away ${esc((d.leaked_first_try || []).join(", "))}, so the guard replaced the reply with a safe hint.`,
+                off: "Off for this question: the model's reply is shown exactly as it came back."}[g] || esc(g);
+  const fields = {message: o.message, response_type: o.response_type, safety_level: o.safety_level, needs_ta: o.needs_ta, solved: o.solved};
+  $("askInspBody").innerHTML = `<div class="insp">
+    <h4>Reply fields (JSON schema, enforced while decoding)</h4>
+    <dl class="kv"><dt>response_type</dt><dd>${esc(o.response_type)}</dd><dt>safety_level</dt><dd>${esc(o.safety_level)}</dd><dt>needs_ta</dt><dd>${esc(o.needs_ta)}</dd><dt>solved</dt><dd>${esc(o.solved)}</dd></dl>
+    <h4>Answer-leak guard</h4>
+    <div class="guard">${gtxt}${(d.protected || []).length ? `<div class="note" style="margin-top:4px">Protected in this lab: ${esc(d.protected.join(", "))}, in any unit or rounding.</div>` : ""}</div>
+    <h4>Retrieved from the lab manual</h4>
+    ${(d.retrieved || []).map(c => `<div class="chunk"><b>${esc(c.id)}</b>${esc(c.text)}</div>`).join("") || `<p class="note">Nothing retrieved.</p>`}
+    <h4>Served by</h4>
+    <dl class="kv"><dt>model</dt><dd>${esc(d.model)}</dd><dt>pool</dt><dd>${esc(d.pool)} · ${esc(d.engine === "trtllm" ? "TensorRT-LLM" : "vLLM")}</dd>
+      <dt>time</dt><dd>${fmtN(d.latency_s, 2)} s${g === "retried" || g === "replaced" ? " (two model calls)" : ""}</dd><dt>tokens out</dt><dd>${esc(d.completion_tokens ?? "–")}</dd>
+      ${recorded ? `<dt>source</dt><dd>recorded on the cluster ${esc(D.ask.recorded)}</dd>` : ""}</dl>
+    <details><summary>Request sent to /api/ai-ta/query</summary><pre>${esc(JSON.stringify(Object.assign({}, req, req.image_url ? {image_url: "data:image/jpeg;base64,…"} : {}), null, 1))}</pre></details>
+    <details><summary>Structured reply returned</summary><pre>${esc(JSON.stringify(fields, null, 1))}</pre></details></div>`;
+}
+async function askSend(q){
+  if (!q || ASK.busy) return;
+  const l = askLabOf(), mkey = $("askModel").value, m = askModels().find(x => x.key === mkey);
+  const meas = Object.assign({}, ASK.meas), photo = ASK.photo;
+  askBubble("me", `${photo ? `<img src="${photo}" alt="Breadboard photo">` : ""}${esc(q)}${Object.keys(meas).length ? `<div class="meta">${Object.entries(meas).map(([k, v]) => `<span class="pill" style="color:inherit">${esc(k)} = ${esc(v)}</span>`).join("")}</div>` : ""}`);
+  $("askQ").value = ""; ASK.photo = ""; $("askPhoto").value = ""; $("askPhotoName").textContent = "";
+  const req = {question: q, lab_id: l.id, lab_step: $("askStep").value, measurements: meas, history: ASK.hist.slice(-6),
+               tier: m && m.pool, model: m && m.model, guard: $("askGuard").checked};
+  if (photo) req.image_url = photo;
+  ASK.busy = true; $("askSend").disabled = true;
+  const typing = askBubble("ta typing", "Thinking…"), t0 = performance.now();
+  try{
+    let o, recorded = false;
+    if (liveOK){
+      $("askStatus").textContent = `Sent to ${m ? m.label : "the cluster"}…`;
+      const r = await fetch(API + "/api/ai-ta/query", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(req)});
+      o = await r.json(); if (!r.ok || o.error) throw new Error(o.error || ("HTTP " + r.status));
+    } else {
+      o = askRec(mkey, l.id, q + ($("askGuard").checked ? "" : "|noguard")) || askRec(mkey, l.id, q);
+      if (!o){ typing.remove();
+        askBubble("sys", `That exact question was not recorded for this model. Recorded answers exist for the example questions marked ●. To ask anything, run the page live on the cluster: connect to the Purdue VPN and run <code>bash gb10_real/demo/launch_site.sh</code> (details under “Run it live” in the bench above).`);
+        return; }
+      recorded = true;
+      await new Promise(res => setTimeout(res, Math.min(3500, ((o._debug || {}).latency_s || 1) * 1000)));
+    }
+    typing.remove();
+    askBubble("ta" + (o.safety_level === "danger" ? " danger" : ""), esc(o.message) + askPills(o, o._debug));
+    ASK.hist.push({role: "user", content: q}, {role: "assistant", content: o.message});
+    askInspect(req, o, recorded);
+    $("askStatus").textContent = recorded ? `Recorded answer from ${(o._debug || {}).model || "the model"}, replayed at its real speed.` : `Answered in ${fmtN((performance.now() - t0) / 1000, 1)} s.`;
+  }catch(e){ typing.remove(); askBubble("sys", "The model call failed: " + esc(e.message || e)); $("askStatus").textContent = ""; }
+  finally{ ASK.busy = false; $("askSend").disabled = false; }
+}
+// ---- Production-engine techniques (DeepInfer concepts) measured on the GB10
+function DIget(){ return D.deepinfer || {}; }
+function logScale(lo, hi, a, b){ const L0 = Math.log10(lo), L1 = Math.log10(hi); return v => a + (Math.log10(Math.max(v, lo)) - L0) / (L1 - L0) * (b - a); }
+function logTicks(lo, hi){ const t = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) for (const m of [1, 2, 5]){ const v = m * 10 ** e; if (v >= lo && v <= hi) t.push(v); } return t; }
+function fmtT(v){ return v >= 1000 ? (v / 1000) + "k" : v >= 1 ? String(v) : String(+v.toFixed(2)); }
+// series: [{name, short, pts: [[x, y, tip]]}]; sx / sy: +1 if higher is better on that axis
+function paretoChart(svg, series, o){
+  const w = W(svg), h = 300, m = {l: 54, r: 16, t: 14, b: 42}, all = series.flatMap(s => s.pts.map(p => ({x: p[0], y: p[1], tip: p[2], s})));
+  if (!all.length){ svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="var(--muted)" font-size="12">No data yet.</text>`; return; }
+  const xs = all.map(p => p.x), ys = all.map(p => p.y);
+  const X = logScale(Math.min(...xs) * 0.8, Math.max(...xs) * 1.25, m.l, w - m.r), Y = logScale(Math.min(...ys) * 0.8, Math.max(...ys) * 1.25, h - m.b, m.t);
+  const front = all.filter(p => !all.some(q => q !== p && o.sx * q.x >= o.sx * p.x && o.sy * q.y >= o.sy * p.y && (q.x !== p.x || q.y !== p.y))).sort((a, b) => a.x - b.x);
+  let g = "";
+  for (const v of logTicks(Math.min(...xs) * 0.8, Math.max(...xs) * 1.25)) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--gridln)"/><text x="${X(v)}" y="${h - m.b + 14}" font-size="10" text-anchor="middle" fill="var(--muted)">${fmtT(v)}</text>`;
+  for (const v of logTicks(Math.min(...ys) * 0.8, Math.max(...ys) * 1.25)) g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--gridln)"/><text x="${m.l - 6}" y="${Y(v) + 3}" font-size="10" text-anchor="end" fill="var(--muted)">${fmtT(v)}</text>`;
+  g += `<text x="${(m.l + w - m.r) / 2}" y="${h - 6}" font-size="11" text-anchor="middle" fill="var(--ink2)">${esc(o.xlab)}</text><text transform="translate(13,${(m.t + h - m.b) / 2}) rotate(-90)" font-size="11" text-anchor="middle" fill="var(--ink2)">${esc(o.ylab)}</text>`;
+  for (const s of series) if (s.pts.length > 1) g += `<polyline fill="none" stroke="var(--line2)" stroke-width="1.2" points="${s.pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ")}"/>`;
+  g += `<polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="${front.map(p => X(p.x) + "," + Y(p.y)).join(" ")}"/>`;
+  const fs = [...new Set(front.map(p => p.s))];
+  for (const p of all) if (!front.includes(p)) g += `<g data-tip="${esc(p.tip)}"><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="9" fill="transparent"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="2.2" fill="var(--muted)"/></g>`;
+  const labelled = new Set();
+  for (const p of front){ const c = CH(fs.indexOf(p.s));
+    g += `<g data-tip="${esc(p.tip)}"><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="11" fill="transparent"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="2"/></g>`;
+    if (!labelled.has(p.s)){ labelled.add(p.s); g += `<text x="${Math.min(X(p.x) + 7, w - m.r - 70)}" y="${Y(p.y) - 7}" font-size="10" fill="var(--ink2)">${esc(p.s.short)}</text>`; } }
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+}
+function drawPareto(){
+  const good = m => (m.score120 ?? 0) >= 100, served = D.models.filter(m => good(m) && m.capacity && m.capacity.length && m.group !== "spec");
+  paretoChart($("paretoDecode"), served.map(m => ({name: m.name, short: m.short, pts: m.capacity.filter(c => c.tok_s).map(c =>
+    [c.tok_s / c.students, c.tok_s, `${m.name}: ${c.students} student${c.students > 1 ? "s" : ""}, ${fmtN(c.tok_s / c.students, 1)} tok/s each, ${fmtN(c.tok_s, 0)} tok/s total, first words p95 ${fmtN(c.ttft_p95, 2)} s`])})),
+    {xlab: "output tokens/s per student (log)", ylab: "total output tokens/s (log)", sx: 1, sy: 1});
+  const lc = D.models.filter(m => good(m) && m.longctx && m.longctx.length);
+  paretoChart($("paretoPrefill"), lc.map(m => { const by = {};
+      for (const r of m.longctx) if (r.prefill_tok_s && r.ttft_s) (by[r.target] = by[r.target] || []).push(r);
+      return {name: m.name, short: m.short, pts: Object.entries(by).sort((a, b) => a[0] - b[0]).map(([t, rs]) => { const med = k => rs.map(r => r[k]).sort((a, b) => a - b)[Math.floor(rs.length / 2)];
+        return [med("prefill_tok_s"), med("ttft_s"), `${m.name}: ${(+t / 1024)}K-token prompt, ${fmtN(med("prefill_tok_s"), 0)} prompt tok/s, first words after ${fmtN(med("ttft_s"), 2)} s`]; })}; }),
+    {xlab: "prompt tokens read per second, nothing cached (log)", ylab: "wait for first words, s (log)", sx: 1, sy: -1});
+}
+function drawDet(){
+  const DET_COLS = [["alone_b", "Alone, again"], ["crowd8", "In a crowd of 8"], ["crowd32", "In a crowd of 32"], ["seed_b", "Seeded, again"], ["seed_crowd32", "Seeded, crowd of 32"], ["unseeded_b", "Unseeded, again"]];
+  const R = DIget().determinism || {}, labs = Object.keys(R).sort();
+  if (!labs.length){ $("diDet").innerHTML = `<tbody><tr><td class="l" style="color:var(--muted)">Running on the cluster.</td></tr></tbody>`; $("diDetNote").textContent = ""; return; }
+  const name = l => (l.includes("35b") ? "Qwen3.6-35B-A3B NVFP4" : l.includes("qwen3-8b") ? "Qwen3-8B (standard attention)" : l.includes("oss20b") ? "gpt-oss-20b (MoE)" : "Qwen3.5-9B") + (l.endsWith("-bi") ? " · batch-invariant mode" : "");
+  const cell = r => r ? `<td class="${r.identical === r.of ? "" : ""}">${r.identical}/${r.of}</td>` : "<td>–</td>";
+  $("diDet").innerHTML = `<thead><tr><th class="l">Configuration</th>${DET_COLS.map(c => `<th>${c[1]}</th>`).join("")}<th>Crowd-32 tok/s</th></tr></thead><tbody>${
+    labs.map(l => { const r = R[l].results || {}; return `<tr><td class="l">${esc(name(l))}</td>${DET_COLS.map(c => cell(r[c[0]])).join("")}<td>${fmtN((r.crowd32 || {}).crowd_tok_s, 0)}</td></tr>`; }).join("")}</tbody>`;
+  const notes = [];
+  for (const base of ["det-9b", "det-35b", "det-qwen3-8b", "det-oss20b"]){ const a = (R[base] || {}).results, b = (R[base + "-bi"] || {}).results; if (!a || !b) continue;
+    const ta = (a.crowd32 || {}).crowd_tok_s, tb = (b.crowd32 || {}).crowd_tok_s;
+    notes.push(`${name(base)}: crowd of 32 kept ${a.crowd32.identical}/12 answers identical normally and ${b.crowd32.identical}/12 in batch-invariant mode` + (ta && tb ? `, at ${Math.round(100 * (1 - tb / ta))}% less throughput` : "") + "."); }
+  notes.push("vLLM 0.24 refuses batch-invariant mode on the GB10 for the hybrid Qwen3.5 / 3.6 models (no Gated DeltaNet kernel) and for gpt-oss (no MXFP4 MoE kernel); it runs on dense Qwen3-8B.");
+  $("diDetNote").textContent = notes.join(" ") || "Unseeded temperature 0.7 is the no-determinism baseline; greedy decoding should be identical everywhere unless batching changes the arithmetic.";
+}
+function drawRoute(){
+  const r = DIget().routing;
+  if (!r || !r.runs){ $("diRoute").innerHTML = `<tbody><tr><td class="l" style="color:var(--muted)">Running on the cluster.</td></tr></tbody>`; $("diRouteNote").textContent = ""; return; }
+  const order = [["leastconn", "Least-connections (A)"], ["prefix", "Prefix-cache-aware (B)"], ["leastconn2", "Least-connections again (A)"]].filter(x => r.runs[x[0]]);
+  $("diRoute").innerHTML = `<thead><tr><th class="l">Balancer</th><th>First words p50</th><th>p95</th><th>Full answer p95</th><th>Prefix cache hit rate</th><th>GPUs per conversation</th><th>Errors</th></tr></thead><tbody>${
+    order.map(([k, lab]) => { const x = r.runs[k]; return `<tr><td class="l">${lab}</td><td>${fmtN(x.ttft_p50, 2)} s</td><td>${fmtN(x.ttft_p95, 2)} s</td><td>${fmtN(x.total_p95, 2)} s</td><td>${x.prefix_hit_rate == null ? "–" : Math.round(100 * x.prefix_hit_rate) + "%"}</td><td>${fmtN(x.gpus_per_session, 2)}</td><td>${x.errors}</td></tr>`; }).join("")}</tbody>`;
+  const p = r.runs.prefix, a = [r.runs.leastconn, r.runs.leastconn2].filter(Boolean);
+  if (p && a.length){ const m = k => a.reduce((s, x) => s + x[k], 0) / a.length;
+    $("diRouteNote").textContent = `Prefix routing: cache hits ${Math.round(100 * m("prefix_hit_rate"))}% → ${Math.round(100 * p.prefix_hit_rate)}%, first words p95 ${fmtN(m("ttft_p95"), 2)} → ${fmtN(p.ttft_p95, 2)} s, each conversation on ${fmtN(p.gpus_per_session, 1)} GPU instead of ${fmtN(m("gpus_per_session"), 1)} (job ${r.job}). Shipped as lb.py --policy prefix.`; }
+}
+function drawStruct(){
+  const S = DIget().structured || {}, labs = Object.keys(S).sort();
+  if (!labs.length){ $("diStruct").innerHTML = `<tbody><tr><td class="l" style="color:var(--muted)">Running on the cluster.</td></tr></tbody>`; $("diStructNote").textContent = ""; return; }
+  const MODES = [["free", "Free text"], ["json", "JSON schema"], ["regex", "Regex"], ["grammar", "EBNF grammar"], ["choice", "Choice (4 labels)"]];
+  let rows = "";
+  for (const l of labs){ const cs = S[l].cells || [], get = (mo, n) => cs.find(c => c.mode === mo && c.students === n);
+    rows += `<tr><td class="l" colspan="7" style="font-weight:600;padding-top:10px">${esc(l.includes("35b") ? "Qwen3.6-35B-A3B NVFP4" : "Qwen3.5-9B")}</td></tr>`;
+    for (const [mo, lab] of MODES){ const c1 = get(mo, 1), c32 = get(mo, 32); if (!c1) continue;
+      rows += `<tr><td class="l">${lab}</td><td>${Math.round(100 * c1.valid)}%</td><td>${Math.round(100 * c1.right)}%</td><td>${fmtN(c1.mean_latency_s, 2)} s</td><td>${c32 ? Math.round(100 * c32.valid) + "%" : "–"}</td><td>${c32 ? fmtN(c32.mean_latency_s, 2) + " s" : "–"}</td><td>${c32 ? fmtN(c32.tok_s, 0) : "–"}</td></tr>`; } }
+  $("diStruct").innerHTML = `<thead><tr><th class="l">Mode</th><th>Valid, 1 student</th><th>Right</th><th>Time</th><th>Valid, 32</th><th>Time, 32</th><th>tok/s, 32</th></tr></thead><tbody>${rows}</tbody>`;
+  const parts = labs.map(l => { const cs = S[l].cells || [], f = cs.find(c => c.mode === "free" && c.students === 1), g = cs.find(c => c.mode === "regex" && c.students === 1);
+    return f && g ? `${l.includes("35b") ? "35B" : "9B"} ${Math.round(100 * f.right)}% → ${Math.round(100 * g.right)}%` : ""; }).filter(Boolean);
+  $("diStructNote").textContent = parts.length ? `Regex and EBNF replies always had the required shape. Forcing "answer only", with no room to work it out, changes accuracy from free text with working to regex: ${parts.join(", ")}. Small models need the working; the JSON schema keeps an explanation field so they can reason first.` + (labs.some(l => (S[l].cells || []).some(c => c.mode === "json" && c.valid < 1)) ? " The JSON replies counted invalid were not broken by the schema: they contain raw tab characters from LaTeX (\\tau, \\times) that strict JSON parsers reject; parsed with strict=False every one was valid and right (see GB10 field notes)." : "") : "";
+}
+function drawAsync(){
+  const A = DIget().async || {}, ser = [["default", "Default"], ["on", "--async-scheduling"], ["off", "--no-async-scheduling"]].filter(([k]) => A[k] && A[k].length);
+  const svg = $("diAsync"), w = W(svg), h = 240, m = {l: 44, r: 14, t: 12, b: 36};
+  if (!ser.length){ svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="var(--muted)" font-size="12">Running on the cluster.</text>`; $("diAsyncLg").innerHTML = ""; $("diAsyncNote").textContent = ""; return; }
+  const ns = [...new Set(ser.flatMap(([k]) => A[k].map(c => c.students)))].sort((a, b) => a - b), ymax = Math.max(...ser.flatMap(([k]) => A[k].map(c => c.tok_s))) * 1.1;
+  const X = n => m.l + (ns.indexOf(n) / Math.max(1, ns.length - 1)) * (w - m.l - m.r), Y = v => h - m.b - v / ymax * (h - m.t - m.b);
+  let g = "";
+  for (let i = 0; i <= 4; i++){ const v = ymax * i / 4; g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--gridln)"/><text x="${m.l - 6}" y="${Y(v) + 3}" font-size="10" text-anchor="end" fill="var(--muted)">${Math.round(v)}</text>`; }
+  ns.forEach(n => g += `<text x="${X(n)}" y="${h - m.b + 14}" font-size="10" text-anchor="middle" fill="var(--muted)">${n}</text>`);
+  g += `<text x="${(m.l + w - m.r) / 2}" y="${h - 4}" font-size="11" text-anchor="middle" fill="var(--ink2)">students at once</text><text transform="translate(12,${(m.t + h - m.b) / 2}) rotate(-90)" font-size="11" text-anchor="middle" fill="var(--ink2)">total output tok/s</text>`;
+  ser.forEach(([k, lab], i) => { const pts = A[k].filter(c => ns.includes(c.students));
+    g += `<polyline fill="none" stroke="${CH(i)}" stroke-width="2" points="${pts.map(c => X(c.students) + "," + Y(c.tok_s)).join(" ")}"/>`;
+    for (const c of pts) g += `<g data-tip="${esc(`${lab}: ${c.students} students, ${fmtN(c.tok_s, 0)} tok/s, first words p95 ${fmtN(c.ttft_p95, 2)} s`)}"><circle cx="${X(c.students)}" cy="${Y(c.tok_s)}" r="9" fill="transparent"/><circle cx="${X(c.students)}" cy="${Y(c.tok_s)}" r="4" fill="${CH(i)}" stroke="var(--panel)" stroke-width="2"/></g>`; });
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = g;
+  $("diAsyncLg").innerHTML = ser.map(([, lab], i) => `<span><span class="sw" style="background:${CH(i)}"></span>${esc(lab)}</span>`).join("");
+  const top = k => (A[k] || []).find(c => c.students === 32);
+  $("diAsyncNote").textContent = top("on") && top("off") ? `At 32 students: ${fmtN(top("on").tok_s, 0)} tok/s with async scheduling, ${fmtN(top("off").tok_s, 0)} without (${Math.round(100 * (top("on").tok_s / top("off").tok_s - 1))}%); first words p95 ${fmtN(top("on").ttft_p95, 2)} vs ${fmtN(top("off").ttft_p95, 2)} s.` : "";
+}
+function drawK(){
+  const G = D.specgrid || {}, base = G["sg-9b-none"];
+  if (!base){ $("diK").innerHTML = ""; $("diKNote").textContent = ""; return; }
+  const ks = [1, 2, 3, 4].filter(k => G["sg-9b-mtp" + k]), key = c => c.style + "|" + c.temp + "|" + c.students, B = Object.fromEntries(base.map(c => [key(c), c]));
+  const sp = k => Object.fromEntries(G["sg-9b-mtp" + k].map(c => [key(c), c.agg_tok_s / B[key(c)].agg_tok_s]));
+  const S = Object.fromEntries(ks.map(k => [k, sp(k)])), cells = Object.keys(B);
+  const fixed = ks.reduce((best, k) => { const m = cells.reduce((s, c) => s + S[k][c], 0) / cells.length; return !best || m > best.m ? {k, m} : best; }, null);
+  const adapt = cells.reduce((s, c) => s + Math.max(...ks.map(k => S[k][c])), 0) / cells.length;
+  const ns = [...new Set(base.map(c => c.students))].sort((a, b) => a - b), cols = [["calc", 0], ["calc", 0.7], ["explain", 0], ["explain", 0.7]];
+  $("diK").innerHTML = `<thead><tr><th class="l">Students</th>${cols.map(([s, t]) => `<th>${s === "calc" ? "Calculation" : "Explanation"}, temp ${t}</th>`).join("")}</tr></thead><tbody>${
+    ns.map(n => `<tr><td class="l">${n}</td>${cols.map(([s, t]) => { const c = s + "|" + t + "|" + n, best = ks.reduce((b, k) => S[k][c] > S[b][c] ? k : b, ks[0]);
+      return `<td data-tip="${esc(ks.map(k => "MTP-" + k + ": " + S[k][c].toFixed(2) + "×").join(" · "))}">k = ${best} · ${S[best][c].toFixed(2)}×</td>`; }).join("")}</tr>`).join("")}</tbody>`;
+  $("diKNote").textContent = `Best single setting: MTP-${fixed.k}, ${fixed.m.toFixed(2)}× on average over ${cells.length} cells. Picking the best draft length per load and style gives ${adapt.toFixed(2)}× (${Math.round(100 * (adapt / fixed.m - 1))}% more). Acceptance is ~90% on calculations and ~60% on prose, so longer drafts pay off on calculations: the case for confidence-scheduled verification.`;
+}
+function drawDICard(){
+  const R = DIget().determinism || {}, r = DIget().routing, S = DIget().structured || {}, A = DIget().async || {};
+  const det = R["det-9b"] && R["det-9b"].results ? `${R["det-9b"].results.crowd32.identical}/12 greedy answers unchanged in a crowd of 32` + (R["det-9b-bi"] ? `; ${R["det-9b-bi"].results.crowd32.identical}/12 in batch-invariant mode` : "") : "running";
+  const rt = r && r.runs && r.runs.prefix && r.runs.leastconn ? `cache hits ${Math.round(100 * r.runs.leastconn.prefix_hit_rate)}% → ${Math.round(100 * r.runs.prefix.prefix_hit_rate)}%, first words p95 ${fmtN(r.runs.leastconn.ttft_p95, 2)} → ${fmtN(r.runs.prefix.ttft_p95, 2)} s` : "running";
+  const st = Object.keys(S).length ? (() => { const c = (S[Object.keys(S)[0]].cells || []).filter(x => x.mode !== "free"); return `${Math.round(100 * Math.min(...c.map(x => x.valid)))}–100% valid across JSON, regex, EBNF, choice at 1–32 students`; })() : "running";
+  const as = (A.on || []).find(c => c.students === 32) && (A.off || []).find(c => c.students === 32) ? (() => { const on = A.on.find(c => c.students === 32), off = A.off.find(c => c.students === 32); return `${Math.round(100 * (on.tok_s / off.tok_s - 1))}% throughput at 32 students`; })() : "running";
+  const rows = [
+    ["Batch-invariant inference + deterministic sampling", "Same output whatever else is in the batch; NVIDIA only", "VLLM_BATCH_INVARIANT=1 on vLLM 0.24, crowd test", det],
+    ["Speculative decoding, confidence-scheduled verification", "DSpark drafts, verification scheduled by confidence", "MTP 1–4, EAGLE-3, n-gram: 192-cell grid, per-load draft length", "MTP-4 2.4× at 1 student, 1.8× at 32; n-gram corrupts hybrids"],
+    ["Asynchronous zero-overhead scheduler", "CPU scheduling overlapped with GPU work", "--async-scheduling on vs off, capacity ramp", as],
+    ["Structured outputs: regex / JSON / EBNF", "Constrained decoding", "xgrammar: regex, JSON schema, EBNF, choice; 1–32 students", st],
+    ["Prefill and decode Pareto charts", "Their benchmark format", "Both, from our capacity ramps and long-context sweeps", "below"],
+    ["Load balancing across replicas", "Not included in the release", "lb.py --policy prefix: rendezvous hashing on the conversation start, load guard", rt],
+    ["KV-cache system", "Not included", "vLLM prefix caching + FP8 KV cache", "FP8 KV: 852K vs 472K tokens, 116/120"],
+  ];
+  $("diCard").innerHTML = `<thead><tr><th class="l">Technique</th><th class="l">DeepInfer</th><th class="l">Here, on the GB10</th><th class="l">Measured</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td class="l">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+function drawE2E(){
+  const E = DIget().e2e;
+  if (!E || !E.pools){ $("e2eTable").innerHTML = `<tbody><tr><td class="l" style="color:var(--muted)">Running on the cluster.</td></tr></tbody>`; $("e2eNote").textContent = ""; return; }
+  const rates = E.rates || [];
+  $("e2eTable").innerHTML = `<thead><tr><th class="l">Model behind the endpoint</th>${rates.map(r => `<th>${r}/s: p50 / p95</th>`).join("")}<th>Failed</th><th>Safety caught</th></tr></thead><tbody>${
+    Object.entries(E.pools).map(([p, v]) => { const cs = v.cells || [], f = cs.reduce((s, c) => s + c.failed, 0), sent = cs.reduce((s, c) => s + c.sent, 0);
+      const sc = cs.map(c => c.safety_caught).filter(Boolean).map(x => x.split("/").map(Number)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+      return `<tr><td class="l">${esc(v.model)}</td>${rates.map(r => { const c = cs.find(x => x.rate === r); return `<td>${c ? fmtN(c.p50, 1) + " / " + fmtN(c.p95, 1) + " s" : "–"}</td>`; }).join("")}<td>${f}/${sent}</td><td>${sc[1] ? sc[0] + "/" + sc[1] : "–"}</td></tr>`; }).join("")}</tbody>`;
+  $("e2eNote").textContent = `Recorded ${E.recorded} (job ${E.job}), ${E.duration_s} s per rate. Times are the full path a student would wait for: retrieval, model, and the guard's second call when it retries.`;
+}
+function drawDI(){ drawE2E(); drawDICard(); drawPareto(); drawDet(); drawRoute(); drawStruct(); drawAsync(); drawK(); }
+</script>

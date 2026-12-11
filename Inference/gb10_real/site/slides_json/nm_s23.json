@@ -1,0 +1,1275 @@
+[
+{
+"createSlide": {
+"objectId": "nm_s23",
+"insertionIndex": 22,
+"slideLayoutReference": {
+"layoutId": "p19"
+}
+}
+},
+{
+"updatePageProperties": {
+"objectId": "nm_s23",
+"pageProperties": {
+"pageBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+}
+},
+"fields": "pageBackgroundFill"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s23_e01",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s23",
+"size": {
+"width": {
+"magnitude": 700,
+"unit": "PT"
+},
+"height": {
+"magnitude": 18,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 19,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s23_e01",
+"text": "NEHA / IN PLAIN ENGLISH"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e01",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 23
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.25,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.7490196078431373,
+"green": 0.788235294117647,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s23_e01",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s23_e02",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s23",
+"size": {
+"width": {
+"magnitude": 870,
+"unit": "PT"
+},
+"height": {
+"magnitude": 44,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 50,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s23_e02",
+"text": "What this all means, in plain English"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e02",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 37
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 26,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s23_e02",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s23_e03",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_s23",
+"size": {
+"width": {
+"magnitude": 50,
+"unit": "PT"
+},
+"height": {
+"magnitude": 18,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 870,
+"translateY": 506,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_s23_e03",
+"text": "23"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e03",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 2
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 10.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.7803921568627451,
+"green": 0.796078431372549,
+"blue": 0.8745098039215686
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s23_e03",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s23_e04",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_s23",
+"size": {
+"width": {
+"magnitude": 270,
+"unit": "PT"
+},
+"height": {
+"magnitude": 330,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 104,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_s23_e04",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.2,
+"green": 0.23137254901960785,
+"blue": 0.3607843137254902
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_s23_e04",
+"text": "What we built\nThe AI-TA is a computer program that answers students' lab questions, like a teaching assistant.\nIt runs on Purdue's own powerful computers (a cluster called \u201crowdy\u201d), not on a paid online service like ChatGPT.\nOur team's job: make it answer quickly, even when a whole lab section asks at the same moment.\nThe demo lets anyone try \u201cwhat if 30 students ask at once?\u201d and watch every answer arrive."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e04",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 13
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 14,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e04",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 14,
+"endIndex": 110
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e04",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 111,
+"endIndex": 224
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e04",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 225,
+"endIndex": 319
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e04",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 320,
+"endIndex": 410
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s23_e04",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 8,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s23_e05",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_s23",
+"size": {
+"width": {
+"magnitude": 300,
+"unit": "PT"
+},
+"height": {
+"magnitude": 330,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 334,
+"translateY": 104,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_s23_e05",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.2,
+"green": 0.23137254901960785,
+"blue": 0.3607843137254902
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_s23_e05",
+"text": "What we found\nThe program that runs the AI matters as much as the AI. The right one (vLLM) helps many students at once; the basic one makes them wait in line.\nBiggest speed-up: read the lab manual once and reuse it, instead of re-reading it for every student.\nShrinking the AI (\u201cquantization\u201d) made it faster and lighter without making its tutoring worse.\nWe trained a small add-on so it acts more like a tutor: it asks guiding questions instead of giving away answers.\nIt is reliable: 2 hours of nonstop questions, 3,553 asked, none failed."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 13
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 14,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 14,
+"endIndex": 158
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 159,
+"endIndex": 259
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 260,
+"endIndex": 355
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 356,
+"endIndex": 469
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 470,
+"endIndex": 541
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s23_e05",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 8,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s23_e06",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_s23",
+"size": {
+"width": {
+"magnitude": 262,
+"unit": "PT"
+},
+"height": {
+"magnitude": 330,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 650,
+"translateY": 104,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_s23_e06",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.2,
+"green": 0.23137254901960785,
+"blue": 0.3607843137254902
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_s23_e06",
+"text": "Words you'll see\nModel: the AI \u201cbrain\u201d. 4B is smaller and quicker, 9B is bigger.\nGPU: the computer chip that runs the AI.\nFirst words: how long until the answer starts to appear.\nSlowest 5% (p95): the wait for the unluckiest students, not the average.\nToken: a piece of a word, about \u00be of a word.\nvLLM, TensorRT-LLM, PyTorch: three kinds of software for running the AI."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 16
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 14,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 17,
+"endIndex": 24
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 24,
+"endIndex": 80
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 81,
+"endIndex": 86
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 86,
+"endIndex": 121
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 122,
+"endIndex": 135
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 135,
+"endIndex": 178
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 179,
+"endIndex": 197
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 197,
+"endIndex": 251
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 252,
+"endIndex": 259
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 259,
+"endIndex": 296
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 297,
+"endIndex": 326
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 326,
+"endIndex": 369
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s23_e06",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 6,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_s23_e07",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_s23",
+"size": {
+"width": {
+"magnitude": 864,
+"unit": "PT"
+},
+"height": {
+"magnitude": 50,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 448,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_s23_e07",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.12156862745098039,
+"green": 0.43529411764705883,
+"blue": 0.5098039215686274
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_s23_e07",
+"text": "Bottom line: with these speed-ups, one GPU gets the first words to 32 students in about a second, and four GPUs handled 64 students at once with no failures."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e07",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 13
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 13.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_s23_e07",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 13,
+"endIndex": 157
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 13.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_s23_e07",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_s23_e07",
+"shapeProperties": {
+"contentAlignment": "MIDDLE"
+},
+"fields": "contentAlignment"
+}
+}
+]

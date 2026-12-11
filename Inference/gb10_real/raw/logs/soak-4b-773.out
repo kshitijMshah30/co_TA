@@ -1,0 +1,66 @@
+
+===== environment (t+0s) =====
+c000.rowdy.rcac.purdue.edu
+Sat Oct 10 08:49:13 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+torch 2.13.0a0+9186a08b2c.nv26.07 | cuda build 13.3 | transformers 5.6.1
+vllm 0.24.0+092c4842.dev
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm.sif vllm serve /scratch/rowdy/<purdue-user>/models/qwen3.5-4b --served-model-name qwen3.5-4b --host 127.0.0.1 --port 8000 --safetensors-load-strategy eager --max-model-len 16384 --default-chat-template-kwargs {"enable_thinking": false} --gpu-memory-utilization 0.4
+
+===== launch (t+29s) =====
+  waiting t+60s: (APIServer pid=653504) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `us
+  waiting t+120s: (EngineCore pid=654115) INFO 10-10 20:51:38 [gpu_model_runner.py:6588] Estimated CUDA graph memory: 0.08 GiB total
+ready=1 startup_s=155.692562182
+(EngineCore pid=654115) INFO 10-10 20:50:56 [core.py:114] Initializing a V1 LLM engine (v0.24.0+092c4842.dev) with config: model='/scratch/rowdy/<purdue-user>/models/qwen3.5-4b', speculative_config=None, tokenizer='/scratch/r
+(EngineCore pid=654115) INFO 10-10 20:51:13 [cuda.py:480] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=654115) INFO 10-10 20:51:20 [default_loader.py:430] Loading weights took 6.22 seconds
+(EngineCore pid=654115) INFO 10-10 20:51:21 [gpu_model_runner.py:5255] Model loading took 8.61 GiB memory and 7.549189 seconds
+(EngineCore pid=654115) INFO 10-10 20:51:35 [monitor.py:53] torch.compile took 3.25 s in total
+(EngineCore pid=654115) INFO 10-10 20:51:35 [monitor.py:81] Initial profiling/warmup run took 0.48 s
+(EngineCore pid=654115) INFO 10-10 20:51:38 [gpu_worker.py:508] Available KV cache memory: 23.41 GiB
+(EngineCore pid=654115) INFO 10-10 20:51:38 [gpu_worker.py:523] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.4000 is equivalent to --gpu-memory-utilization=0.3993
+(EngineCore pid=654115) INFO 10-10 20:51:38 [kv_cache_utils.py:2146] GPU KV cache size: 679,701 tokens
+(EngineCore pid=654115) INFO 10-10 20:51:38 [kv_cache_utils.py:2147] Maximum concurrency for 16,384 tokens per request: 41.49x
+(EngineCore pid=654115) INFO 10-10 20:51:46 [gpu_model_runner.py:6656] Graph capturing finished in 7 secs, took 0.14 GiB
+(EngineCore pid=654115) INFO 10-10 20:51:46 [core.py:337] init engine (profile, create kv cache, warmup model) took 25.64 s (compilation: 3.25 s)
+
+===== smoke request (t+185s) =====
+{"id":"chatcmpl-b9366ad8672ba918","object":"chat.completion","created":1791679938,"model":"qwen3.5-4b","choices":[{"index":0,"message":{"role":"assistant","content":"A Digital Multimeter (DMM) measures electrical properties such as voltage, current, and resistance.","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null}],"service_tier":null,"system_fingerprint":"vllm-0.24.0+092c4842.dev-2a2efb72","usage":{"prompt_tokens":23,"total_tokens":44,"completion_tokens":21,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_tr
+
+
+===== profiles (startup vs warm; short / code / long) (t+187s) =====
+[vllm-ngc] short first: ttft 1.16s total 4.03s | warm: ttft 0.064s total 2.94s in=35 out=64 21.9 tok/s gpu 94.0% mem 34569.0 MiB
+[vllm-ngc] code  first: ttft 0.06s total 11.75s | warm: ttft 0.065s total 11.77s in=54 out=256 21.8 tok/s gpu 94.8% mem 34571.0 MiB
+[vllm-ngc] long  first: ttft 1.12s total 7.07s | warm: ttft 1.106s total 7.07s in=6889 out=128 21.3 tok/s gpu 91.2% mem 34571.0 MiB
+
+===== soak: 120 minutes at 0.5 requests/s, mixed prompt sizes (t+278s) =====
+  window 1 done at t+586s: n=141 errors=0 mean total=6.03s | host used MiB 51823
+  window 2 done at t+891s: n=156 errors=0 mean total=6.01s | host used MiB 51797
+  window 3 done at t+1198s: n=153 errors=0 mean total=6.34s | host used MiB 51766
+  window 4 done at t+1504s: n=154 errors=0 mean total=6.44s | host used MiB 51734
+  window 5 done at t+1812s: n=150 errors=0 mean total=6.31s | host used MiB 51704
+  window 6 done at t+2118s: n=128 errors=0 mean total=5.80s | host used MiB 51706
+  window 7 done at t+2424s: n=139 errors=0 mean total=6.41s | host used MiB 51683
+  window 8 done at t+2727s: n=163 errors=0 mean total=6.79s | host used MiB 51739
+  window 9 done at t+3031s: n=155 errors=0 mean total=6.53s | host used MiB 51747
+  window 10 done at t+3337s: n=162 errors=0 mean total=7.45s | host used MiB 51704
+  window 11 done at t+3645s: n=138 errors=0 mean total=6.39s | host used MiB 51681
+  window 12 done at t+3949s: n=149 errors=0 mean total=6.57s | host used MiB 51752
+  window 13 done at t+4256s: n=147 errors=0 mean total=5.86s | host used MiB 51740
+  window 14 done at t+4562s: n=136 errors=0 mean total=5.99s | host used MiB 51751
+  window 15 done at t+4867s: n=121 errors=0 mean total=6.16s | host used MiB 51616
+  window 16 done at t+5173s: n=157 errors=0 mean total=6.12s | host used MiB 51601
+  window 17 done at t+5480s: n=138 errors=0 mean total=6.72s | host used MiB 51726
+  window 18 done at t+5783s: n=159 errors=0 mean total=7.08s | host used MiB 51638
+  window 19 done at t+6090s: n=142 errors=0 mean total=6.47s | host used MiB 51826
+  window 20 done at t+6398s: n=162 errors=0 mean total=7.20s | host used MiB 51855
+  window 21 done at t+6703s: n=144 errors=0 mean total=6.24s | host used MiB 51675
+  window 22 done at t+7007s: n=150 errors=0 mean total=6.10s | host used MiB 51757
+  window 23 done at t+7312s: n=145 errors=0 mean total=6.36s | host used MiB 51949
+  window 24 done at t+7616s: n=164 errors=0 mean total=6.79s | host used MiB 51837
+
+===== end (t+7619s) =====

@@ -1,0 +1,82 @@
+{
+ "engine": "vllm-ngc",
+ "model": "qwen3-vl-8b",
+ "idle_engine_mem_mib": 42563.0,
+ "profiles": {
+  "short": {
+   "first_request": {
+    "ttft_s": 0.6422,
+    "total_s": 4.0599,
+    "prompt_tokens": 31,
+    "out_tokens": 51,
+    "stream_chunks": 50,
+    "decode_tok_s": 14.63,
+    "gpu_util_mean": 73.8,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 42563.0
+   },
+   "first_request_is_first_after_startup": true,
+   "warm_median": {
+    "ttft_s": 0.087,
+    "total_s": 3.835,
+    "prompt_tokens": 31,
+    "out_tokens": 56,
+    "decode_tok_s": 14.67,
+    "gpu_util_mean": 90.2,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 42563.0
+   },
+   "sample_output": "Always remember: **Current measurement requires the red probe in the \u201cA\u201d (Amperes) port** \u2014 that\u2019s where the DMM\u2019s internal shunt resistor lives.  \n*(And yes, you\u2019ll need to break the circuit \u2014 don\u2019t forget that!)*"
+  },
+  "code": {
+   "first_request": {
+    "ttft_s": 0.0991,
+    "total_s": 17.5084,
+    "prompt_tokens": 50,
+    "out_tokens": 256,
+    "stream_chunks": 256,
+    "decode_tok_s": 14.65,
+    "gpu_util_mean": 94.9,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 42563.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 0.088,
+    "total_s": 17.505,
+    "prompt_tokens": 50,
+    "out_tokens": 256,
+    "decode_tok_s": 14.64,
+    "gpu_util_mean": 95.3,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 42563.0
+   },
+   "sample_output": "```python\ndef divider_vout(vin, r1, r2):\n    \"\"\"\n    Calculate the output voltage of a resistive voltage divider.\n    \n    The voltage divider formula is: Vout = Vin * (R2 / (R1 + R2))\n    \n    Parameters:\n    vin (float): Input voltage in volts (must be non-negative)\n    r1 (float): Resistance of the first resistor in ohms (must be positive)\n    r2 (float): Resistance of the second resistor in ohms (must be positive)\n    \n    Returns:\n    float: Output voltage in volts\n    \n    Raises:\n    ValueError: If any input is invalid (negative voltages or zero/resistances)\n    \"\"\"\n    # Input validati"
+  },
+  "long": {
+   "first_request": {
+    "ttft_s": 2.1449,
+    "total_s": 4.3886,
+    "prompt_tokens": 6883,
+    "out_tokens": 32,
+    "stream_chunks": 31,
+    "decode_tok_s": 13.82,
+    "gpu_util_mean": 90.4,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 42563.0
+   },
+   "first_request_is_first_after_startup": false,
+   "warm_median": {
+    "ttft_s": 0.127,
+    "total_s": 2.367,
+    "prompt_tokens": 6883,
+    "out_tokens": 32,
+    "decode_tok_s": 13.84,
+    "gpu_util_mean": 93.4,
+    "gpu_util_max": 96.0,
+    "engine_mem_mib": 42563.0
+   },
+   "sample_output": "Double-check that your supply rail voltage is correctly set and measured \u2014 the expected output depends on the input voltage. Verify the supply voltage before troubleshooting the circuit."
+  }
+ }
+}

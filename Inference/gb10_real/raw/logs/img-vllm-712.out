@@ -1,0 +1,45 @@
+
+===== environment (t+0s) =====
+c001.rowdy.rcac.purdue.edu
+Thu Oct  8 09:40:24 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+torch 2.13.0a0+9186a08b2c.nv26.07 | cuda build 13.3 | transformers 5.6.1
+vllm 0.24.0+092c4842.dev
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm.sif vllm serve /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served-model-name qwen3.5-9b --host 127.0.0.1 --port 8000 --safetensors-load-strategy eager --max-model-len 16384 --default-chat-template-kwargs {"enable_thinking": false} --gpu-memory-utilization 0.4
+
+===== launch (t+32s) =====
+  waiting t+60s: (APIServer pid=418624) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `us
+  waiting t+120s: (EngineCore pid=419249) INFO 10-08 21:42:37 [gpu_model_runner.py:6271] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 imag
+ready=1 startup_s=165.814255868
+(EngineCore pid=419249) INFO 10-08 21:42:07 [core.py:114] Initializing a V1 LLM engine (v0.24.0+092c4842.dev) with config: model='/scratch/rowdy/<purdue-user>/models/qwen3.5-9b', speculative_config=None, tokenizer='/scratch/r
+(EngineCore pid=419249) INFO 10-08 21:42:24 [cuda.py:480] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=419249) INFO 10-08 21:42:36 [default_loader.py:430] Loading weights took 10.86 seconds
+(EngineCore pid=419249) INFO 10-08 21:42:36 [gpu_model_runner.py:5255] Model loading took 17.66 GiB memory and 12.397260 seconds
+(EngineCore pid=419249) INFO 10-08 21:42:55 [monitor.py:53] torch.compile took 7.07 s in total
+(EngineCore pid=419249) INFO 10-08 21:42:55 [monitor.py:81] Initial profiling/warmup run took 0.70 s
+(EngineCore pid=419249) INFO 10-08 21:42:58 [gpu_worker.py:508] Available KV cache memory: 16.0 GiB
+(EngineCore pid=419249) INFO 10-08 21:42:58 [gpu_worker.py:523] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.4000 is equivalent to --gpu-memory-utilization=0.3990
+(EngineCore pid=419249) INFO 10-08 21:42:58 [kv_cache_utils.py:2146] GPU KV cache size: 464,369 tokens
+(EngineCore pid=419249) INFO 10-08 21:42:58 [kv_cache_utils.py:2147] Maximum concurrency for 16,384 tokens per request: 28.34x
+(EngineCore pid=419249) INFO 10-08 21:43:10 [gpu_model_runner.py:6656] Graph capturing finished in 11 secs, took 0.09 GiB
+(EngineCore pid=419249) INFO 10-08 21:43:11 [core.py:337] init engine (profile, create kv cache, warmup model) took 34.34 s (compilation: 7.07 s)
+
+===== smoke request (t+198s) =====
+{"id":"chatcmpl-b9a852ee8a08ccb4","object":"chat.completion","created":1791510222,"model":"qwen3.5-9b","choices":[{"index":0,"message":{"role":"assistant","content":"A DMM (Digital Multimeter) measures electrical properties such as voltage, current, and resistance.","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null}],"service_tier":null,"system_fingerprint":"vllm-0.24.0+092c4842.dev-4f938633","usage":{"prompt_tokens":23,"total_tokens":44,"completion_tokens":21,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_tr
+
+
+===== profiles (startup vs warm; short / code / long) (t+200s) =====
+[vllm-ngc] short first: ttft 0.85s total 5.44s | warm: ttft 0.105s total 4.70s in=35 out=63 13.5 tok/s gpu 95.9% mem 36253.0 MiB
+[vllm-ngc] code  first: ttft 0.11s total 19.01s | warm: ttft 0.106s total 19.00s in=54 out=256 13.5 tok/s gpu 96.0% mem 36255.0 MiB
+[vllm-ngc] long  first: ttft 2.05s total 11.57s | warm: ttft 2.038s total 11.55s in=6889 out=128 13.3 tok/s gpu 95.5% mem 36255.0 MiB
+
+===== image request (multimodal path) (t+345s) =====
+[vllm-ngc] image: first ttft 0.96s total 4.37s | warm ttft 0.15s total 3.58s | in=237 out=48
+[vllm-ngc] image conc=4 n=12: ttft p50 0.40s max 0.41s | total p50 3.62s max 3.63s
+[vllm-ngc] answer: 'Based on the image provided, here are the colors of each quadrant:\n\n- **Top-left**: Red  \n- **Top-right**: Green  \n- **Bottom-left**: Blue  \n- **Bottom-right**: Yellow  \n\nThis arrangement is commonly associated'  colours named: ['red', 'green', 'blue', 'yellow']
+
+===== end (t+375s) =====

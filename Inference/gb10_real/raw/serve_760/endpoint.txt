@@ -1,0 +1,5 @@
+head_node=c000
+fast_url=http://c000:9000/v1    models: qwen3.5-4b, tutor (LoRA adapter)    backends: c001 c002 c003 c004
+strong_url=http://c000:9001/v1  models: qwen3.5-9b-fp8  backends: c000
+tunnel: ssh -N -L 9000:c000:9000 -L 9001:c000:9001 <user>@rowdy.rcac.purdue.edu
+job=760  stop early: touch /scratch/rowdy/<purdue-user>/t23/results/serve_760/release

@@ -1,0 +1,75 @@
+
+===== environment (t+0s) =====
+c000.rowdy.rcac.purdue.edu
+Thu Oct  8 09:17:26 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+torch 2.13.0a0+9186a08b2c.nv26.07 | cuda build 13.3 | transformers 5.6.1
+vllm 0.24.0+092c4842.dev
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm.sif vllm serve /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served-model-name qwen3.5-9b --host 127.0.0.1 --port 8000 --safetensors-load-strategy eager --max-model-len 16384 --default-chat-template-kwargs {"enable_thinking": false} --gpu-memory-utilization 0.4
+
+===== launch (t+28s) =====
+  waiting t+60s: (APIServer pid=493707) WARNING 10-08 21:18:33 [envs.py:2033] Unknown vLLM environment variable detected: VLLM_VERSION
+  waiting t+120s: (EngineCore pid=494484) INFO 10-08 21:19:49 [default_loader.py:430] Loading weights took 10.52 seconds
+  waiting t+180s: (EngineCore pid=494484) [rank0]:W1008 21:20:10.847000 494484 torch/_inductor/utils.py:1934] Not enough SMs to use max_autotune_gemm mode
+  waiting t+240s: (EngineCore pid=494484) INFO 10-08 21:21:08 [monitor.py:53] torch.compile took 66.36 s in total
+  waiting t+300s: Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:02<00:03,  7.83it/s]
+ready=1 startup_s=331.595102731
+(EngineCore pid=494484) INFO 10-08 21:19:38 [cuda.py:480] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=494484) INFO 10-08 21:19:49 [default_loader.py:430] Loading weights took 10.52 seconds
+(EngineCore pid=494484) INFO 10-08 21:19:50 [gpu_model_runner.py:5255] Model loading took 17.66 GiB memory and 12.057157 seconds
+(EngineCore pid=494484) INFO 10-08 21:21:08 [monitor.py:53] torch.compile took 66.36 s in total
+(EngineCore pid=494484) INFO 10-08 21:22:33 [monitor.py:81] Initial profiling/warmup run took 84.37 s
+(EngineCore pid=494484) INFO 10-08 21:22:46 [gpu_worker.py:508] Available KV cache memory: 16.27 GiB
+(EngineCore pid=494484) INFO 10-08 21:22:46 [gpu_worker.py:523] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.4000 is equivalent to --gpu-memory-utilization=0.3974
+(EngineCore pid=494484) INFO 10-08 21:22:46 [kv_cache_utils.py:2146] GPU KV cache size: 472,327 tokens
+(EngineCore pid=494484) INFO 10-08 21:22:46 [kv_cache_utils.py:2147] Maximum concurrency for 16,384 tokens per request: 28.83x
+(EngineCore pid=494484) INFO 10-08 21:22:58 [gpu_model_runner.py:6656] Graph capturing finished in 11 secs, took 0.30 GiB
+(EngineCore pid=494484) INFO 10-08 21:22:59 [core.py:337] init engine (profile, create kv cache, warmup model) took 188.70 s (compilation: 66.36 s)
+
+===== smoke request (t+360s) =====
+{"id":"chatcmpl-a123b2761574baaf","object":"chat.completion","created":1791509006,"model":"qwen3.5-9b","choices":[{"index":0,"message":{"role":"assistant","content":"A DMM (Digital Multimeter) measures electrical properties such as voltage, current, and resistance.","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null}],"service_tier":null,"system_fingerprint":"vllm-0.24.0+092c4842.dev-4f938633","usage":{"prompt_tokens":23,"total_tokens":44,"completion_tokens":21,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_tr
+
+
+===== profiles (startup vs warm; short / code / long) (t+363s) =====
+[vllm-ngc] short first: ttft 1.07s total 5.68s | warm: ttft 0.111s total 4.73s in=35 out=63 13.4 tok/s gpu 94.4% mem 36539.0 MiB
+[vllm-ngc] code  first: ttft 0.11s total 19.13s | warm: ttft 0.112s total 19.13s in=54 out=256 13.4 tok/s gpu 95.0% mem 36541.0 MiB
+[vllm-ngc] long  first: ttft 2.17s total 11.74s | warm: ttft 2.063s total 11.64s in=6889 out=128 13.2 tok/s gpu 92.9% mem 36541.0 MiB
+
+===== shared load test: closed loop conc 1/4/8 x ctx2k ctx4k ctx8k, 18 per cell (t+511s) =====
+[vllm-ngc] closed ctx2k conc=1 n=18
+[vllm-ngc] closed ctx2k conc=4 n=18
+[vllm-ngc] closed ctx2k conc=8 n=18
+[vllm-ngc] closed ctx4k conc=1 n=18
+[vllm-ngc] closed ctx4k conc=4 n=18
+[vllm-ngc] closed ctx4k conc=8 n=18
+[vllm-ngc] closed ctx8k conc=1 n=18
+[vllm-ngc] closed ctx8k conc=4 n=18
+[vllm-ngc] closed ctx8k conc=8 n=18
+run 1b114420 complete, ~162 queries -> /scratch/rowdy/<purdue-user>/t23/results/vllm-ngc_qwen3.5-9b_700/results_vllm-ngc.csv
+
+===== shared load test: open loop Poisson rates 0.25 0.5 1 2 on ctx4k (45s each) (t+1447s) =====
+[vllm-ngc] open ctx4k rate=0.25/s for 45.0s
+[vllm-ngc] open ctx4k rate=0.5/s for 45.0s
+[vllm-ngc] open ctx4k rate=1.0/s for 45.0s
+[vllm-ngc] open ctx4k rate=2.0/s for 45.0s
+run c8791994 complete, ~rate-driven queries -> /scratch/rowdy/<purdue-user>/t23/results/vllm-ngc_qwen3.5-9b_700/results_vllm-ngc.csv
+
+===== results (t+1764s) =====
+305 /scratch/rowdy/<purdue-user>/t23/results/vllm-ngc_qwen3.5-9b_700/results_vllm-ngc.csv
+error rows: 0
+(APIServer pid=493707) INFO 10-08 21:27:25 [loggers.py:273] Engine 000: Avg prompt throughput: 229.1 tokens/s, Avg generation throughput: 12.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=493707) INFO 10-08 21:29:25 [loggers.py:273] Engine 000: Avg prompt throughput: 685.7 tokens/s, Avg generation throughput: 47.8 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+(APIServer pid=493707) INFO 10-08 21:31:25 [loggers.py:273] Engine 000: Avg prompt throughput: 458.1 tokens/s, Avg generation throughput: 12.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=493707) INFO 10-08 21:33:25 [loggers.py:273] Engine 000: Avg prompt throughput: 458.0 tokens/s, Avg generation throughput: 11.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=493707) INFO 10-08 21:35:25 [loggers.py:273] Engine 000: Avg prompt throughput: 916.6 tokens/s, Avg generation throughput: 19.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=493707) INFO 10-08 21:37:25 [loggers.py:273] Engine 000: Avg prompt throughput: 916.7 tokens/s, Avg generation throughput: 9.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=493707) INFO 10-08 21:39:26 [loggers.py:273] Engine 000: Avg prompt throughput: 1833.3 tokens/s, Avg generation throughput: 29.8 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.3%, Prefix cache hit rate: 0.0
+(APIServer pid=493707) INFO 10-08 21:41:26 [loggers.py:273] Engine 000: Avg prompt throughput: 1833.8 tokens/s, Avg generation throughput: 46.2 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.3%, Prefix cache hit rate: 0.0
+(APIServer pid=493707) INFO 10-08 21:43:26 [loggers.py:273] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 60.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=493707) INFO 10-08 21:45:26 [loggers.py:273] Engine 000: Avg prompt throughput: 3208.6 tokens/s, Avg generation throughput: 52.4 tokens/s, Running: 39 reqs, Waiting: 42 reqs, GPU KV cache usage: 46.4%, Prefix cache hit rate: 
+
+===== end (t+1767s) =====

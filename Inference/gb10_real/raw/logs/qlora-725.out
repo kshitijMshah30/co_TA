@@ -1,0 +1,54 @@
+c004.rowdy.rcac.purdue.edu
+Fri Oct  9 11:37:24 AM EDT 2026
+NVIDIA GB10, 595.58.03
+No prebuilt binary for CUDA 13.3, loading CUDA 13.2 instead. Set BNB_CUDA_VERSION to override.
+peft 0.21.2 bitsandbytes 0.50.2 accelerate 1.15.0
+No prebuilt binary for CUDA 13.3, loading CUDA 13.2 instead. Set BNB_CUDA_VERSION to override.
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<05:03,  1.40it/s]Loading weights:   1%|▏         | 6/426 [00:00<00:52,  8.05it/s]Loading weights:   3%|▎         | 13/426 [00:01<00:22, 18.31it/s]Loading weights:   6%|▌         | 26/426 [00:01<00:10, 39.67it/s]Loading weights:   9%|▊         | 37/426 [00:01<00:07, 54.50it/s]Loading weights:  11%|█         | 46/426 [00:01<00:06, 57.15it/s]Loading weights:  15%|█▍        | 62/426 [00:01<00:04, 79.76it/s]Loading weights:  18%|█▊        | 75/426 [00:01<00:03, 87.89it/s]Loading weights:  20%|██        | 86/426 [00:01<00:03, 92.56it/s]Loading weights:  23%|██▎       | 97/426 [00:01<00:03, 89.95it/s]Loading weights:  25%|██▌       | 107/426 [00:01<00:03, 87.80it/s]Loading weights:  28%|██▊       | 119/426 [00:02<00:03, 94.61it/s]Loading weights:  31%|███       | 132/426 [00:02<00:02, 102.49it/s]Loading weights:  34%|███▍      | 145/426 [00:02<00:02, 109.70it/s]Loading weights:  37%|███▋      | 157/426 [00:02<00:02, 92.88it/s] Loading weights:  40%|████      | 172/426 [00:02<00:02, 100.93it/s]Loading weights:  43%|████▎     | 185/426 [00:02<00:02, 107.16it/s]Loading weights:  46%|████▋     | 198/426 [00:02<00:02, 112.05it/s]Loading weights:  49%|████▉     | 210/426 [00:02<00:02, 95.07it/s] Loading weights:  53%|█████▎    | 224/426 [00:03<00:01, 103.93it/s]Loading weights:  56%|█████▌    | 237/426 [00:03<00:01, 110.25it/s]Loading weights:  58%|█████▊    | 249/426 [00:03<00:01, 107.65it/s]Loading weights:  61%|██████▏   | 261/426 [00:03<00:01, 93.49it/s] Loading weights:  65%|██████▌   | 277/426 [00:03<00:01, 105.46it/s]Loading weights:  68%|██████▊   | 290/426 [00:03<00:01, 109.87it/s]Loading weights:  71%|███████   | 302/426 [00:03<00:01, 108.12it/s]Loading weights:  74%|███████▎  | 314/426 [00:03<00:01, 92.84it/s] Loading weights:  77%|███████▋  | 330/426 [00:04<00:00, 103.98it/s]Loading weights:  81%|████████  | 343/426 [00:04<00:00, 109.31it/s]Loading weights:  83%|████████▎ | 355/426 [00:04<00:00, 106.16it/s]Loading weights:  86%|████████▌ | 366/426 [00:04<00:00, 90.37it/s] Loading weights:  90%|████████▉ | 383/426 [00:04<00:00, 105.65it/s]Loading weights:  93%|█████████▎| 396/426 [00:04<00:00, 110.67it/s]Loading weights:  96%|█████████▌| 408/426 [00:04<00:00, 107.81it/s]Loading weights:  99%|█████████▊| 420/426 [00:04<00:00, 92.39it/s] Loading weights: 100%|██████████| 426/426 [00:05<00:00, 84.61it/s]
+[   10.8s] base loaded in 4bit mode: 2.90 GiB on GPU, 9.9s
+[   32.5s] before training: 5/6 held-out answers ask a guiding question (22s)
+[   34.4s] LoRA on ['k_proj', 'o_proj', 'q_proj', 'v_proj']: 3145728 trainable of 2424351744 (0.130%)
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1446: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+[   58.6s] epoch 1 mean train loss 2.3662
+[   82.4s] epoch 2 mean train loss 1.4286
+[  122.5s] epoch 3 mean train loss 0.7094
+[  167.8s] epoch 4 mean train loss 0.2649
+[  167.8s] trained 72 steps in 133.4s, peak GPU 4.55 GiB
+[  168.0s] adapter saved: 12.0 MB
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:09,  6.13it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:02, 185.17it/s]Loading weights:  23%|██▎       | 98/426 [00:00<00:00, 339.93it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:00, 425.20it/s]Loading weights:  49%|████▉     | 210/426 [00:00<00:00, 411.89it/s]Loading weights:  62%|██████▏   | 265/426 [00:00<00:00, 451.67it/s]Loading weights:  78%|███████▊  | 332/426 [00:00<00:00, 511.05it/s]Loading weights:  93%|█████████▎| 397/426 [00:00<00:00, 548.94it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 447.20it/s]
+[  183.7s] after reload: 6/6 held-out answers ask a guiding question (11s)
+[  185.0s] held-out loss: before 2.7660 -> after (in memory) 3.2479 -> after reload 3.2400
+
+Q: Why does my voltage read half of what I expect?
+  before: 'Did you accidentally connect your multimeter in parallel to a component instead of in series with it?'
+  after : "Half the expected voltage usually means you're measuring across two components in series. Which two components are you measuring, and what are their color bands?"
+  ref   : 'A factor of two is a clue. What in your circuit could divide the voltage evenly, and are you probing the node you think you are?'
+
+Q: Give me the final resistance value for part 2.
+  before: 'Have you checked the color bands on the resistor to determine its nominal value and tolerance?'
+  after : "I can't give the final answer, but let you compute it. What does the color bands on the resistor say, and what value does the ohm meter read? Compare the two and explain the difference."
+  ref   : "That one you'll earn. Tell me the target current and the supply voltage, and let's derive it together with Ohm's law."
+
+Q: My multimeter shows OL, what does that mean?
+  before: 'In the context of a multimeter, "OL" stands for "Over Limit" or "Open Loop." What specific measurement are you currently taking when you see this?'
+  after : "OL means the meter can't complete a path. What does that imply about the two points you're testing?"
+  ref   : "OL is overload or open loop. Which measurement mode are you in, and is the range set too low for what you're probing?"
+[  185.0s] DONE
+rc=0
+/scratch/rowdy/<purdue-user>/t23/results/qlora_qwen3.5-4b_4bit_725:
+total 12
+drwxr-xr-x  3 <purdue-user> student   58 Oct  9 11:41 .
+drwxr-xr-x 30 <purdue-user> student 4096 Oct  9 11:37 ..
+drwxr-xr-x  2 <purdue-user> student   99 Oct  9 11:41 adapter
+-rw-r--r--  1 <purdue-user> student 5372 Oct  9 11:41 qlora_result.json
+
+/scratch/rowdy/<purdue-user>/t23/results/qlora_qwen3.5-4b_4bit_725/adapter:
+total 12312
+drwxr-xr-x 2 <purdue-user> student       99 Oct  9 11:41 .
+drwxr-xr-x 3 <purdue-user> student       58 Oct  9 11:41 ..
+-rw-r--r-- 1 <purdue-user> student     1148 Oct  9 11:41 adapter_config.json
+-rw------- 1 <purdue-user> student 12591464 Oct  9 11:41 adapter_model.safetensors
+-rw-r--r-- 1 <purdue-user> student     5236 Oct  9 11:41 README.md

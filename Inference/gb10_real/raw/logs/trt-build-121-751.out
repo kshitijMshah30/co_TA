@@ -1,0 +1,30 @@
+
+===== environment (t+0s) =====
+c000.rowdy.rcac.purdue.edu
+Fri Oct  9 10:13:46 PM EDT 2026
+NVIDIA GB10, 595.58.03
+  _warnings.warn(
+[TensorRT-LLM] TensorRT LLM version: 1.2.1
+tensorrt_llm 1.2.1
+tensorrt 10.14.1.48
+
+===== 1. convert_checkpoint (HF -> TRT-LLM checkpoint) (t+82s) =====
+convert script: /app/tensorrt_llm/examples/models/core/qwen/convert_checkpoint.py
+checkpoint already converted, reusing
+convert rc=0 took 1s
+total 1247212
+drwxr-xr-x 2 <purdue-user> student         62 Oct  9 22:01 .
+drwxr-xr-x 7 <purdue-user> student       4096 Oct  9 22:05 ..
+-rw-r--r-- 1 <purdue-user> student       2078 Oct  9 22:01 config.json
+-rw-r--r-- 1 <purdue-user> student 1277134464 Oct  9 22:01 rank0.safetensors
+
+===== 2. trtllm-build (TensorRT engine) (t+83s) =====
+build rc=0 took 91s
+total 1246500
+drwxr-xr-x 2 <purdue-user> student         57 Oct  9 22:16 .
+drwxr-xr-x 8 <purdue-user> student       4096 Oct  9 22:16 ..
+-rw-r--r-- 1 <purdue-user> student       5420 Oct  9 22:16 config.json
+-rw-r--r-- 1 <purdue-user> student 1276402308 Oct  9 22:16 rank0.engine
+smshim lines in log: 0
+
+===== end (t+174s) =====

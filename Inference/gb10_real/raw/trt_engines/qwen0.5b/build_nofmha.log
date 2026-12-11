@@ -1,0 +1,93 @@
+[2026-10-08 21:35:06] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+2026-10-08 21:35:18,488 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py:2406: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set bert_attention_plugin to auto.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set gpt_attention_plugin to auto.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set gemm_plugin to float16.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set gemm_swiglu_plugin to None.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set fp8_rowwise_gemm_plugin to None.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set nccl_plugin to auto.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set lora_plugin to None.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set dora_plugin to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set moe_plugin to auto.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set mamba_conv1d_plugin to auto.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set low_latency_gemm_plugin to None.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set low_latency_gemm_swiglu_plugin to None.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set gemm_allreduce_plugin to None.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set context_fmha to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set bert_context_fmha_fp32_acc to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set remove_input_padding to True.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set norm_quant_fusion to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set reduce_fusion to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set user_buffer to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set tokens_per_block to 32.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set use_paged_context_fmha to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set use_fp8_context_fmha to True.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set fuse_fp4_quant to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set multiple_profiles to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set paged_state to True.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set streamingllm to False.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set use_fused_mlp to True.
+[10/08/2026-21:35:18] [TRT-LLM] [I] Set pp_reduce_scatter to False.
+[10/08/2026-21:35:18] [TRT-LLM] [W] Implicitly setting QWenConfig.seq_length = 8192
+[10/08/2026-21:35:18] [TRT-LLM] [W] Implicitly setting QWenConfig.qwen_type = qwen2
+[10/08/2026-21:35:18] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_intermediate_size = 0
+[10/08/2026-21:35:18] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_shared_expert_intermediate_size = 0
+[10/08/2026-21:35:18] [TRT-LLM] [W] Implicitly setting QWenConfig.tie_word_embeddings = True
+[10/08/2026-21:35:18] [TRT-LLM] [I] Compute capability: (12, 1)
+[10/08/2026-21:35:18] [TRT-LLM] [I] SM count: 48
+[10/08/2026-21:35:18] [TRT-LLM] [I] SM clock: 3003 MHz
+[10/08/2026-21:35:18] [TRT-LLM] [I] int4 TFLOPS: 0
+[10/08/2026-21:35:18] [TRT-LLM] [I] int8 TFLOPS: 0
+[10/08/2026-21:35:18] [TRT-LLM] [I] fp8 TFLOPS: 0
+[10/08/2026-21:35:18] [TRT-LLM] [I] float16 TFLOPS: 0
+[10/08/2026-21:35:18] [TRT-LLM] [I] bfloat16 TFLOPS: 0
+[10/08/2026-21:35:18] [TRT-LLM] [I] float32 TFLOPS: 0
+[10/08/2026-21:35:19] [TRT-LLM] [W] Failed to infer cluster info for NVIDIA GB10, treat it as a L40 node with 123 GB memory. This setting makes no effect if you do not use auto parallel.
+[10/08/2026-21:35:19] [TRT-LLM] [W] Provided but not required tensors: {'embed_positions_for_gpt_attention', 'embed_positions', 'rotary_inv_freq'}
+[10/08/2026-21:35:19] [TRT-LLM] [I] Set dtype to float16.
+[10/08/2026-21:35:19] [TRT-LLM] [I] Set paged_kv_cache to True.
+[10/08/2026-21:35:19] [TRT-LLM] [W] Overriding paged_state to False
+[10/08/2026-21:35:19] [TRT-LLM] [I] Set paged_state to False.
+[10/08/2026-21:35:19] [TRT-LLM] [W] remove_input_padding is enabled, while opt_num_tokens is not set, setting to max_batch_size*max_beam_width. 
+
+[10/08/2026-21:35:19] [TRT-LLM] [W] When enable_context_fmha is not turned on, max_num_tokens (8192) should be at least max_input_len (12288), specifying to max_input_len (12288).
+[10/08/2026-21:35:19] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+[10/08/2026-21:35:19] [TRT-LLM] [I] Set use_paged_context_fmha to False.
+[10/08/2026-21:35:19] [TRT-LLM] [W] Context FMHA is disabled, FP8 Context FMHA and Paged Context FMHA are disabled.
+[10/08/2026-21:35:20] [TRT] [I] [MemUsageChange] Init CUDA: CPU +2, GPU +0, now: CPU 692, GPU 9385 (MiB)
+[10/08/2026-21:36:01] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +1576, GPU +4454, now: CPU 2470, GPU 14070 (MiB)
+[10/08/2026-21:36:01] [TRT-LLM] [I] Set nccl_plugin to None.
+[10/08/2026-21:36:02] [TRT-LLM] [I] Total time of constructing network from module object 43.08372187614441 seconds
+[10/08/2026-21:36:02] [TRT-LLM] [I] Total optimization profiles added: 1
+[10/08/2026-21:36:02] [TRT-LLM] [I] Total time to initialize the weights in network Unnamed Network 0: 00:00:00
+[10/08/2026-21:36:02] [TRT-LLM] [I] Build TensorRT engine Unnamed Network 0
+[10/08/2026-21:36:02] [TRT] [W] Unused Input: position_ids
+[10/08/2026-21:37:19] [TRT] [W] [RemoveDeadLayers] Input Tensor position_ids is unused or used only at compile-time, but is not being removed.
+[10/08/2026-21:37:19] [TRT] [I] Global timing cache in use. Profiling results in this builder pass will be stored.
+[10/08/2026-21:37:19] [TRT] [W] Unknown embedded device detected. Using 95050MiB as the allocation cap for memory on embedded devices.
+[10/08/2026-21:37:19] [TRT] [I] Compiler backend is used during engine build.
+[10/08/2026-21:37:24] [TRT] [I] [GraphReduction] The approximate region cut reduction algorithm is called.
+[10/08/2026-21:37:24] [TRT] [I] Detected 17 inputs and 1 output network tensors.
+[10/08/2026-21:37:30] [TRT] [I] Total Host Persistent Memory: 77248 bytes
+[10/08/2026-21:37:30] [TRT] [I] Total Device Persistent Memory: 0 bytes
+[10/08/2026-21:37:30] [TRT] [I] Max Scratch Memory: 102052857216 bytes
+[10/08/2026-21:37:30] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 402 steps to complete.
+[10/08/2026-21:37:30] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 46.5376ms to assign 20 blocks to 402 nodes requiring 102266774016 bytes.
+[10/08/2026-21:37:30] [TRT] [I] Total Activation Memory: 102266772480 bytes
+[10/08/2026-21:37:30] [TRT] [I] Total Weights Memory: 1268730240 bytes
+[10/08/2026-21:37:30] [TRT] [I] Compiler backend is used during engine execution.
+[10/08/2026-21:37:30] [TRT] [I] Engine generation completed in 11.2104 seconds.
+[10/08/2026-21:37:30] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 1210 MiB
+[10/08/2026-21:37:30] [TRT-LLM] [I] Total time of building Unnamed Network 0: 00:01:28
+[10/08/2026-21:37:30] [TRT] [I] Serialized 27 bytes of code generator cache.
+[10/08/2026-21:37:30] [TRT] [I] Serialized 210635 bytes of compilation cache.
+[10/08/2026-21:37:30] [TRT] [I] Serialized 14 timing cache entries
+[10/08/2026-21:37:30] [TRT-LLM] [I] Timing cache serialized to model.cache
+[10/08/2026-21:37:30] [TRT-LLM] [I] Build phase peak memory: 11087.38 MB, children: 0.00 MB
+[10/08/2026-21:37:30] [TRT-LLM] [I] Serializing engine to /scratch/rowdy/<purdue-user>/t23/trt_engines/qwen0.5b/engine/rank0.engine...
+[10/08/2026-21:37:31] [TRT-LLM] [I] Engine serialized. Total time: 00:00:01
+[10/08/2026-21:37:31] [TRT-LLM] [I] Total time of building all engines: 00:02:12
