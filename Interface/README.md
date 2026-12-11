@@ -8,26 +8,16 @@
 **[Open in Codespaces](https://codespaces.new/kshitijMshah30/co_TA?quickstart=1)** (or on GitHub:
 **Code > Codespaces > Create codespace on main**). Uses your own free GitHub Codespaces hours.
 
-1. **Secrets (once):** Codespaces asks for `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (get them
-   from the Intelligence team; never paste them into a file you commit). Or set them once at
-   github.com/settings/codespaces > **Codespaces secrets** for `kshitijMshah30/co_TA`. With them, live
-   mode runs the **real Intelligence API**; without them, it falls back to the stub and says why.
-   Added them to a codespace that already exists? Stop and restart it so they load.
-2. **First start takes about 10-15 minutes** while it installs the app and the Intelligence API
-   (Python, CPU-only PyTorch, the embedding model). Later starts take seconds.
-3. If VS Code asks **"Do you trust the authors of the files in this folder?"**, click
+1. **First start takes about 5-10 minutes** while it installs. Later starts take seconds.
+2. If VS Code asks **"Do you trust the authors of the files in this folder?"**, click
    **Trust Folder & Continue**. Nothing runs until you do.
-4. The app opens in a new tab by itself, already in **live mode**: Intelligence API + student
+3. The app opens in a new tab by itself, already in **live mode**: Intelligence stub + student
    server + website, all started by `npm run live`. If no tab opens (pop-up blocked), open the
    **Ports** tab at the bottom and click the globe icon next to **5173 · AI Lab TA (Interface)**.
-5. **Create an account:** any `@purdue.edu` email, the **class password** (ask the Human Interface
+4. **Create an account:** any `@purdue.edu` email, the **class password** (ask the Human Interface
    team), and a password of your own (8+ characters).
-6. **It works if** the top-right badge says **`live · intelligence`** and a question gets a hint
-   back. The terminal's first line says which Intelligence is running: `Starting the REAL
-   Intelligence API` (lines then start with `[intel]`) or `Using the Intelligence STUB ... because ...`.
-   The real API's replies are still its own mock model until the Intelligence team sets
-   `LLM_BACKEND` (add it as a Codespaces secret too, e.g. `openai_compatible` + `LLM_BASE_URL` +
-   `LLM_MODEL` for the Inference server).
+5. **It works if** the top-right badge says **`live · intelligence`** and a question gets a hint
+   back. The terminal shows `[stub] [stub v1] lab=lab_1 ...` for every question.
 
 **Demo only (in-browser mock, no servers):** in the terminal press **Ctrl+C**, then run
 `cd Interface && npm run dev` (the terminal may already be in `Interface/`).
@@ -36,18 +26,13 @@
 Reopening a stopped codespace from github.com/codespaces starts it again automatically.
 If it says a port is already in use, live mode is already running: just open port 5173.
 
-**Use an Intelligence API hosted elsewhere:**
+**Connect the real Intelligence API instead of the stub:**
 `INTELLIGENCE_URL=http://<host>:8000 INTELLIGENCE_TOKEN=<token> npm run live`.
-**Force the stub:** `LIVE_INTELLIGENCE=stub npm run live`.
-**Codespace made before 2026-12-11?** It keeps its old setup (mock or stub). Delete it at
-github.com/codespaces and create a new one on main.
 
 **When you're done:** github.com/codespaces > **...** > **Stop codespace** (it also stops after
 about 30 idle minutes). Accounts and chats live in that codespace only.
 
-**On your own computer instead** (Node 22+): `cd Interface && npm ci && npm run live`
-(for the real Intelligence API, first `bash .devcontainer/setup-intelligence.sh` from the repo root
-and fill in `Intelligence/.env`), then open
+**On your own computer instead** (Node 22+): `cd Interface && npm ci && npm run live`, then open
 http://localhost:5173. `npm run dev` for the mock only.
 
 Student-facing chat client for the VIP AI Lab Teaching Assistant (Human Interface vertical).

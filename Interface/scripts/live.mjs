@@ -3,68 +3,28 @@
  * One command for the whole live path: `npm run live`.
  *
  * Starts, in this order, with their output prefixed in one terminal:
- *   [intel]   the REAL Intelligence API (../Intelligence, uvicorn rag.api:app) on :8000, when it is
- *             installed (Intelligence/.venv) and SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY are set
- *             (Codespaces secrets, the environment, or Intelligence/.env)
- *   [stub]    otherwise the Intelligence stub on :8000 (POST /v1/ask, API v0.1)
+ *   [stub]    Intelligence stub on :8000 (POST /v1/ask, API v0.1), skipped when INTELLIGENCE_URL is set
  *   [server]  student server on :8001 (accounts, history, relay POST /api/ai-ta/ask -> Intelligence)
  *   [app]     the website on :5173 in server mode, live backend (VITE_USE_MOCK=false)
  *
  * Ctrl+C stops all three. If any one of them exits, the others are stopped too.
  *
- * Use an Intelligence API running somewhere else (nothing is started on :8000):
+ * Use the real Intelligence API instead of the stub:
  *   INTELLIGENCE_URL=http://<host>:8000 INTELLIGENCE_TOKEN=<token> npm run live
- * Force the stub even when the real API could run:
- *   LIVE_INTELLIGENCE=stub npm run live
  */
 import { spawn } from 'node:child_process'
 import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import fs from 'node:fs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const intelDir = path.resolve(root, '..', 'Intelligence')
-const intelPython = path.join(intelDir, '.venv', 'bin', 'python')
-const external = Boolean(process.env.INTELLIGENCE_URL)
+const useStub = !process.env.INTELLIGENCE_URL
 const intelligenceUrl = (process.env.INTELLIGENCE_URL ?? 'http://localhost:8000').replace(/\/$/, '')
-
-/** Values from Intelligence/.env (the API reads the same file; real environment variables win). */
-function intelDotenv() {
-  try {
-    const out = {}
-    for (const raw of fs.readFileSync(path.join(intelDir, '.env'), 'utf8').split('\n')) {
-      const line = raw.trim()
-      if (!line || line.startsWith('#') || !line.includes('=')) continue
-      const i = line.indexOf('=')
-      out[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^['"]|['"]$/g, '')
-    }
-    return out
-  } catch {
-    return {}
-  }
-}
-
-/** Which Intelligence to start on :8000: 'real', or 'stub' plus the reason. */
-function pickIntelligence() {
-  if (process.env.LIVE_INTELLIGENCE === 'stub') return { mode: 'stub', why: 'LIVE_INTELLIGENCE=stub was set.' }
-  if (!fs.existsSync(path.join(intelDir, 'rag', 'api.py')))
-    return { mode: 'stub', why: 'no ../Intelligence/rag/api.py next to this folder.' }
-  if (!fs.existsSync(intelPython))
-    return { mode: 'stub', why: 'the Intelligence API is not installed (run: bash .devcontainer/setup-intelligence.sh from the repo root).' }
-  const file = intelDotenv()
-  const url = process.env.SUPABASE_URL || file.SUPABASE_URL || ''
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || file.SUPABASE_SERVICE_ROLE_KEY || ''
-  if (!url || url.includes('YOUR-PROJECT-REF') || !key)
-    return { mode: 'stub', why: 'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not set (add them as Codespaces secrets, or in Intelligence/.env).' }
-  return { mode: 'real' }
-}
-const intel = external ? { mode: 'external' } : pickIntelligence()
 const children = []
 let stopping = false
 
-function start(name, args, env = {}, { command = process.execPath, cwd = root } = {}) {
-  const child = spawn(command, args, { cwd, env: { ...process.env, ...env } })
+function start(name, args, env = {}) {
+  const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, ...env } })
   const prefix = `[${name}]`.padEnd(9)
   for (const stream of [child.stdout, child.stderr]) {
     let buffered = ''
@@ -119,7 +79,7 @@ function portFree(port) {
   })
 }
 
-const ports = [...(external ? [] : [8000]), 8001, 5173]
+const ports = [...(useStub ? [8000] : []), 8001, 5173]
 const busy = []
 for (const port of ports) if (!(await portFree(port))) busy.push(port)
 if (busy.length) {
@@ -132,19 +92,11 @@ if (busy.length) {
 process.on('SIGINT', () => stop(0))
 process.on('SIGTERM', () => stop(0))
 
-if (intel.mode === 'external') {
-  console.log(`[live]   Using the Intelligence API at ${intelligenceUrl} (nothing started on :8000).`)
-} else if (intel.mode === 'real') {
-  console.log('[live]   Starting the REAL Intelligence API (../Intelligence) on :8000.')
-  start('intel', ['-m', 'uvicorn', 'rag.api:app', '--host', '127.0.0.1', '--port', '8000'], {}, {
-    command: intelPython,
-    cwd: intelDir,
-  })
-  await waitFor(`${intelligenceUrl}/v1/health`, 'Intelligence API', 60000)
-} else {
-  console.log(`[live]   Using the Intelligence STUB on :8000, because ${intel.why}`)
+if (useStub) {
   start('stub', ['server/intelligence-stub.mjs'])
   await waitFor(`${intelligenceUrl}/v1/health`, 'Intelligence stub')
+} else {
+  console.log(`[live]   Using the real Intelligence API at ${intelligenceUrl} (no stub).`)
 }
 
 start('server', ['server/student-server.mjs'], { INTELLIGENCE_URL: intelligenceUrl })
