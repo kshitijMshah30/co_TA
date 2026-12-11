@@ -1,21 +1,33 @@
 {
   // GitHub Codespaces for the whole co_TA repo: Code > Codespaces > Create codespace
   // (or the "Open in Codespaces" link in Interface/README.md).
-  // Installs the Human Interface app (Interface/) and starts its LIVE path with `npm run live`:
-  // Intelligence stub :8000 + student server :8001 + website :5173, which opens in a browser tab.
+  // Installs the Human Interface app (Interface/) and the Intelligence API (Intelligence/.venv),
+  // then starts the LIVE path with `npm run live`:
+  //   REAL Intelligence API :8000 (when the two Supabase secrets below are set; otherwise the stub)
+  //   + student server :8001 + website :5173, which opens in a browser tab.
   // For the in-browser mock only, stop it (Ctrl+C) and run `cd Interface && npm run dev`.
-  // Python (Debian's, quick to install) is included so the Intelligence code can run here too.
   "name": "co_TA",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "features": {
     "ghcr.io/devcontainers/features/python:1": { "version": "os-provided", "installTools": false }
   },
-  "postCreateCommand": "cd Interface && npm ci",
+  // Codespaces asks for these when you create a codespace (or set them once at
+  // github.com/settings/codespaces > Codespaces secrets, repository kshitijMshah30/co_TA).
+  // Without them, live mode uses the Intelligence stub. Never commit them.
+  "secrets": {
+    "SUPABASE_URL": {
+      "description": "Intelligence team's Supabase project URL (https://<ref>.supabase.co). Needed for the real Intelligence API."
+    },
+    "SUPABASE_SERVICE_ROLE_KEY": {
+      "description": "Intelligence team's Supabase service-role key (server-side only). Ask the Intelligence team."
+    }
+  },
+  "postCreateCommand": "cd Interface && npm ci && bash ../.devcontainer/setup-intelligence.sh",
   "postAttachCommand": "cd Interface && npm run live",
   "forwardPorts": [5173],
   "portsAttributes": {
     "5173": { "label": "AI Lab TA (Interface)", "onAutoForward": "openBrowser" },
-    "8000": { "label": "Intelligence stub", "onAutoForward": "silent" },
+    "8000": { "label": "Intelligence API", "onAutoForward": "silent" },
     "8001": { "label": "Student server", "onAutoForward": "silent" }
   }
 }
