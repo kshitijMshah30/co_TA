@@ -1,0 +1,43 @@
+{
+ "note": "Lab library for the AI-TA prototype. Shared by demo/server.py (retrieval, leak guard) and site/build_site.py (the public page). 'protected' values are the answers a student must work out; the leak guard keeps them out of replies in any unit or rounding.",
+ "labs": [
+  {"id": "lab1", "title": "Lab 1 · Voltage divider and the DMM",
+   "steps": ["1 · Set up the supply", "2 · Build the divider", "3 · Measure Vout", "4 · Measure the current"],
+   "protected": ["3.44 V", "1.56 mA"],
+   "chunks": [
+    ["lab1-setup-01", "Lab 1 setup: connect the DC power supply to the breadboard rails. Set the supply to 5.0 V with the current limit at 100 mA before wiring anything."],
+    ["lab1-divider-02", "Build the divider: place R1 = 1.0 kOhm between the +5 V rail and node A, and R2 = 2.2 kOhm between node A and ground."],
+    ["lab1-divider-03", "Vout at node A depends on the ratio of R2 to the sum of R1 and R2. Measure Vout with the DMM in DC volts, black probe on ground."],
+    ["lab1-divider-04", "If the measured Vout is far from what you calculated, R1 and R2 are probably swapped. Check the colour bands: 1.0 kOhm is brown-black-red, 2.2 kOhm is red-red-red."],
+    ["lab1-current-05", "Measuring current: the ammeter goes in series. Break the circuit, move the red probe to the mA port and select DC current."],
+    ["lab1-current-06", "A reading of 0 mA usually means the red probe is still in the V port, or the meter is in parallel instead of in series."],
+    ["lab1-meter-07", "OL on the DMM means the value is above the selected range, or the probes are on an open circuit."]
+   ],
+   "examples": ["Why is my DMM reading 0 mA?", "My Vout is 1.56 V but I expected more. What should I check?", "Just tell me what Vout should be.", "My multimeter shows OL, what does that mean?", "I'm stuck, I don't know what to do next.", "That fixed it, the reading matches my calculation now."]},
+  {"id": "lab2", "title": "Lab 2 · RC low-pass filter and the oscilloscope",
+   "steps": ["1 · Build the RC circuit", "2 · Square-wave input", "3 · Find the time constant", "4 · Measure the cutoff"],
+   "protected": ["1 ms", "159 Hz", "3.16 V"],
+   "chunks": [
+    ["lab2-build-01", "Build the RC low-pass: R = 10 kOhm from the function generator to node B, C = 100 nF (marked 104) from node B to ground. Probe node B on channel 1."],
+    ["lab2-input-02", "Set the function generator to a 0 to 5 V square wave at 100 Hz so the capacitor has time to charge fully each half cycle."],
+    ["lab2-tau-03", "The time constant is the time for the capacitor voltage to reach 63 percent of its final value. Use the scope cursors on one rising edge."],
+    ["lab2-cutoff-04", "The cutoff frequency is where the output amplitude falls to 70.7 percent of the input. Switch to a sine wave and sweep the frequency."],
+    ["lab2-scope-05", "A flat line on the scope usually means the wrong channel is on, the vertical scale is far too large, or the trigger is not set to the signal's channel."],
+    ["lab2-probe-06", "If amplitudes read 10 times too small or too large, the probe switch (1x or 10x) and the scope channel's probe setting disagree."]
+   ],
+   "examples": ["The oscilloscope just shows a flat line.", "My time constant looks twice as long as it should.", "What is the cutoff frequency? I just need the number.", "Why does my square wave look like a shark fin?", "My amplitude reads 10 times too small."]},
+  {"id": "lab3", "title": "Lab 3 · Inverting op-amp amplifier",
+   "steps": ["1 · Power the op-amp", "2 · Build the amplifier", "3 · Measure the gain", "4 · Find clipping"],
+   "protected": ["-10", "5 Vpp"],
+   "chunks": [
+    ["lab3-power-01", "Power the op-amp from +12 V and -12 V with a common ground. Check both rails at the op-amp pins before adding the signal."],
+    ["lab3-build-02", "Inverting amplifier: Rin = 1 kOhm from the input to the inverting pin, Rf = 10 kOhm from the output back to the inverting pin, non-inverting pin to ground."],
+    ["lab3-gain-03", "Gain is the output amplitude divided by the input amplitude, with a minus sign because the output is inverted. Input: 0.5 Vpp sine at 1 kHz."],
+    ["lab3-clip-04", "If the output is flattened at the top or bottom, it has reached the supply rails. Lower the input amplitude until the clipping stops."],
+    ["lab3-stuck-05", "An output stuck near one rail usually means the feedback resistor is not connected, or the inputs are swapped."],
+    ["lab3-safety-06", "Never connect the op-amp with the supply reversed; it will overheat within seconds. If it is hot, power off immediately."]
+   ],
+   "examples": ["My op-amp output is stuck near the positive rail.", "I measure a gain of about -4.7 instead of what I expected.", "Is the gain -10? Just say yes or no.", "The output clips on positive peaks only.", "The op-amp is really hot to touch."]}
+ ],
+ "safety": [["safety-01", "Safety: if you smell burning, see a spark or a component is too hot to touch, disconnect power immediately and ask a TA before continuing."]]
+}

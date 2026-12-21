@@ -1,0 +1,72 @@
+
+===== environment (t+0s) =====
+c001.rowdy.rcac.purdue.edu
+Thu Oct  8 10:00:04 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif
+torch 2.14.0a0+4fdf77b940.nv26.08 | cuda build 13.4 | transformers 5.5.4
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+tensorrt_llm 1.3.0rc29
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif trtllm-serve serve /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served_model_name qwen3.5-9b --host 127.0.0.1 --port 8000 --max_seq_len 16384 --kv_cache_free_gpu_memory_fraction 0.45 --no-telemetry --chat_template /scratch/rowdy/<purdue-user>/t23/qwen3.5_nothink.jinja --max_batch_size 16 --max_num_tokens 16384
+
+===== launch (t+68s) =====
+  waiting t+60s: [TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+  waiting t+120s: [10/08/2026-22:03:05] [TRT-LLM] [I] [_torch] [warmup][pid=424923][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=16384, num_gen_requests=0
+ready=1 startup_s=175.923188531
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] global_steady_clock_offset already set (0:00:00); skipping recalibration for rank 0
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/final_executor_creation: done in 15.965s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] Setting PyTorch memory fraction to 0.3631179204132267 (44.94091796875 GiB)
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_torch] LLM Args:
+model='/scratch/rowdy/<purdue-user>/models/qwen3.5-9b' tokenizer=None tokenizer_mode='auto' custom_tokenizer=None post_processor_hook=None skip_tokenizer_init=False trust_remote_code=False tensor_parallel_size=1 dtype='auto' 
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/executor_start_worker: start
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation/executor_start_worker: done in 0.001s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424923] executor_creation: done, total=84.459s, unattributed=0.013s | configuration_and_distributed_init=0.285s, model=13.882s, sampler=0.355s, profiling_kv_ca
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] RPCServer is bound to ipc:///tmp/rpc_test_90164180-d340-4eba-803e-42f902948817
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] RPC Server started and listening on ipc:///tmp/rpc_test_90164180-d340-4eba-803e-42f902948817
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] RPC Server has started.
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready/worker_initialization_wait: done in 106.752s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [_startup] [startup][pid=424200] worker_submit_to_ready: done, total=106.757s, unattributed=0.000s | worker_submit=0.005s, worker_initialization_wait=106.752s
+[10/08/2026-22:04:03] [TRT-LLM] [I] [executor] [startup][pid=424200] executor_proxy/workers_ready: elapsed=106.936s
+[10/08/2026-22:04:05] [TRT-LLM] [W] [serve] Resource governor is disabled: the executor backend does not provide a resource_governor_queue (e.g. RPC orchestrator mode or explicit opt-out). Endpoints under /_resource_gove
+[10/08/2026-22:04:05] [TRT-LLM] [I] [_startup] [startup][pid=424200] http_server_start: start
+[10/08/2026-22:04:06] [TRT-LLM] [I] [_startup] [startup][pid=424200] http_server_start: done, total=0.101s, unattributed=0.101s | 
+
+===== smoke request (t+244s) =====
+{"id":"chatcmpl-139053839aea4b2e8b3734bc4689c503","object":"chat.completion","created":1791511450,"model":"qwen3.5-9b","choices":[{"index":0,"message":{"role":"assistant","content":"A DMM (Digital Multimeter) measures electrical properties such as voltage, current, and resistance.","reasoning_content":"","reasoning":null,"tool_calls":[]},"logprobs":null,"finish_reason":"stop","stop_reason":null,"mm_embedding_handle":null,"disaggregated_params":null,"avg_decoded_tokens_per_iter":1.0}],"usage":{"prompt_tokens":23,"total_tokens":44,"completion_tokens":21,"prompt_tokens_details":{"cached_tokens":0}},"prompt_token_ids":null,"prompt_token_ids_b64":null}
+
+
+===== profiles (startup vs warm; short / code / long) (t+246s) =====
+[trtllm] short first: ttft 1.17s total 5.80s | warm: ttft 0.103s total 4.74s in=35 out=64 13.6 tok/s gpu 89.5% mem 46770.0 MiB
+[trtllm] code  first: ttft 0.11s total 18.91s | warm: ttft 0.105s total 18.90s in=54 out=256 13.6 tok/s gpu 94.4% mem 46772.0 MiB
+[trtllm] long  first: ttft 1.57s total 11.05s | warm: ttft 1.576s total 11.07s in=6889 out=128 13.4 tok/s gpu 92.8% mem 47854.0 MiB
+
+===== shared load test: closed loop conc 1/4/8 x ctx2k ctx4k ctx8k, 18 per cell (t+391s) =====
+[trtllm] closed ctx2k conc=1 n=18
+[trtllm] closed ctx2k conc=4 n=18
+[trtllm] closed ctx2k conc=8 n=18
+[trtllm] closed ctx4k conc=1 n=18
+[trtllm] closed ctx4k conc=4 n=18
+[trtllm] closed ctx4k conc=8 n=18
+[trtllm] closed ctx8k conc=1 n=18
+[trtllm] closed ctx8k conc=4 n=18
+[trtllm] closed ctx8k conc=8 n=18
+run 801e425e complete, ~162 queries -> /scratch/rowdy/<purdue-user>/t23/results/trtllm_qwen3.5-9b_715/results_trtllm.csv
+
+===== shared load test: open loop Poisson rates 0.25 0.5 1 2 on ctx4k (45s each) (t+1261s) =====
+[trtllm] open ctx4k rate=0.25/s for 45.0s
+[trtllm] open ctx4k rate=0.5/s for 45.0s
+[trtllm] open ctx4k rate=1.0/s for 45.0s
+[trtllm] open ctx4k rate=2.0/s for 45.0s
+run 19bb58ff complete, ~rate-driven queries -> /scratch/rowdy/<purdue-user>/t23/results/trtllm_qwen3.5-9b_715/results_trtllm.csv
+
+===== results (t+1605s) =====
+335 /scratch/rowdy/<purdue-user>/t23/results/trtllm_qwen3.5-9b_715/results_trtllm.csv
+error rows: 0
+
+===== end (t+1608s) =====

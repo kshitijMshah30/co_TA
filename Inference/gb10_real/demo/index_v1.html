@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-TA Inference Live</title>
+<style>
+:root{
+  color-scheme: dark;
+  --page:#0a0c11; --card:#12151c; --card2:#171b24; --border:#232836; --border2:#2e3446;
+  --ink:#f1f3f8; --ink2:#a7aec0; --muted:#6f7789; --grid:#242a37; --axis:#353c4e;
+  --accent:#4f8cff; --accent2:#9b6bff; --wait:#d95926; --stream:#3987e5;
+  --good:#22c55e; --crit:#e5484d; --warn:#ec835a;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; --c5:#d55181; --c6:#2f9e44; --c7:#9085e9; --c8:#e66767;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(1100px 500px at 8% -10%,rgba(79,140,255,.16),transparent 60%),
+             radial-gradient(900px 500px at 100% 0%,rgba(155,107,255,.13),transparent 60%),var(--page);
+  background-attachment:fixed;min-height:100vh}
+main{max-width:1320px;margin:0 auto;padding:26px 18px 70px}
+h2{font-size:15px;margin:0 0 12px;font-weight:650;letter-spacing:.01em}
+h3{font-size:12px;margin:14px 0 8px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--good);
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+.live.off{color:var(--muted);background:transparent;border-color:var(--border2)}
+.pulse{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h1{font-size:36px;line-height:1.1;margin:0;font-weight:750;letter-spacing:-.02em;
+  background:linear-gradient(90deg,#fff 0%,#c9d8ff 45%,#b9a3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--ink2);margin:8px 0 0;max-width:720px}
+.pools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;min-width:min(100%,520px)}
+.pool{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 11px}
+.pool .n{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:7px}
+.pool .e{font-size:13px;font-weight:600;margin-top:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.dot.up{background:var(--good);box-shadow:0 0 8px rgba(34,197,94,.7)} .dot.down{background:var(--crit)}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px;
+  box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.25)}
+.cgrid{display:grid;grid-template-columns:1.05fr 1fr 1.25fr;gap:16px} @media (max-width:980px){.cgrid{grid-template-columns:1fr}}
+.group{background:rgba(255,255,255,.015);border:1px solid var(--border);border-radius:12px;padding:14px}
+.group .gt{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 5px}
+label:first-of-type{margin-top:0}
+select,input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--border2);border-radius:9px;background:#0e1118;color:var(--ink);font:inherit;font-size:14px;outline:none}
+select:focus,input[type=text]:focus{border-color:var(--accent)}
+.seg{display:flex;background:#0e1118;border:1px solid var(--border2);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;background:transparent;color:var(--ink2);border:0;border-radius:7px;padding:7px 8px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:0 0 0 1px var(--border2) inset}
+.big{font-size:44px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums;margin:12px 0 4px;letter-spacing:-.02em}
+.big small{font-size:14px;color:var(--ink2);font-weight:500;margin-left:6px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.toggles{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.tg{display:inline-flex;align-items:center;gap:9px;background:#0e1118;border:1px solid var(--border2);border-radius:999px;padding:6px 13px 6px 7px;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none}
+.tg input{display:none}
+.tg .sw{width:30px;height:17px;border-radius:999px;background:var(--border2);position:relative;transition:.2s}
+.tg .sw::after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+.tg input:checked + .sw{background:var(--accent)} .tg input:checked + .sw::after{left:15px}
+.tg input:checked ~ span{color:var(--ink)}
+.filelab{display:inline-flex;align-items:center;gap:8px;background:#0e1118;border:1px dashed var(--border2);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--ink2);cursor:pointer}
+.filelab input{display:none}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.go{padding:13px 26px;border:0;border-radius:11px;font:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 8px 24px rgba(79,140,255,.35);transition:transform .1s}
+.go:hover{transform:translateY(-1px)} .go:disabled{opacity:.55;cursor:default;transform:none}
+.ghost{padding:12px 18px;border:1px solid var(--border2);border-radius:11px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.ghost:disabled{opacity:.45;cursor:default}
+.hint{font-size:12px;color:var(--warn)}
+.verdict{display:none;margin-bottom:16px;border-radius:14px;padding:16px 18px;border:1px solid rgba(79,140,255,.35);
+  background:linear-gradient(90deg,rgba(79,140,255,.14),rgba(155,107,255,.12));font-size:15px}
+.verdict b{font-size:22px;letter-spacing:-.01em}
+.sides{display:grid;gap:16px;grid-template-columns:1fr} .sides.two{grid-template-columns:1fr 1fr} @media (max-width:980px){.sides.two{grid-template-columns:1fr}}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.shead h2{margin:0;display:flex;align-items:center;gap:9px}
+.chip{width:12px;height:12px;border-radius:3px;display:inline-block}
+.prog{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} @media (max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:#0e1118;border:1px solid var(--border);border-radius:11px;padding:10px 12px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--border2)}
+.tile.k1::before{background:var(--wait)} .tile.k2::before{background:var(--stream)} .tile.k3::before{background:var(--accent2)}
+.tile .k{font-size:11px;color:var(--ink2)} .tile .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .u{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:0 0 8px}
+.sq{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;background:#0e1118;border:1px solid var(--border);border-radius:11px}
+#tip{position:fixed;pointer-events:none;background:#f1f3f8;color:#0a0c11;padding:6px 10px;border-radius:7px;font-size:12px;display:none;z-index:9;max-width:340px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:12px;max-height:560px;overflow:auto;padding-right:2px}
+.card{background:#0e1118;border:1px solid var(--border);border-left:3px solid var(--wait);border-radius:10px;padding:10px 12px;font-size:13px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card.live{border-left-color:var(--stream)} .card.done{border-left-color:var(--good)} .card.err{border-left-color:var(--crit)} .card.cached{border-left-color:var(--accent2)}
+.card .h{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.card .q{font-weight:600;margin-bottom:6px;color:var(--ink)} .card .a{color:var(--ink2);white-space:pre-wrap}
+.card.live .a::after{content:"▍";color:var(--stream);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.card .m{font-size:11px;color:var(--muted);margin-top:6px}
+.badge{display:inline-block;border:1px solid var(--border2);border-radius:999px;padding:1px 8px;font-size:11px;margin:0 4px 6px 0;color:var(--ink)}
+.badge i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.split{display:grid;grid-template-columns:2fr 3fr;gap:16px} @media (max-width:980px){.split{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--grid)} th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <div class="live off" id="liveChip"><span class="pulse"></span><span id="liveText">CONNECTING</span></div>
+      <h1>AI-TA Inference, live</h1>
+      <p class="sub">Simulate a lab section asking the AI TA at once. Every answer streams in with its time to first words and total time. Race two engines or models side by side on the same questions.</p>
+    </div>
+    <div class="pools" id="pools"></div>
+  </div>
+
+  <div class="panel">
+    <div class="cgrid">
+      <div class="group">
+        <div class="gt">Who is asking</div>
+        <div class="seg" id="modeSeg"><button data-v="burst" class="on">All at once</button><button data-v="trickle">Trickling in</button></div>
+        <div id="burstBox"><div class="big"><span id="nLabel">8</span><small>students at the same moment</small></div>
+          <input type="range" id="n" min="1" max="64" value="8"><div class="ticks"><span>1</span><span>16</span><span>32</span><span>48</span><span>64</span></div></div>
+        <div id="trickleBox" hidden><div class="big"><span id="rLabel">1</span><small>new questions per second, for 30 s</small></div>
+          <input type="range" id="rate" min="0.25" max="6" step="0.25" value="1"><div class="ticks"><span>0.25</span><span>2</span><span>4</span><span>6</span></div></div>
+      </div>
+      <div class="group">
+        <div class="gt">Which model answers</div>
+        <label>Model</label><select id="modelA"></select>
+        <label>Race against (optional)</label><select id="modelB"></select>
+      </div>
+      <div class="group">
+        <div class="gt">What they ask</div>
+        <label>Questions</label><select id="set">
+          <option value="mixed">Mixed: everyday, hard, direct-answer, safety</option><option value="everyday">Everyday lab questions</option>
+          <option value="hard">Hard multi-step questions</option><option value="direct">Direct-answer requests</option><option value="safety">Safety cases</option></select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label>Lab context per question</label><select id="ctx">
+            <option value="mixed" selected>Mixed sizes (none to 8K)</option><option value="0">None</option><option value="2048">About 2K tokens</option><option value="4096">About 4K tokens</option><option value="8192">About 8K tokens</option></select></div>
+          <div><label>Answer length limit</label><select id="maxtok">
+            <option value="mixed" selected>Mixed (40 to 400)</option><option value="60">60 tokens</option><option value="120">120 tokens</option><option value="200">200 tokens</option><option value="400">400 tokens</option></select></div>
+        </div>
+        <label>Or one question everyone asks</label><input type="text" id="custom" placeholder="e.g. Why is my DMM reading 0 mA?">
+      </div>
+    </div>
+    <div class="toggles">
+      <label class="tg"><input type="checkbox" id="structured"><span class="sw"></span><span>Structured replies (hint, safety, needs a TA, solved)</span></label>
+      <label class="tg"><input type="checkbox" id="cache"><span class="sw"></span><span>Answer cache for repeated questions</span></label>
+      <label class="filelab"><input type="file" id="img" accept="image/*"><span id="imgLabel">&#128247; Attach a photo to every question</span></label>
+      <button class="ghost" id="imgClear" hidden style="padding:6px 12px;font-size:12px">Remove photo</button>
+    </div>
+    <div class="actions"><button class="go" id="go">Send 8 students</button><button class="ghost" id="csv" disabled>Download results (CSV)</button><span class="hint" id="hint"></span></div>
+  </div>
+
+  <div class="verdict" id="verdict"></div>
+  <div class="sides" id="sides"><div class="panel"><div class="empty">Pick a model and press Send. To compare, choose a second model under "Race against".</div></div></div>
+
+  <div class="panel split">
+    <div><h2>Slowest 5% wait for first words, by load</h2><div class="legend" id="histLegend"></div><svg id="hist"></svg></div>
+    <div><h2>Run log</h2><div style="max-height:300px;overflow:auto"><table id="histTable"><thead><tr><th>#</th><th>Model</th><th>Load</th><th>Students</th><th>First words p50</th><th>p95</th><th>Answer p95</th><th>tok/s</th><th>Failed</th></tr></thead><tbody></tbody></table></div>
+      <div class="note">Times are measured where this page's server runs, on the cluster's head node. Lower is better; there is no fixed target.</div></div>
+  </div>
+</main>
+<div id="tip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let MODELS = [], running = false, runs = [], last = [], image = "", timer = null, mode = "burst";
+const colorOf = key => { const i = MODELS.findIndex(m => m.key === key); return `var(--c${(i<0?7:i%8)+1})`; };
+const engineName = e => e === "pytorch" ? "PyTorch" : e === "trtllm" ? "TensorRT-LLM" : "vLLM";
+const labelOf = m => `${m.model} · ${engineName(m.engine)}${m.gpus>1?` · ${m.gpus} GPUs`:""}`;
+const fmt = (v, d=2) => v == null || isNaN(v) ? "–" : (+v).toFixed(d);
+
+function setGo(){ const n = mode==="burst" ? `${$("n").value} student${$("n").value==="1"?"":"s"}` : `${$("rate").value}/s for 30 s`;
+  $("go").textContent = running ? "Running…" : (mode==="burst" ? `Send ${n}` : `Start ${n}`); }
+async function status(){
+  try{
+    const s = await (await fetch("/api/status")).json(); MODELS = [];
+    const up = s.pools.filter(p => p.ok).length;
+    $("liveChip").className = "live" + (up ? "" : " off"); $("liveText").textContent = up ? `LIVE ON PURDUE GB10 · ${up} of ${s.pools.length} POOLS UP` : "MODELS NOT REACHABLE";
+    $("pools").innerHTML = s.pools.map(p => `<div class="pool"><div class="n"><span class="dot ${p.ok?"up":"down"}"></span>${esc(p.name)}</div><div class="e">${engineName(p.engine)} · ${p.gpus} GPU${p.gpus>1?"s":""}</div></div>`).join("");
+    for (const p of s.pools) for (const m of p.models) MODELS.push({key:p.name+"|"+m, pool:p.name, model:m, engine:p.engine, gpus:p.gpus});
+    for (const id of ["modelA","modelB"]){ const sel = $(id), keep = sel.value;
+      sel.innerHTML = (id==="modelB" ? `<option value="">No race</option>` : "") + MODELS.map(m => `<option value="${esc(m.key)}">${esc(labelOf(m))}</option>`).join("");
+      if (!MODELS.length && id==="modelA") sel.innerHTML = `<option value="">No model reachable yet</option>`;
+      if ([...sel.options].some(o => o.value === keep)) sel.value = keep; }
+    $("go").disabled = running || !$("modelA").value;
+  }catch(e){ $("liveChip").className = "live off"; $("liveText").textContent = "DEMO SERVER NOT RESPONDING"; }
+}
+$("n").oninput = () => { $("nLabel").textContent = $("n").value; setGo(); };
+$("rate").oninput = () => { $("rLabel").textContent = $("rate").value; setGo(); };
+$("modeSeg").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; mode = b.dataset.v;
+  [...$("modeSeg").children].forEach(x => x.classList.toggle("on", x === b)); $("burstBox").hidden = mode==="trickle"; $("trickleBox").hidden = mode!=="trickle"; setGo(); };
+$("img").onchange = () => { const f = $("img").files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { image = r.result; $("imgClear").hidden = false; $("imgLabel").textContent = "📷 " + f.name; }; r.readAsDataURL(f); };
+$("imgClear").onclick = () => { image = ""; $("img").value = ""; $("imgClear").hidden = true; $("imgLabel").innerHTML = "&#128247; Attach a photo to every question"; };
+document.addEventListener("mousemove", ev => { const g = ev.target.closest && ev.target.closest("[data-tip]"), t = $("tip");
+  if (!g){ t.style.display = "none"; return; } t.textContent = g.dataset.tip; t.style.display = "block";
+  t.style.left = Math.min(ev.clientX+14, innerWidth-350)+"px"; t.style.top = (ev.clientY+14)+"px"; });
+
+function sideHTML(i, m){ return `<div class="panel" id="side${i}">
+  <div class="shead"><h2><span class="chip" style="background:${colorOf(m.key)}"></span>${esc(labelOf(m))}</h2><span class="prog" data-k="prog">starting…</span></div>
+  <div class="bar"><i data-k="bar"></i></div>
+  <div class="tiles">
+    <div class="tile k1"><div class="k">First words, typical</div><div class="v"><span data-k="t50">–</span><span class="u">s</span></div></div>
+    <div class="tile k1"><div class="k">First words, slowest 5%</div><div class="v"><span data-k="t95">–</span><span class="u">s</span></div></div>
+    <div class="tile k2"><div class="k">Full answer, typical</div><div class="v"><span data-k="a50">–</span><span class="u">s</span></div></div>
+    <div class="tile k2"><div class="k">Full answer, slowest 5%</div><div class="v"><span data-k="a95">–</span><span class="u">s</span></div></div>
+    <div class="tile k3"><div class="k">Output speed</div><div class="v"><span data-k="thr">–</span><span class="u">tok/s</span></div></div>
+    <div class="tile"><div class="k">Students</div><div class="v" data-k="n">–</div></div>
+    <div class="tile"><div class="k">Failed</div><div class="v" data-k="err">–</div></div>
+    <div class="tile"><div class="k">From cache</div><div class="v" data-k="hits">–</div></div>
+  </div>
+  <h3>Each student's wait</h3>
+  <div class="legend"><span><span class="sq" style="background:var(--wait)"></span>Waiting for first words</span><span><span class="sq" style="background:var(--stream)"></span>Answer streaming</span><span><span class="sq" style="background:var(--accent2)"></span>From cache</span></div>
+  <svg class="tl"></svg><div class="cards"></div></div>`; }
+const setTile = (S, k, v) => { const el = S.el.querySelector(`[data-k="${k}"]`); if (el) el.textContent = v; };
+
+function drawTimeline(S, maxT){
+  const svg = S.el.querySelector(".tl"), st = S.students.filter(Boolean), n = st.length, now = (performance.now()-S.t0)/1000;
+  const W = Math.max(300, svg.clientWidth || 600), rowH = Math.max(5, Math.min(16, 260/Math.max(n,1))), H = Math.max(90, n*rowH+44), L=36, R=W-14, top=10;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H+"px";
+  const x = t => L + (R-L)*t/maxT, step = maxT>80?20:maxT>40?10:maxT>16?4:maxT>8?2:1; let g = "";
+  for (let t=0; t<=maxT; t+=step) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H-24}" stroke="var(--grid)"/><text x="${x(t)}" y="${H-8}" font-size="11" fill="var(--muted)" text-anchor="middle">${t}s</text>`;
+  st.forEach((s,i) => { const y = top+i*rowH, h = Math.max(3,rowH-2), a = s.at||0, end = s.total!=null ? a+s.total : now, f = s.ttft!=null ? a+s.ttft : end;
+    const info = `Student ${s.id+1}${s.backend && s.backend!=="cache"?" on GPU node "+s.backend:""}: ${s.cached?"answered from cache":`first words ${s.ttft!=null?s.ttft.toFixed(2)+" s":"still waiting"}${s.total!=null?", finished in "+s.total.toFixed(2)+" s":""}`}`;
+    g += `<g data-tip="${esc(info)}"><rect x="${L}" y="${y}" width="${R-L}" height="${rowH}" fill="transparent"/>`;
+    if (s.cached) g += `<rect x="${x(a)}" y="${y}" width="3" height="${h}" rx="1.5" fill="var(--accent2)"/>`;
+    else { g += `<rect x="${x(a)}" y="${y}" width="${Math.max(0,x(f)-x(a)-1)}" height="${h}" rx="2" fill="${s.error?"var(--crit)":"var(--wait)"}"/>`;
+      if (s.ttft!=null) g += `<rect x="${x(f)+1}" y="${y}" width="${Math.max(0,x(end)-x(f)-1)}" height="${h}" rx="2" fill="var(--stream)"/>`; }
+    g += `</g>`; });
+  if (!S.finished) g += `<line x1="${x(now)}" x2="${x(now)}" y1="${top}" y2="${H-24}" stroke="var(--ink2)" stroke-dasharray="3 3"/>`;
+  svg.innerHTML = g + `<line x1="${L}" x2="${L}" y1="${top}" y2="${H-24}" stroke="var(--axis)"/>`;
+}
+function tick(){
+  const maxT = Math.max(2, ...last.map(S => Math.max(S.finished ? 0 : (performance.now()-S.t0)/1000,
+                ...S.students.filter(Boolean).map(s => (s.at||0)+(s.total||0)))))*1.05;
+  last.forEach(S => { drawTimeline(S, maxT); const st = S.students.filter(Boolean), d = st.filter(s => s.total!=null).length;
+    const tot = S.trickle && !S.arrivalsDone ? null : st.length;
+    setTile(S, "prog", S.finished ? `done · ${d} answered` : `${d} of ${tot ?? st.length+"+"} answered · ${((performance.now()-S.t0)/1000).toFixed(1)} s`);
+    S.el.querySelector('[data-k="bar"]').style.width = (S.finished ? 100 : (st.length ? 100*d/st.length : 0)) + "%"; });
+}
+
+function badges(p){ if (!p) return ""; let b = `<span class="badge">${esc(p.response_type)}</span>`;
+  if (p.safety_level && p.safety_level !== "normal") b += `<span class="badge"><i style="background:var(--crit)"></i>&#9888; safety: ${esc(p.safety_level)}</span>`;
+  if (p.needs_ta) b += `<span class="badge"><i style="background:var(--warn)"></i>needs a TA</span>`;
+  if (p.solved) b += `<span class="badge"><i style="background:var(--good)"></i>&#10003; solved</span>`; return `<div>${b}</div>`; }
+function handle(S, ev){
+  const card = id => S.el.querySelector(`[data-c="${id}"]`);
+  if (ev.type==="start"){ S.students[ev.id] = {id:ev.id, q:ev.question, at:ev.at, text:""}; setTile(S, "n", S.students.filter(Boolean).length);
+    S.el.querySelector(".cards").insertAdjacentHTML("beforeend", `<div class="card" data-c="${ev.id}"><div class="h"><span>Student ${ev.id+1}</span><span class="t">waiting…</span></div><div class="q">${esc(ev.question)}</div><div class="b"></div><div class="a"></div><div class="m"></div></div>`); }
+  else if (ev.type==="first"){ const s = S.students[ev.id]; s.ttft = ev.ttft; s.backend = ev.backend; const c = card(ev.id); c.classList.add("live"); c.querySelector(".t").textContent = `first words ${ev.ttft.toFixed(2)} s`; }
+  else if (ev.type==="delta"){ const s = S.students[ev.id]; s.text += ev.text; card(ev.id).querySelector(".a").textContent = s.text; }
+  else if (ev.type==="done"){ const s = S.students[ev.id], c = card(ev.id); Object.assign(s, {total:ev.total, error:ev.error, tokens:ev.tokens, ptoks:ev.prompt_tokens, tok_s:ev.tok_s, backend:ev.backend||s.backend, parsed:ev.parsed, cached:!!ev.cached});
+    if (s.ttft==null && !ev.error) s.ttft = ev.ttft;
+    c.classList.remove("live"); c.classList.add(ev.error ? "err" : ev.cached ? "cached" : "done");
+    if (ev.parsed){ s.text = ev.parsed.message || ""; c.querySelector(".b").innerHTML = badges(ev.parsed); c.querySelector(".a").textContent = s.text; }
+    if (ev.cached){ c.querySelector(".t").textContent = `from cache · ${(ev.total*1000).toFixed(0)} ms`; c.querySelector(".m").textContent = "Answered from the cache, no GPU used"; }
+    else { c.querySelector(".t").textContent = ev.error ? "failed" : `first ${ev.ttft.toFixed(2)} s · done ${ev.total.toFixed(2)} s`;
+      c.querySelector(".m").textContent = ev.error ? "" : `${ev.prompt_tokens ?? "?"} tokens in · ${ev.tokens} out · ${ev.tok_s} tok/s${s.backend ? " · GPU node " + s.backend : ""}`; }
+    if (ev.error) c.querySelector(".a").textContent = ev.error; }
+  else if (ev.type==="arrivals_done"){ S.arrivalsDone = true; }
+  else if (ev.type==="wave_done"){ S.finished = true; S.summary = ev;
+    const ok = S.students.filter(s => s && s.total!=null && !s.error && !s.cached).map(s => s.total).sort((a,b) => a-b);
+    S.a50 = ok.length ? ok[Math.floor((ok.length-1)/2)] : null;
+    setTile(S,"n",ev.n); setTile(S,"t50",fmt(ev.ttft_p50)); setTile(S,"t95",fmt(ev.ttft_p95)); setTile(S,"a50",fmt(S.a50)); setTile(S,"a95",fmt(ev.total_p95));
+    setTile(S,"thr",Math.round(ev.throughput_tok_s)); setTile(S,"err",ev.errors); setTile(S,"hits",ev.cache_hits ?? 0);
+    runs.push({...ev, key:S.m.key, label:labelOf(S.m), load:S.load, x:S.loadX, trickle:S.trickle}); drawHist(); }
+}
+async function runSide(S, body){
+  try{ const r = await fetch("/api/wave", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({...body, pool:S.m.pool, model:S.m.model})});
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for(;;){ const {value, done} = await rd.read(); if (done) break; buf += dec.decode(value, {stream:true});
+      let k; while ((k = buf.indexOf("\n\n")) >= 0){ const line = buf.slice(0,k); buf = buf.slice(k+2); if (line.startsWith("data: ")) handle(S, JSON.parse(line.slice(6))); } }
+  }catch(e){ setTile(S, "err", "!"); } S.finished = true;
+}
+function verdict(){
+  const v = $("verdict"); if (last.length < 2 || !last.every(S => S.summary)){ v.style.display = "none"; return; }
+  const [A, B] = last, a = A.summary, b = B.summary, w = a.ttft_p50 <= b.ttft_p50 ? [A,B] : [B,A];
+  const fw = w[0].summary, sl = w[1].summary, r1 = sl.ttft_p50 / Math.max(fw.ttft_p50, 0.001);
+  const r2 = Math.max(a.total_p95, b.total_p95) / Math.max(Math.min(a.total_p95, b.total_p95), 0.001), fin = a.total_p95 <= b.total_p95 ? A : B;
+  if (r1 < 1.1 && r2 < 1.1){ v.innerHTML = `<b>About even.</b> Both models gave first words and finished within 10% of each other on this load.`; }
+  else v.innerHTML = `<b>${esc(labelOf(w[0].m))}</b> gave first words <b>${r1.toFixed(1)}×</b> sooner (typical ${fmt(fw.ttft_p50)} s vs ${fmt(sl.ttft_p50)} s). `
+    + `Slowest full answer: <b>${esc(labelOf(fin.m))}</b> was ${r2.toFixed(1)}× quicker (${fmt(Math.min(a.total_p95,b.total_p95))} s vs ${fmt(Math.max(a.total_p95,b.total_p95))} s). Same questions, same moment, separate GPUs.`;
+  v.style.display = "block";
+}
+async function go(){
+  const A = MODELS.find(m => m.key === $("modelA").value), B = MODELS.find(m => m.key === $("modelB").value); if (!A) return;
+  const trickle = mode === "trickle", sides = [A]; if (B && B.key !== A.key) sides.push(B);
+  running = true; $("go").disabled = true; setGo(); $("csv").disabled = true; $("verdict").style.display = "none";
+  $("sides").className = "sides" + (sides.length>1 ? " two" : ""); $("sides").innerHTML = sides.map((m,i) => sideHTML(i,m)).join("");
+  const load = trickle ? `${$("rate").value}/s for 30 s` : `${$("n").value} at once`, seed = Date.now()%100000;
+  const body = {mode: trickle?"trickle":"burst", n:+$("n").value, rate:+$("rate").value, duration:30, set:$("set").value, seed,
+    context_tokens:$("ctx").value === "mixed" ? "mixed" : +$("ctx").value, max_tokens:$("maxtok").value === "mixed" ? "mixed" : +$("maxtok").value,
+    structured:$("structured").checked, cache:$("cache").checked, image: image || undefined, question:$("custom").value.trim() || undefined};
+  last = sides.map((m,i) => ({m, el:$("side"+i), students:[], t0:performance.now(), load, loadX: trickle ? +$("rate").value : +$("n").value, trickle}));
+  $("hint").textContent = sides.some(m => m.engine==="pytorch") && (body.structured || image) ? "The PyTorch baseline is text-only: it ignores the photo and structured replies." : "";
+  timer = setInterval(tick, 200); await Promise.all(last.map(S => runSide(S, body))); clearInterval(timer); tick(); verdict();
+  running = false; setGo(); $("csv").disabled = false; status();
+}
+function drawHist(){
+  const svg = $("hist"), W = Math.max(300, svg.clientWidth || 460), H = 230, L=42, R=W-14, T=14, B=H-40, rs = runs.filter(r => !r.trickle);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H+"px";
+  if (!rs.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" font-size="12" fill="var(--muted)" text-anchor="middle">Send a few all-at-once runs with different numbers of students</text>`; $("histLegend").innerHTML = ""; }
+  else { const maxN = Math.max(8, ...rs.map(r => r.x)), maxY = Math.max(1, ...rs.map(r => r.ttft_p95))*1.15, x = n => L+(R-L)*n/maxN, y = v => B-(B-T)*v/maxY;
+    const ys = maxY>40?20:maxY>20?10:maxY>8?4:maxY>4?2:maxY>2?1:0.5; let g = "";
+    for (let v=0; v<=maxY; v+=ys) g += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-7}" y="${y(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${v}s</text>`;
+    for (const n of [1,8,16,32,48,64].filter(n => n<=maxN)) g += `<text x="${x(n)}" y="${B+17}" font-size="11" fill="var(--muted)" text-anchor="middle">${n}</text>`;
+    g += `<text x="${(L+R)/2}" y="${B+33}" font-size="11" fill="var(--muted)" text-anchor="middle">students at once</text>`;
+    const keys = [...new Set(rs.map(r => r.key))];
+    for (const k of keys){ const pts = rs.filter(r => r.key===k).sort((a,b) => a.x-b.x);
+      if (pts.length>1) g += `<polyline fill="none" stroke="${colorOf(k)}" stroke-width="2" points="${pts.map(p => x(p.x)+","+y(p.ttft_p95)).join(" ")}"/>`;
+      for (const p of pts) g += `<g data-tip="${esc(`${p.label}: ${p.x} students, first words p95 ${p.ttft_p95.toFixed(2)} s, answer p95 ${p.total_p95.toFixed(2)} s`)}"><circle cx="${x(p.x)}" cy="${y(p.ttft_p95)}" r="12" fill="transparent"/><circle cx="${x(p.x)}" cy="${y(p.ttft_p95)}" r="5" fill="${colorOf(k)}" stroke="#0e1118" stroke-width="2"/></g>`; }
+    svg.innerHTML = g;
+    $("histLegend").innerHTML = keys.map(k => `<span><span class="sq" style="background:${colorOf(k)}"></span>${esc(rs.find(r => r.key===k).label)}</span>`).join(""); }
+  $("histTable").tBodies[0].innerHTML = runs.map((r,i) => `<tr><td>${i+1}</td><td><span class="sq" style="background:${colorOf(r.key)}"></span>${esc(r.label)}</td><td>${esc(r.load)}</td><td>${r.n}</td><td>${r.ttft_p50.toFixed(2)} s</td><td>${r.ttft_p95.toFixed(2)} s</td><td>${r.total_p95.toFixed(2)} s</td><td>${Math.round(r.throughput_tok_s)}</td><td>${r.errors}</td></tr>`).join("");
+}
+$("csv").onclick = () => { const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const rows = [["model","load","student","question","arrived_s","first_words_s","total_s","tokens_in","tokens_out","tok_per_s","gpu_node","from_cache","response_type","safety_level","needs_ta","solved","error","answer"]];
+  for (const S of last) for (const s of S.students.filter(Boolean)) rows.push([labelOf(S.m), S.load, s.id+1, s.q, s.at, s.ttft, s.total, s.ptoks, s.tokens, s.tok_s, s.backend, s.cached, s.parsed?.response_type, s.parsed?.safety_level, s.parsed?.needs_ta, s.parsed?.solved, s.error, s.text]);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv"})); a.download = "ai_ta_demo_run.csv"; a.click(); };
+addEventListener("resize", () => { drawHist(); if (last.length) tick(); });
+$("go").onclick = go; setGo(); drawHist(); setInterval(() => { if (!running) status(); }, 15000);
+// ?auto=16 sends one all-at-once run of 16 on load; ?race=1 also races the first two models
+status().then(() => { const p = new URLSearchParams(location.search), a = +p.get("auto");
+  if (p.get("race") && MODELS.length > 1) $("modelB").value = MODELS.find(m => m.pool !== MODELS[0].pool)?.key || "";
+  if (a){ $("n").value = a; $("nLabel").textContent = a; setGo(); go(); } });
+</script>
+</body>
+</html>

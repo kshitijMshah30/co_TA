@@ -1,0 +1,46 @@
+
+===== launch: strong=qwen3.5-9b-fp8 on c000 | fast=qwen3.5-4b on c001 c002 c003 c004 (t+0s) =====
+  t+60s: 0/5 backends up
+  t+120s: 0/5 backends up
+  t+180s: 0/5 backends up
+  t+240s: 0/5 backends up
+  t+300s: 0/5 backends up
+  t+360s: 1/5 backends up
+backends up: 5/5 after 374s
+head_node=c000
+fast_url=http://c000:9000/v1    models: qwen3.5-4b, tutor (LoRA adapter)    backends: c001 c002 c003 c004
+strong_url=http://c000:9001/v1  models: qwen3.5-9b-fp8  backends: c000
+tunnel: ssh -N -L 9000:c000:9000 -L 9001:c000:9001 <user>@rowdy.rcac.purdue.edu
+job=760  stop early: touch /scratch/rowdy/<purdue-user>/t23/results/serve_760/release
+fast pool serves: ['qwen3.5-4b', 'tutor']
+strong pool serves: ['qwen3.5-9b-fp8']
+
+===== capacity test, fast pool (4 GPUs, model=qwen3.5-4b): closed loop ctx2k (t+382s) =====
+[fast4] closed ctx2k conc=8 n=64
+[fast4] closed ctx2k conc=16 n=64
+[fast4] closed ctx2k conc=32 n=64
+[fast4] closed ctx2k conc=64 n=64
+run 84213667 complete, ~256 queries -> /scratch/rowdy/<purdue-user>/t23/results/serve_760/results_fast.csv
+
+===== capacity test, fast pool: open loop ctx4k (t+479s) =====
+[fast4] open ctx4k rate=1.0/s for 45.0s
+[fast4] open ctx4k rate=2.0/s for 45.0s
+[fast4] open ctx4k rate=4.0/s for 45.0s
+[fast4] open ctx4k rate=6.0/s for 45.0s
+run 20abbb86 complete, ~rate-driven queries -> /scratch/rowdy/<purdue-user>/t23/results/serve_760/results_fast.csv
+
+===== adapter overhead: same pool, model=tutor, closed loop ctx2k conc 16 (t+705s) =====
+[fast-tutor] closed ctx2k conc=16 n=64
+run 28776201 complete, ~64 queries -> /scratch/rowdy/<purdue-user>/t23/results/serve_760/results_fast_tutor.csv
+
+===== strong pool (1 GPU): closed loop ctx2k (t+733s) =====
+[strong1] closed ctx2k conc=1 n=16
+[strong1] closed ctx2k conc=4 n=16
+[strong1] closed ctx2k conc=8 n=16
+run 4a7cc184 complete, ~48 queries -> /scratch/rowdy/<purdue-user>/t23/results/serve_760/results_strong.csv
+results_fast.csv rows: 880 errors: 0
+results_fast_tutor.csv rows: 64 errors: 0
+results_strong.csv rows: 48 errors: 0
+[lb] 1791664616 c001:8000 open=0 total=237 | c002:8000 open=0 total=236 | c003:8000 open=0 total=235 | c004:8000 open=0 total=237
+
+===== serving; holding up to 1500s (t+893s) =====

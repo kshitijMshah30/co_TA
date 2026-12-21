@@ -1,0 +1,10 @@
+
+===== environment (t+0s) =====
+c001.rowdy.rcac.purdue.edu
+Thu Oct  8 09:39:53 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+[2026-10-08T21:40:06.128] error: *** JOB 710 ON c001 CANCELLED AT 2026-10-08T21:40:06 DUE to SIGNAL Terminated ***

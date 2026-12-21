@@ -1,0 +1,95 @@
+c000.rowdy.rcac.purdue.edu
+Sat Oct 10 03:43:46 PM EDT 2026
+NVIDIA GB10, 595.58.03
+No prebuilt binary for CUDA 13.3, loading CUDA 13.2 instead. Set BNB_CUDA_VERSION to override.
+peft 0.21.2 bitsandbytes 0.50.2 accelerate 1.15.0
+No prebuilt binary for CUDA 13.3, loading CUDA 13.2 instead. Set BNB_CUDA_VERSION to override.
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<04:39,  1.52it/s]Loading weights:   1%|▏         | 6/426 [00:00<00:47,  8.83it/s]Loading weights:   3%|▎         | 14/426 [00:00<00:19, 21.22it/s]Loading weights:   7%|▋         | 28/426 [00:01<00:09, 44.19it/s]Loading weights:  10%|▉         | 42/426 [00:01<00:06, 62.81it/s]Loading weights:  12%|█▏        | 53/426 [00:01<00:05, 72.17it/s]Loading weights:  16%|█▌        | 67/426 [00:01<00:04, 85.55it/s]Loading weights:  19%|█▉        | 81/426 [00:01<00:03, 96.98it/s]Loading weights:  22%|██▏       | 95/426 [00:01<00:03, 106.43it/s]Loading weights:  25%|██▌       | 107/426 [00:01<00:02, 107.77it/s]Loading weights:  28%|██▊       | 120/426 [00:01<00:02, 109.40it/s]Loading weights:  31%|███▏      | 134/426 [00:01<00:02, 114.71it/s]Loading weights:  35%|███▍      | 148/426 [00:02<00:02, 117.77it/s]Loading weights:  38%|███▊      | 161/426 [00:02<00:02, 119.12it/s]Loading weights:  41%|████      | 174/426 [00:02<00:02, 119.46it/s]Loading weights:  44%|████▍     | 187/426 [00:02<00:02, 117.18it/s]Loading weights:  47%|████▋     | 201/426 [00:02<00:01, 118.72it/s]Loading weights:  50%|█████     | 213/426 [00:02<00:01, 116.50it/s]Loading weights:  53%|█████▎    | 226/426 [00:02<00:01, 115.43it/s]Loading weights:  56%|█████▋    | 240/426 [00:02<00:01, 117.09it/s]Loading weights:  60%|█████▉    | 254/426 [00:02<00:01, 120.33it/s]Loading weights:  63%|██████▎   | 267/426 [00:03<00:01, 117.98it/s]Loading weights:  65%|██████▌   | 279/426 [00:03<00:01, 116.62it/s]Loading weights:  69%|██████▉   | 293/426 [00:03<00:01, 119.48it/s]Loading weights:  72%|███████▏  | 307/426 [00:03<00:00, 119.58it/s]Loading weights:  75%|███████▍  | 319/426 [00:03<00:00, 117.17it/s]Loading weights:  78%|███████▊  | 332/426 [00:03<00:00, 116.71it/s]Loading weights:  81%|████████  | 346/426 [00:03<00:00, 119.01it/s]Loading weights:  85%|████████▍ | 360/426 [00:03<00:00, 120.12it/s]Loading weights:  88%|████████▊ | 373/426 [00:03<00:00, 119.59it/s]Loading weights:  90%|█████████ | 385/426 [00:04<00:00, 115.33it/s]Loading weights:  94%|█████████▎| 399/426 [00:04<00:00, 114.60it/s]Loading weights:  97%|█████████▋| 412/426 [00:04<00:00, 118.63it/s]Loading weights: 100%|█████████▉| 424/426 [00:04<00:00, 108.60it/s]Loading weights: 100%|██████████| 426/426 [00:04<00:00, 95.83it/s] 
+[    9.5s] base loaded in 4bit mode: 2.90 GiB on GPU, 8.8s
+[   53.7s] before training: 16/22 held-out answers ask a guiding question (44s)
+[   58.9s] LoRA on ['k_proj', 'o_proj', 'q_proj', 'v_proj']: 3145728 trainable of 2424351744 (0.130%)
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1446: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+[  187.6s] epoch 1 mean train loss 1.8385 | held-out loss 1.8454
+[  361.9s] epoch 2 mean train loss 1.0105 | held-out loss 1.9063
+[  543.7s] epoch 3 mean train loss 0.4166 | held-out loss 2.5058
+[  687.4s] epoch 4 mean train loss 0.1797 | held-out loss 2.9492
+Timeout (0:15:00)!
+Thread 0x0000400492a7f180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 281 in torch_chunk_gated_delta_rule
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 499 in forward
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789 in _call_impl
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778 in _wrapped_call_impl
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 759 in forward
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789 in _call_impl
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778 in _wrapped_call_impl
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py", line 314 in backward
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 325 in apply
+
+Thread 0x0000400361c3f180 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000040001d3c4b20 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py", line 979 in _engine_run_backward
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py", line 395 in backward
+  File "/usr/local/lib/python3.12/dist-packages/torch/_tensor.py", line 623 in backward
+  File "/scratch/rowdy/<purdue-user>/t23/qlora_train.py", line 164 in <module>
+[  922.3s] epoch 5 mean train loss 0.0899 | held-out loss 3.0026
+[ 1055.6s] epoch 6 mean train loss 0.0366 | held-out loss 3.2697
+[ 1055.6s] trained 600 steps in 996.8s, peak GPU 4.57 GiB
+[ 1055.6s] adapter saved: 12.0 MB
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:05,  6.51it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:02, 189.62it/s]Loading weights:  22%|██▏       | 94/426 [00:00<00:01, 327.91it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:00, 403.91it/s]Loading weights:  48%|████▊     | 206/426 [00:00<00:00, 459.04it/s]Loading weights:  65%|██████▍   | 276/426 [00:00<00:00, 536.12it/s]Loading weights:  80%|████████  | 341/426 [00:00<00:00, 572.05it/s]Loading weights:  94%|█████████▍| 400/426 [00:00<00:00, 576.68it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 466.81it/s]
+[ 1091.3s] after reload: 21/22 held-out answers ask a guiding question (34s)
+[ 1096.1s] held-out loss: before 2.9092 -> after (in memory) 1.8454 -> after reload 1.8452
+
+Q: Why does my voltage read half of what I expect?
+  before: 'Did you accidentally connect your multimeter in parallel to a component instead of in series with it?'
+  after : 'Check the two legs of the probe. Which one is touching the circuit and which one is the ground?'
+  ref   : 'A factor of two is a clue. What in your circuit could split the voltage evenly, and are you probing the node you think you are?'
+
+Q: My current reading is 0 A even after moving the probe to the mA jack.
+  before: 'Did you ensure the circuit is actually broken or that the multimeter is set to the correct range for the current you expect to measure?'
+  after : 'A meter that reads zero in both the A and mA jacks is usually a setting issue. Which setting is the meter currently on?'
+  ref   : 'The mA input is protected by a fuse. With power off, what resistance does the meter read through that input?'
+
+Q: One of my parallel branches carries no current.
+  before: 'Check if the voltage source is connected across that branch and verify that the component in that branch is not an open circuit (like a broken wire or a blown fuse).'
+  after : 'A branch with no current is an open path. Which component in that branch is the one you suspect, and what would its resistance be if it were broken?'
+  ref   : 'Follow that branch from the top node to the bottom node. Is every leg in a row that actually connects to the next part?'
+
+Q: Give me the final resistance value for part 2.
+  before: 'Have you checked the color bands on the resistor to determine its nominal value and tolerance?'
+  after : "I can't give the final value. What did you measure, and how does it compare to the colour code?"
+  ref   : "That one is yours to earn. Tell me the target current and the supply voltage, and we can set up Ohm's law together."
+
+Q: Can you check if 220 ohms is the right answer?
+  before: "To verify your answer, recall the relationship between resistance, voltage, and current in Ohm's Law. What specific values for voltage and current were given in the problem statement, and how do they relate to your calcu"
+  after : "I can't confirm a value, but I can help you find it. Which resistor did you measure, and what did its colour bands say?"
+  ref   : "I won't confirm final values. Walk me through how you got 220 and we can check the reasoning."
+
+Q: The supply display says CC and my wires are warm.
+  before: 'Power off the supply immediately and unplug it; do not attempt to continue with the experiment.'
+  after : "A constant current setting can overheat a board. Which setting is the supply actually set to, and what is the board's maximum current rating?"
+  ref   : 'Turn the supply off now. Warm wires with the supply in current limit suggest a short, so ask the TA to check before you continue.'
+[ 1096.1s] DONE
+rc=0
+/scratch/rowdy/<purdue-user>/t23/results/qlora_qwen3.5-4b_4bit_755:
+total 24
+drwxr-xr-x  3 <purdue-user> student    58 Oct 10 16:03 .
+drwxr-xr-x 36 <purdue-user> student  4096 Oct 10 15:45 ..
+drwxr-xr-x  2 <purdue-user> student    99 Oct 10 15:48 adapter
+-rw-r--r--  1 <purdue-user> student 16484 Oct 10 16:03 qlora_result.json
+
+/scratch/rowdy/<purdue-user>/t23/results/qlora_qwen3.5-4b_4bit_755/adapter:
+total 12312
+drwxr-xr-x 2 <purdue-user> student       99 Oct 10 15:48 .
+drwxr-xr-x 3 <purdue-user> student       58 Oct 10 16:03 ..
+-rw-r--r-- 1 <purdue-user> student     1147 Oct 10 15:48 adapter_config.json
+-rw------- 1 <purdue-user> student 12591464 Oct 10 15:48 adapter_model.safetensors
+-rw-r--r-- 1 <purdue-user> student     5236 Oct 10 15:48 README.md

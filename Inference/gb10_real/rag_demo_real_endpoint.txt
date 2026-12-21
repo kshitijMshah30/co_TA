@@ -1,0 +1,11 @@
+indexed 7 chunks into Chroma in 0.677s (offline step)
+
+query                                        t_retrieve   t_model   t_total  grounding
+Why is my DMM reading 0 mA?                      0.021s     8.13s     8.15s  cited=['lab1-current-03', 'lab1-safety-06', 'lab1-setup-01'] invented=none overlap=34%
+    retrieved: ['lab1-current-03', 'lab1-safety-06', 'lab1-setup-01']
+My Vout is 1.56 V but I expected 3.44 V, wh      0.003s     6.67s     6.67s  cited=['lab1-divider-05', 'lab1-setup-01'] invented=none overlap=44%
+    retrieved: ['lab1-divider-05', 'lab1-divider-04', 'lab1-setup-01']
+What gain should the inverting amplifier ha      0.015s     3.84s     3.86s  cited=['lab2-opamp-07'] invented=none overlap=30%
+    retrieved: ['lab2-opamp-07']
+
+Note: a mock model ignores citation instructions, so the grounding check should report cited=NONE here. That is the check working: it detects ungrounded answers instead of rubber-stamping.

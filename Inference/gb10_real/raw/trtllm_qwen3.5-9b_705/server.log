@@ -1,0 +1,1422 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+4fdf77b940.nv26.08 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:220: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[10/08/2026-21:25:48] [TRT-LLM] [I] [llmapi] Using LLM with PyTorch backend
+[10/08/2026-21:25:48] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+[10/08/2026-21:25:52] [TRT-LLM] [W] [llmapi] Failed to load hf generation config from /scratch/rowdy/<purdue-user>/models/qwen3.5-9b, encountered error: /scratch/rowdy/<purdue-user>/models/qwen3.5-9b does not appear to have a file named generation_config.json. Checkout 'https://huggingface.co//scratch/rowdy/<purdue-user>/models/qwen3.5-9b/tree/main' for available files.
+`torch_dtype` is deprecated! Use `dtype` instead!
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[10/08/2026-21:25:56] [TRT-LLM] [W] [executor] Orchestrator is creating IPC executor
+[10/08/2026-21:25:56] [TRT-LLM] [I] [executor] [startup][pid=386279] executor_proxy: start
+[10/08/2026-21:25:56] [TRT-LLM] [I] [_startup] [startup][pid=386279] mpi_session_setup: start
+[10/08/2026-21:25:56] [TRT-LLM] [I] [_startup] [startup][pid=386279] mpi_session_setup: done, total=0.000s, unattributed=0.000s | 
+[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+[0m[10/08/2026-21:25:56] [TRT-LLM] [I] [executor] Generating a new HMAC key for server proxy_request_queue
+[10/08/2026-21:25:56] [TRT-LLM] [I] [executor] Generating a new HMAC key for server proxy_result_queue
+[10/08/2026-21:25:56] [TRT-LLM] [I] [executor] Generating a new HMAC key for server worker_init_status_queue
+[10/08/2026-21:25:56] [TRT-LLM] [I] [executor] [startup][pid=386279] executor_proxy/pre_worker_setup: done in 0.008s (includes mpi_session_setup)
+[10/08/2026-21:25:56] [TRT-LLM] [I] [_startup] [startup][pid=386279] worker_submit_to_ready: start
+[10/08/2026-21:25:56] [TRT-LLM] [I] [_startup] [startup][pid=386279] worker_submit_to_ready/worker_submit: start
+[10/08/2026-21:25:56] [TRT-LLM] [I] [_startup] [startup][pid=386279] worker_submit_to_ready/worker_submit: done in 0.005s
+[10/08/2026-21:25:56] [TRT-LLM] [I] [_startup] [startup][pid=386279] worker_submit_to_ready/worker_initialization_wait: start
+/bin/dash: 1: srun: not found
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+4fdf77b940.nv26.08 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:220: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[TRT-LLM] [I] [runtime][RANK 0] Refreshed the MPI local session
+[10/08/2026-21:26:19] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-21:26:19] [TRT-LLM] [I] [llmapi] Worker process 386938 CPU affinity set to [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] for optimal NUMA-aware scheduling (50/50 threads).
+[10/08/2026-21:26:20] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation: start
+`torch_dtype` is deprecated! Use `dtype` instead!
+[10/08/2026-21:26:21] [TRT-LLM] [I] [_torch] Applied model defaults for Qwen3_5VLModel: {'kv_cache_config': {'enable_block_reuse': False}}
+[10/08/2026-21:26:21] [TRT-LLM] [I] [_torch] Resolved use_kv_cache_manager_v2='auto' to True for Qwen3_5VLModel
+[10/08/2026-21:26:21] [TRT-LLM] [I] [_torch] ATTENTION RUNTIME FEATURES:  AttentionRuntimeFeatures(chunked_prefill=False, cache_reuse=False, has_speculative_draft_tokens=False, chunk_size=8192, chunked_prefill_buffer_batch_size=4)
+[10/08/2026-21:26:21] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/configuration_and_distributed_init: done in 0.294s
+[10/08/2026-21:26:21] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/model: start
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[10/08/2026-21:26:26] [TRT-LLM] [I] [_torch] Validating KV Cache config against kv_cache_dtype="auto"
+[10/08/2026-21:26:26] [TRT-LLM] [I] [_torch] KV cache quantization set to "auto". Using checkpoint KV quantization.
+[10/08/2026-21:26:26] [TRT-LLM] [I] [_torch] GDN MTP replay is requested; set TRTLLM_USE_GDN_REPLAY=0 to disable it
+[10/08/2026-21:26:26] [TRT-LLM] [I] [_torch] using attn output gate!
+[10/08/2026-21:26:27] [TRT-LLM] [I] [_torch] Use 17.53 GB for model weights.
+[10/08/2026-21:26:27] [TRT-LLM] [I] [_torch] Rank-striped checkpoint read-ahead activated: local_rank=0, local_size=1, workers=16, assigned_bytes=19306310880, checkpoint_bytes=19306310880.
+Mapping safetensors weights in parallel:   0%|          | 0/4 [00:00<?, ?it/s][10/08/2026-21:26:27] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00001-of-00004.safetensors
+[10/08/2026-21:26:27] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00002-of-00004.safetensors
+[10/08/2026-21:26:27] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00003-of-00004.safetensors
+[10/08/2026-21:26:27] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen3.5-9b/model.safetensors-00004-of-00004.safetensors
+Mapping safetensors weights in parallel:  25%|██▌       | 1/4 [00:00<00:00,  3.03it/s]Mapping safetensors weights in parallel:  50%|█████     | 2/4 [00:00<00:00,  2.34it/s]Mapping safetensors weights in parallel:  75%|███████▌  | 3/4 [00:01<00:00,  3.00it/s]Mapping safetensors weights in parallel: 100%|██████████| 4/4 [00:02<00:00,  1.11it/s]Mapping safetensors weights in parallel: 100%|██████████| 4/4 [00:02<00:00,  1.42it/s]
+[10/08/2026-21:26:30] [TRT-LLM] [I] [_torch] Renamed weights with params_map: {'(.*?)attn.proj.(.*)': '\\1attn.o_proj.\\2', '(.*?)mlp.linear_fc1.(.*)': '\\1mlp.up_proj.\\2', '(.*?)mlp.linear_fc2.(.*)': '\\1mlp.down_proj.\\2'}
+Loading weights concurrently:   0%|          | 0/581 [00:00<?, ?it/s][10/08/2026-21:26:30] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer from cpu to cuda on integrated GPU to conserve shared memory.
+Loading weights concurrently:   9%|▉         | 54/581 [00:00<00:06, 85.03it/s]Loading weights concurrently:  11%|█         | 63/581 [00:00<00:08, 60.35it/s]Loading weights concurrently:  12%|█▏        | 69/581 [00:01<00:11, 44.08it/s]Loading weights concurrently:  13%|█▎        | 75/581 [00:01<00:17, 28.58it/s]Loading weights concurrently:  16%|█▌        | 91/581 [00:02<00:12, 40.31it/s]Loading weights concurrently:  25%|██▍       | 145/581 [00:02<00:04, 92.43it/s]Loading weights concurrently:  27%|██▋       | 158/581 [00:02<00:04, 87.97it/s]Loading weights concurrently:  29%|██▉       | 169/581 [00:02<00:07, 54.43it/s]Loading weights concurrently:  31%|███       | 178/581 [00:03<00:07, 57.45it/s]Loading weights concurrently:  37%|███▋      | 216/581 [00:03<00:04, 86.75it/s]Loading weights concurrently:  41%|████▏     | 240/581 [00:03<00:03, 108.34it/s]Loading weights concurrently:  96%|█████████▋| 560/581 [00:03<00:00, 629.66it/s]Loading weights concurrently: 100%|██████████| 581/581 [00:03<00:00, 166.27it/s]
+[10/08/2026-21:26:34] [TRT-LLM] [I] [_torch] Renamed weights with params_map: {'^model\\.language_model\\.(.*)$': 'model.\\1'}
+[10/08/2026-21:26:34] [TRT-LLM] [I] [_torch] Serial load modules: []
+Loading weights serially: 0it [00:00, ?it/s]Loading weights serially: 0it [00:00, ?it/s]
+Loading weights concurrently:   0%|          | 0/688 [00:00<?, ?it/s]Loading weights concurrently:   0%|          | 1/688 [00:00<02:28,  4.64it/s]Loading weights concurrently:  15%|█▍        | 100/688 [00:00<00:01, 376.65it/s]Loading weights concurrently:  28%|██▊       | 195/688 [00:00<00:00, 574.95it/s]Loading weights concurrently:  40%|████      | 276/688 [00:00<00:00, 623.98it/s]Loading weights concurrently:  51%|█████▏    | 353/688 [00:00<00:00, 641.32it/s]Loading weights concurrently:  65%|██████▌   | 449/688 [00:00<00:00, 722.61it/s]Loading weights concurrently:  76%|███████▋  | 526/688 [00:00<00:00, 683.40it/s]Loading weights concurrently:  91%|█████████▏| 628/688 [00:00<00:00, 762.26it/s]Loading weights concurrently: 100%|██████████| 688/688 [00:01<00:00, 503.27it/s]
+[10/08/2026-21:26:35] [TRT-LLM] [I] [_torch] Checkpoint I/O policy: requested=auto, selected=rank_striped_read_ahead, activated=True, effective=rank_striped_read_ahead, fallback_reason=none.
+[10/08/2026-21:26:35] [TRT-LLM] [I] [_torch] Model loading metrics for rank 0: checkpoint_preparation_seconds=2.8354, weight_population_seconds=5.3958, checkpoint_finalization_seconds=0.0022, post_load_processing_seconds=0.0783, total_model_loading_seconds=9.5723
+[10/08/2026-21:26:35] [TRT-LLM] [W] [_torch] encoder_max_num_tokens=8192 is smaller than the model's largest profiled atomic multimodal item (65536); using 65536 as the effective encoder runtime budget.
+[10/08/2026-21:26:35] [TRT-LLM] [I] [_torch] Multimodal encoder token budget: configured=None, base=8192, effective=65536, model_atomic_max=65536, attention_capacity={'attention': 16384}.
+[10/08/2026-21:26:35] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-21:26:35] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/model: done in 14.744s
+[10/08/2026-21:26:35] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/sampler: start
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] Using Sampler: TorchSampler
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/sampler: done in 0.399s
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] [create_py_executor] Created execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x52022c60>
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] Selected hybrid KV cache manager: MambaHybridCacheManagerV2
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] Memory used at after loading weights (inside torch) in memory usage profiling: 17.67 GiB
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] Memory used at after loading weights (outside torch) in memory usage profiling: 34.64 GiB
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_kv_cache_allocation: start
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] GDN replay kernel requires speculative decoding; using non-replay path
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] GDN replay state update: DISABLED
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] [KVCacheManager] execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x52022c60>
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] max_gpu_total_bytes is provided. New quota is 32.10405578557402GiB
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] max_tokens 33792 is provided. Allowed quota from max_tokens is 1.5245939558371902GiB. New quota is 1.5245939558371902GiB
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] KV cache manager v2 device quota set to 1.5245939558371902GiB
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] KV cache manager v2 auto host tier sizing: 1 co-located rank(s) on this node, available host memory 71.34GiB
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] KV cache manager v2 host cache quota set to 1.52GiB
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] KVCacheManagerV2: IndexMapper capacity=33 (max_num_sequences=16, is_disagg=False, disable_overlap_scheduler=False, pp_size=1, num_reserved_index_slots=1, max_beam_width=1)
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] MambaHybridCacheManagerV2 role-to-pool/lifecycle mapping:
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] role=ssm_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] role=conv_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] role=key, pool_group_id=0, layer_group_id=1
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] role=value, pool_group_id=0, layer_group_id=1
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_kv_cache_allocation: done in 0.238s
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/spec_resource_manager: start
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/spec_resource_manager: done in 0.000s
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/drafter: start
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/drafter: done in 0.000s
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_executor_creation: start
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] max_seq_len=16384, max_num_requests=16, max_num_tokens=8192, max_batch_size=16
+[10/08/2026-21:26:36] [TRT-LLM] [W] [_torch] KVCacheV2Scheduler only supports MAX_UTILIZATION for now, got GUARANTEED_NO_EVICT, setting to MAX_UTILIZATION
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] KVCacheV2Scheduler: tokens_per_block=32, max_num_tokens=8192, max_batch_size=16, draft_mgr=None, cross_mgr=None, enable_prefix_aware_scheduling=True, prefix_skip_enabled=False, enable_recompute_pause=True
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] cache_transceiver is disabled
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] [PyExecutor] execution_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x52022c60>; encoder_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x533eb7a0>.
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] pre_warmup_rank_barrier: start
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_startup] [startup][pid=386938] pre_warmup_rank_barrier: done, total=0.000s, unattributed=0.000s | 
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:26:36] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] sampling_module_prewarm: start
+[10/08/2026-21:28:09] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] sampling_module_prewarm: done in 92.7s
+[10/08/2026-21:28:09] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] cute_dsl_indexer_q: start
+[10/08/2026-21:28:09] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] cute_dsl_indexer_q: done in 0.1s
+[10/08/2026-21:28:09] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] attention_jit: start
+[10/08/2026-21:28:09] [TRT-LLM] [I] [_torch] Running TRTLLM-Gen FMHA JIT warmup
+[10/08/2026-21:28:09] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=1: start
+[10/08/2026-21:28:09] [TRT-LLM] [I] [_torch] PDL enabled
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 50798592 bytes
+[10/08/2026-21:28:25] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=1: done in 15.6s
+[10/08/2026-21:28:25] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] attention_jit: done in 15.6s
+[10/08/2026-21:28:25] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] autotuner: start
+[10/08/2026-21:28:25] [TRT-LLM] [I] [_torch] Running autotuner warmup (TRT-LLM=True, native MXFP8=False, FlashInfer MXFP8=False)...
+[10/08/2026-21:28:25] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-21:28:25] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=8192, num_gen_requests=0: start
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=8192, num_gen_requests=0: done in 11.5s
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=1, num_gen_requests=1: start
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=1, num_gen_requests=1: done in 0.1s
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [Autotuner] Cache size after warmup is 0
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] autotuner: done in 11.6s
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] mamba_hybrid: start
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] Running Mamba hybrid warmup (multi-seq + HAS_INITSTATES=True)...
+[10/08/2026-21:28:36] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-21:28:38] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-21:28:38] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] mamba_hybrid: done in 2.1s
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] cuda_graph_capture: start
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] Running CUDA graph warmup for 16 batch sizes.
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=16, draft_len=0, max_seq_len=16384
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 51298304 bytes
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:39] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Running CUDA graph capture for 16 batch sizes.
+[10/08/2026-21:28:40] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=16, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:41] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:41] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:41] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:41] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:41] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:41] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:42] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:42] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:42] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:42] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:42] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:42] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] cuda_graph_capture: done in 4.3s
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] dsa_prewarm: start
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] dsa_prewarm: done in 0.0s
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] preallocate_padding_dummies: start
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] preallocate_padding_dummies: done in 0.0s
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] summary: total=126.7s | sampling_module_prewarm=92.7s (73%), cute_dsl_indexer_q=0.1s (0%), attention_jit=15.6s (12%), autotuner=11.6s (9%), mamba_hybrid=2.1s (2%), cuda_graph_capture=4.3s (3%), dsa_prewarm=0.0s (0%), preallocate_padding_dummies=0.0s (0%)
+[10/08/2026-21:28:43] [TRT-LLM] [W] [_torch] [warmup][pid=386938][rank=0][purpose=memory_profiling][pass=1] slow phases (>60s): sampling_module_prewarm=92.7s
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] global_steady_clock_offset at each rank: [0.0]
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] Setting global_steady_clock_offset: 0.0 seconds for rank 0
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_executor_creation: done in 127.459s
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/memory_profiling_and_capacity: start
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] Memory used after loading model weights (inside torch) in memory usage profiling: 17.92 GiB
+[10/08/2026-21:28:43] [TRT-LLM] [I] [_torch] Memory used after loading model weights (outside torch) in memory usage profiling: 42.77 GiB
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 34276352 bytes
+[10/08/2026-21:28:51] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:28:51] [TRT-LLM] [W] [_torch] Resource manager ResourceManagerType.KV_CACHE_MANAGER does not provide a per-request KV block budget
+[10/08/2026-21:29:03] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] Memory dynamically allocated during inference (inside torch) in memory usage profiling: 2.35 GiB
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] Memory used outside torch (e.g., NCCL and CUDA graphs) in memory usage profiling: 46.98 GiB
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] Reserving 0.25 GiB for multimodal encoder memory not materialized by the profiling run.
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] Peak memory during memory usage profiling (torch + non-torch): 67.50 GiB, available KV cache memory when calculating max tokens: 26.00 GiB, fraction is set 0.45, kv size per token is 32768 bytes/token + 447873024 bytes fixed cost. device total memory 123.76 GiB, temporary kv cache memory during profiling 1.53 GiB
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] Estimated max memory in KV cache : 26.00 GiB
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/memory_profiling_and_capacity: done in 20.076s
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_resource_teardown: start
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_kv_cache_teardown: start
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_kv_cache_teardown: done in 0.000s
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/profiling_resource_teardown: done in 0.370s
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/final_kv_cache_allocation: start
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] GDN replay kernel requires speculative decoding; using non-replay path
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] GDN replay state update: DISABLED
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] [KVCacheManager] execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x52022c60>
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] max_gpu_total_bytes is provided. New quota is 26.003496050834656GiB
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] KV cache manager v2 device quota set to 26.003496050834656GiB
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] KV cache manager v2 auto host tier sizing: 1 co-located rank(s) on this node, available host memory 61.92GiB
+[10/08/2026-21:29:04] [TRT-LLM] [I] [_torch] KV cache manager v2 host cache quota set to 17.96GiB
+[10/08/2026-21:29:04] [TRT-LLM] [W] [_torch] 'kv_cache_config.avg_seq_len' is not set for a hybrid Mamba model using KV cache manager V2. Falling back to max_seq_len / 2=8192 for cache-pool sizing. Set 'kv_cache_config.avg_seq_len' in the YAML configuration to the workload's average total sequence length for an accurate KV/SSM pool ratio.
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] KVCacheManagerV2: IndexMapper capacity=33 (max_num_sequences=16, is_disagg=False, disable_overlap_scheduler=False, pp_size=1, num_reserved_index_slots=1, max_beam_width=1)
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] MambaHybridCacheManagerV2 role-to-pool/lifecycle mapping:
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] role=ssm_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] role=conv_state, pool_group_id=1, layer_group_id=0
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] role=key, pool_group_id=0, layer_group_id=1
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] role=value, pool_group_id=0, layer_group_id=1
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/final_kv_cache_allocation: done in 1.203s
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/final_executor_creation: start
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] max_seq_len=16384, max_num_requests=16, max_num_tokens=8192, max_batch_size=16
+[10/08/2026-21:29:05] [TRT-LLM] [W] [_torch] KVCacheV2Scheduler only supports MAX_UTILIZATION for now, got GUARANTEED_NO_EVICT, setting to MAX_UTILIZATION
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] KVCacheV2Scheduler: tokens_per_block=32, max_num_tokens=8192, max_batch_size=16, draft_mgr=None, cross_mgr=None, enable_prefix_aware_scheduling=True, prefix_skip_enabled=False, enable_recompute_pause=True
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] cache_transceiver is disabled
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] [PyExecutor] execution_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x52022c60>; encoder_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x54e69050>.
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_startup] [startup][pid=386938] pre_warmup_rank_barrier: start
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_startup] [startup][pid=386938] pre_warmup_rank_barrier: done, total=0.000s, unattributed=0.000s | 
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] sampling_module_prewarm: start
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] sampling_module_prewarm: done in 0.0s
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] cute_dsl_indexer_q: start
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] cute_dsl_indexer_q: done in 0.0s
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] attention_jit: start
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] Running TRTLLM-Gen FMHA JIT warmup
+[10/08/2026-21:29:05] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] attention shape num_tokens=1, num_gen_requests=1: start
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 50798592 bytes
+[10/08/2026-21:29:06] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] attention shape num_tokens=1, num_gen_requests=1: done in 0.1s
+[10/08/2026-21:29:06] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] attention_jit: done in 0.1s
+[10/08/2026-21:29:06] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] autotuner: start
+[10/08/2026-21:29:06] [TRT-LLM] [I] [_torch] Running autotuner warmup (TRT-LLM=True, native MXFP8=False, FlashInfer MXFP8=False)...
+[10/08/2026-21:29:06] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-21:29:06] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=8192, num_gen_requests=0: start
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=8192, num_gen_requests=0: done in 1.8s
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=1, num_gen_requests=1: start
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] autotuner shape num_tokens=1, num_gen_requests=1: done in 0.1s
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [Autotuner] Cache size after warmup is 0
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] autotuner: done in 1.9s
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] mamba_hybrid: start
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] Running Mamba hybrid warmup (multi-seq + HAS_INITSTATES=True)...
+[10/08/2026-21:29:07] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[10/08/2026-21:29:09] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process ends
+[10/08/2026-21:29:09] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] mamba_hybrid: done in 2.0s
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] cuda_graph_capture: start
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Running CUDA graph warmup for 16 batch sizes.
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=16, draft_len=0, max_seq_len=16384
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 0 bytes to 51298304 bytes
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:10] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph warmup (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Running CUDA graph capture for 16 batch sizes.
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=16, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=15, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:11] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=14, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:12] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=13, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:12] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=12, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:12] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=11, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:12] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=10, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:12] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=9, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:12] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=8, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:13] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=7, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:13] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=6, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:13] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=5, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:13] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=4, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:13] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=3, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:13] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=2, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] Run generation-only CUDA graph capture (full) for batch size=1, draft_len=0, max_seq_len=16384
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] cuda_graph_capture: done in 3.9s
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] dsa_prewarm: start
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] dsa_prewarm: done in 0.0s
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] preallocate_padding_dummies: start
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] preallocate_padding_dummies: done in 0.0s
+[10/08/2026-21:29:14] [TRT-LLM] [I] [_torch] [warmup][pid=386938][rank=0][purpose=final_executor][pass=2] summary: total=8.3s | sampling_module_prewarm=0.0s (0%), cute_dsl_indexer_q=0.0s (0%), attention_jit=0.1s (1%), autotuner=1.9s (23%), mamba_hybrid=2.0s (24%), cuda_graph_capture=3.9s (47%), dsa_prewarm=0.0s (0%), preallocate_padding_dummies=0.0s (0%)
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_torch] global_steady_clock_offset already set (0:00:00); skipping recalibration for rank 0
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/final_executor_creation: done in 14.283s
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_torch] Setting PyTorch memory fraction to 0.32567443011930963 (40.3067626953125 GiB)
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_torch] LLM Args:
+model='/scratch/rowdy/<purdue-user>/models/qwen3.5-9b' tokenizer=None tokenizer_mode='auto' custom_tokenizer=None post_processor_hook=None skip_tokenizer_init=False trust_remote_code=False tensor_parallel_size=1 dtype='auto' revision=None tokenizer_revision=None model_kwargs=None pipeline_parallel_size=1 context_parallel_size=1 gpus_per_node=1 moe_cluster_parallel_size=-1 moe_tensor_parallel_size=-1 moe_expert_parallel_size=-1 enable_attention_dp=False enable_lm_head_tp_in_adp=False pp_partition=None cp_config=None load_format=<LoadFormat.AUTO: 0> enable_lora=False lora_config=None kv_cache_config=KvCacheConfig(enable_block_reuse=False, max_tokens=None, max_attention_window=None, sink_token_length=None, free_gpu_memory_fraction=0.45, host_cache_size=None, disk_cache_size=None, disk_cache_path=None, cross_kv_cache_fraction=None, secondary_offload_min_priority=None, event_buffer_max_size=0, attention_dp_events_gather_period_ms=5, kv_events_config=None, enable_partial_reuse=True, copy_on_partial_reuse=True, use_uvm=False, max_gpu_total_bytes=27921041280, iteration_stats_interval=1, dtype='auto', mamba_ssm_cache_dtype='auto', mamba_ssm_stochastic_rounding=False, mamba_ssm_philox_rounds=10, tokens_per_block=32, mamba_state_cache_interval=None, mamba_state_config=MambaStateConfig(periodic_snapshot_interval=0, additional_snapshot_offsets_from_start=[], additional_snapshot_offsets_from_end=[], enable_branch_snapshot=False), use_kv_cache_manager_v2=True, enable_swa_scratch_reuse=False, kv_cache_event_hash_algo='auto', max_util_for_resume=0.95, enable_kv_pool_rebalance=False, disk_prefetch_num_reqs=0, fp8_context_mla_kv_len_cap=None, pool_ratio=None, avg_seq_len=None, block_reuse_config=BlockReuseConfig(policy='all_reusable', max_num_turns=1)) enable_chunked_prefill=False guided_decoding_backend=None batched_logits_processor=None iter_stats_max_iterations=None request_stats_max_iterations=None peft_cache_config=None scheduler_config=SchedulerConfig(capacity_scheduler_policy=<CapacitySchedulerPolicy.GUARANTEED_NO_EVICT: 'GUARANTEED_NO_EVICT'>, context_chunking_policy=None, dynamic_batch_config=None, waiting_queue_policy=<WaitingQueuePolicy.FCFS: 'fcfs'>, use_python_scheduler=False, enable_prefix_aware_scheduling=True) cache_transceiver_config=None sparse_attention_config=None kv_cache_compression_config=None speculative_config=None max_batch_size=16 max_input_len=1024 max_seq_len=16384 max_beam_width=1 max_num_tokens=8192 gather_generation_logits=False num_postprocess_workers=0 postprocess_tokenizer_dir='/scratch/rowdy/<purdue-user>/models/qwen3.5-9b' num_serve_frontends=1 reasoning_parser=None decoding_config=None mpi_session=None otlp_traces_endpoint=None backend='pytorch' return_perf_metrics=False perf_metrics_output_dir=None perf_metrics_max_requests=0 prometheus_metrics_config=None enable_energy_metrics=False orchestrator_type=None env_overrides=None telemetry_config=TelemetryConfig(disabled=True, usage_context=<UsageContext.CLI_SERVE: 'cli_serve'>) generation_config='trtllm' garbage_collection_gen0_threshold=20000 cuda_graph_config=DecodeCudaGraphConfig(batch_sizes=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 64, 128], max_batch_size=128, enable_padding=False, mode='decode') encoder_cuda_graph_config=None enable_encoder_decoder_mixed_cuda_graph=True multimodal_config=MultimodalConfig(encoder_cuda_graph=None, encoder_side_stream_max_ahead=0, encoder_cache_max_bytes=134217728, encoder_scheduling_policy=<MultimodalEncoderSchedulingPolicy.DEFAULT: 'DEFAULT'>, video_pruning_rate=None) attention_dp_config=None disable_overlap_scheduler=False enable_return_routed_experts=False moe_config=MoeConfig(backend='AUTO', max_num_tokens=None, load_balancer=None, disable_finalize_fusion=False, use_low_precision_moe_combine=False) nvfp4_gemm_config=Nvfp4GemmConfig(allowed_backends=['cutlass', 'cublaslt', 'cuda_core']) dwdp_config=None encoder_max_batch_size=None encoder_max_num_tokens=None attn_backend='TRTLLM' enable_mla_skip_correction=False mla_skip_correction_threshold=8.0 sampler_force_async_worker=False enable_in_graph_sampling=False enable_speculative_beam_history_d2h=False enable_early_first_token_response=False enable_low_latency_host_dispatch=False enable_iter_perf_stats=False enable_tokenization_cache=False enable_iter_req_stats=False print_iter_log=False batch_wait_timeout_ms=0.0 batch_wait_timeout_iters=0 batch_wait_max_tokens_ratio=0.0 torch_compile_config=None prefill_cuda_graph_backend=<PrefillCudaGraphBackend.DISABLED: 'disabled'> prefill_capture_num_tokens=None enable_autotuner=True use_fine_grained_sync=False enable_layerwise_nvtx_marker=False enable_min_latency=False stream_interval=1 force_dynamic_quantization=False allreduce_strategy='AUTO' checkpoint_loader=None checkpoint_format='HF' checkpoint_io_policy='auto' mx_config=ModelExpressConfig(server_url=None, server_query_timeout_s=None, preshard_strategy='per_module') gms_config=GmsConfig(socket_path=None, mode='auto', tag='weights') kv_connector_config=None mm_encoder_only=False disable_mm_encoder=False encode_only=False ray_worker_extension_cls=None ray_placement_config=None ray_worker_nsight_options=None sleep_config=None reorder_policy_config=None enable_resource_governor=False use_cute_dsl_blockscaling_mm=False use_cute_dsl_blockscaling_bmm=False use_cute_dsl_bf16_bmm=False use_cute_dsl_bf16_gemm=False max_stats_len=1000 layer_wise_benchmarks_config=LayerwiseBenchmarksConfig(calibration_mode='NONE', calibration_file_path=None, calibration_layer_indices=None)
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/executor_start_worker: start
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation/executor_start_worker: done in 0.001s
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_startup] [startup][pid=386938] executor_creation: done, total=179.081s, unattributed=0.012s | configuration_and_distributed_init=0.294s, model=14.744s, sampler=0.399s, profiling_kv_cache_allocation=0.238s, spec_resource_manager=0.000s, drafter=0.000s, profiling_executor_creation=127.459s, memory_profiling_and_capacity=20.076s, profiling_resource_teardown=0.370s, final_kv_cache_allocation=1.203s, final_executor_creation=14.283s, executor_start_worker=0.001s
+[10/08/2026-21:29:19] [TRT-LLM] [I] [executor] RPCServer is bound to ipc:///tmp/rpc_test_9538c77d-f320-4e27-ad77-9ce2d48ec9fe
+[10/08/2026-21:29:19] [TRT-LLM] [I] [executor] RPC Server started and listening on ipc:///tmp/rpc_test_9538c77d-f320-4e27-ad77-9ce2d48ec9fe
+[10/08/2026-21:29:19] [TRT-LLM] [I] [executor] RPC Server has started.
+[10/08/2026-21:29:19] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_startup] [startup][pid=386279] worker_submit_to_ready/worker_initialization_wait: done in 203.417s
+[10/08/2026-21:29:19] [TRT-LLM] [I] [_startup] [startup][pid=386279] worker_submit_to_ready: done, total=203.423s, unattributed=0.000s | worker_submit=0.005s, worker_initialization_wait=203.417s
+[10/08/2026-21:29:19] [TRT-LLM] [I] [executor] [startup][pid=386279] executor_proxy/workers_ready: elapsed=203.598s
+[10/08/2026-21:29:22] [TRT-LLM] [W] [serve] Resource governor is disabled: the executor backend does not provide a resource_governor_queue (e.g. RPC orchestrator mode or explicit opt-out). Endpoints under /_resource_governor/ will not be available.
+INFO:     Started server process [386279]
+INFO:     Waiting for application startup.
+[10/08/2026-21:29:22] [TRT-LLM] [I] [_startup] [startup][pid=386279] http_server_start: start
+INFO:     Application startup complete.
+[10/08/2026-21:29:22] [TRT-LLM] [I] [_startup] [startup][pid=386279] http_server_start: done, total=0.101s, unattributed=0.101s | 
+INFO:     127.0.0.1:56286 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55340 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44488 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50574 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46246 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46308 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56126 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53772 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48788 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39964 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38516 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57306 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44170 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33980 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37308 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58108 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60618 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56216 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56246 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50798592 bytes to 50896896 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50995200 bytes
+INFO:     127.0.0.1:58660 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58718 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58748 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50995200 bytes
+INFO:     127.0.0.1:56804 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36880 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46558 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56646 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50762 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60994 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50798592 bytes to 50831360 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:54114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54144 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:60208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:53632 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:41954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41964 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43214 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43244 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50798592 bytes to 50831360 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50929664 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:57444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57448 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57484 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+INFO:     127.0.0.1:47156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:57704 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9166.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9166.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:48] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9166.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39452 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39476 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9173.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39476 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39452 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39476 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39452 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9166.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9166.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39452 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39476 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39452 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9173.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39508 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39520 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39514 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39476 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39492 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39452 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39508 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9168.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39520 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39514 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9173.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39452 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9183.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39450 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9171.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39492 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9173.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39476 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[10/08/2026-21:40:49] [TRT-LLM] [E] [serve] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_server.py", line 2384, in openai_chat
+    promise = self.generator.generate_async(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in generate_async
+    self._check_arguments(len(prompt_token_ids),
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1577, in _check_arguments
+    raise RequestError(
+tensorrt_llm.executor.utils.RequestError: The prompt length (9169.0) should not exceed max_num_tokens (8192)
+
+INFO:     127.0.0.1:39468 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:39528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52808 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52822 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52834 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+INFO:     127.0.0.1:56278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50929664 bytes
+INFO:     127.0.0.1:56280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33352 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:33354 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+INFO:     127.0.0.1:33368 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50929664 bytes
+INFO:     127.0.0.1:33382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+INFO:     127.0.0.1:33388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:57546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50995200 bytes to 51027968 bytes
+INFO:     127.0.0.1:57548 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51027968 bytes to 51068928 bytes
+INFO:     127.0.0.1:57570 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51068928 bytes to 51101696 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51101696 bytes to 51134464 bytes
+INFO:     127.0.0.1:57572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51134464 bytes to 51167232 bytes
+INFO:     127.0.0.1:59206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51134464 bytes to 51167232 bytes
+INFO:     127.0.0.1:59258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51167232 bytes to 51200000 bytes
+INFO:     127.0.0.1:35164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54348 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54364 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+INFO:     127.0.0.1:39584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39594 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39598 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50929664 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+INFO:     127.0.0.1:39604 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:39616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50995200 bytes to 51027968 bytes
+INFO:     127.0.0.1:39622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51027968 bytes to 51068928 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51068928 bytes to 51101696 bytes
+INFO:     127.0.0.1:39640 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58702 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51101696 bytes to 51134464 bytes
+INFO:     127.0.0.1:58712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51134464 bytes to 51167232 bytes
+INFO:     127.0.0.1:58714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58728 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51167232 bytes to 51200000 bytes
+INFO:     127.0.0.1:58740 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51200000 bytes to 51232768 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     127.0.0.1:58754 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58810 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45262 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45272 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45306 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45312 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     127.0.0.1:36256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     127.0.0.1:57356 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57360 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57370 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     127.0.0.1:58860 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50831360 bytes to 50864128 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50864128 bytes to 50896896 bytes
+INFO:     127.0.0.1:58906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50896896 bytes to 50929664 bytes
+INFO:     127.0.0.1:58940 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50929664 bytes to 50962432 bytes
+INFO:     127.0.0.1:58942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50962432 bytes to 50995200 bytes
+INFO:     127.0.0.1:58950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 50995200 bytes to 51027968 bytes
+INFO:     127.0.0.1:57348 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57364 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51027968 bytes to 51068928 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51068928 bytes to 51101696 bytes
+INFO:     127.0.0.1:57374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51101696 bytes to 51134464 bytes
+INFO:     127.0.0.1:57400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51134464 bytes to 51167232 bytes
+INFO:     127.0.0.1:57410 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51167232 bytes to 51200000 bytes
+INFO:     127.0.0.1:57442 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51200000 bytes to 51232768 bytes
+INFO:     127.0.0.1:57458 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57482 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     127.0.0.1:57492 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49354 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49368 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49376 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49392 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49466 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49482 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49522 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49552 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49578 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49618 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46272 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46284 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46330 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46340 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46354 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46358 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46370 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46396 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46406 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58784 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58790 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58818 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58836 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     127.0.0.1:58842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58880 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+[TRT-LLM] [W] [thop][RANK 0] Attention workspace size is not enough, increase the size from 51232768 bytes to 51265536 bytes
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[10/08/2026-21:46:14] [TRT-LLM] [I] [llmapi] Thread proxy_dispatch_result_thread stopped.
+[10/08/2026-21:46:15] [TRT-LLM] [I] [llmapi] Thread await_response_thread stopped.
+[10/08/2026-21:46:16] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: joining 1 worker(s) (wait=True)
+[10/08/2026-21:46:16] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: done
+INFO:     Application shutdown complete.
+INFO:     Finished server process [386279]

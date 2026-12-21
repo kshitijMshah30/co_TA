@@ -1,0 +1,185 @@
+[smshim] dlsym(cuDevicePrimaryCtxRetain)
+[smshim] dlsym(cuDevicePrimaryCtxRelease)
+[smshim] dlsym(cuDevicePrimaryCtxReset)
+[smshim] dlsym(cuDeviceGet)
+[smshim] dlsym(cuDeviceGetAttribute)
+[smshim] dlsym(cuDevicePrimaryCtxRetain)
+[smshim] dlsym(cuDevicePrimaryCtxRelease)
+[smshim] dlsym(cuDevicePrimaryCtxReset)
+[smshim] dlsym(cuDeviceGet)
+[smshim] dlsym(cuDeviceGetAttribute)
+[smshim] dlsym(cuDeviceGetAttribute)
+[smshim] dlsym(cuDeviceGet)
+[smshim] dlsym(cuDevicePrimaryCtxRetain)
+[smshim] dlsym(cuDevicePrimaryCtxRelease)
+[smshim] dlsym(cuDevicePrimaryCtxReset)
+[smshim] dlsym(cuDeviceGet)
+[smshim] dlsym(cuDeviceGetAttribute)
+[smshim] dlsym(cuDeviceCanAccessPeer)
+[smshim] dlsym(cuDeviceGet)
+[smshim] dlsym(cuDeviceCanAccessPeer)
+[smshim] dlsym(cuDeviceGet)
+[smshim] cuDeviceGetAttribute(75) = 12 caller=0x400194c616f8
+[2026-10-09 21:55:38] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[smshim] dlsym(cuDevicePrimaryCtxGetState)
+2026-10-09 21:55:53,749 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py:2406: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set bert_attention_plugin to auto.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set gpt_attention_plugin to auto.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set gemm_plugin to float16.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set gemm_swiglu_plugin to None.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set fp8_rowwise_gemm_plugin to None.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set nccl_plugin to auto.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set lora_plugin to None.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set dora_plugin to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set moe_plugin to auto.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set mamba_conv1d_plugin to auto.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set low_latency_gemm_plugin to None.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set low_latency_gemm_swiglu_plugin to None.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set gemm_allreduce_plugin to None.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set context_fmha to True.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set bert_context_fmha_fp32_acc to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set remove_input_padding to True.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set norm_quant_fusion to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set reduce_fusion to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set user_buffer to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set tokens_per_block to 32.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set use_paged_context_fmha to True.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set use_fp8_context_fmha to True.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set fuse_fp4_quant to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set multiple_profiles to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set paged_state to True.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set streamingllm to False.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set use_fused_mlp to True.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set pp_reduce_scatter to False.
+[10/09/2026-21:55:54] [TRT-LLM] [W] Implicitly setting QWenConfig.seq_length = 8192
+[10/09/2026-21:55:54] [TRT-LLM] [W] Implicitly setting QWenConfig.qwen_type = qwen2
+[10/09/2026-21:55:54] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_intermediate_size = 0
+[10/09/2026-21:55:54] [TRT-LLM] [W] Implicitly setting QWenConfig.moe_shared_expert_intermediate_size = 0
+[10/09/2026-21:55:54] [TRT-LLM] [W] Implicitly setting QWenConfig.tie_word_embeddings = True
+[10/09/2026-21:55:54] [TRT-LLM] [I] Compute capability: (12, 1)
+[10/09/2026-21:55:54] [TRT-LLM] [I] SM count: 48
+[10/09/2026-21:55:54] [TRT-LLM] [I] SM clock: 3003 MHz
+[10/09/2026-21:55:54] [TRT-LLM] [I] int4 TFLOPS: 0
+[10/09/2026-21:55:54] [TRT-LLM] [I] int8 TFLOPS: 0
+[10/09/2026-21:55:54] [TRT-LLM] [I] fp8 TFLOPS: 0
+[10/09/2026-21:55:54] [TRT-LLM] [I] float16 TFLOPS: 0
+[10/09/2026-21:55:54] [TRT-LLM] [I] bfloat16 TFLOPS: 0
+[10/09/2026-21:55:54] [TRT-LLM] [I] float32 TFLOPS: 0
+[10/09/2026-21:55:54] [TRT-LLM] [W] Failed to infer cluster info for NVIDIA GB10, treat it as a L40 node with 123 GB memory. This setting makes no effect if you do not use auto parallel.
+[10/09/2026-21:55:54] [TRT-LLM] [W] Provided but not required tensors: {'embed_positions_for_gpt_attention', 'embed_positions', 'rotary_inv_freq'}
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set dtype to float16.
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set paged_kv_cache to True.
+[10/09/2026-21:55:54] [TRT-LLM] [W] Overriding paged_state to False
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set paged_state to False.
+[10/09/2026-21:55:54] [TRT-LLM] [W] remove_input_padding is enabled, while opt_num_tokens is not set, setting to max_batch_size*max_beam_width. 
+
+[10/09/2026-21:55:54] [TRT-LLM] [W] padding removal and fMHA are both enabled, max_input_len is not required and will be ignored
+[10/09/2026-21:55:54] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+[10/09/2026-21:55:54] [TRT-LLM] [W] FP8 Context FMHA is disabled because it must be used together with the fp8 quantization workflow.
+[10/09/2026-21:55:55] [TRT] [I] [MemUsageChange] Init CUDA: CPU +2, GPU +0, now: CPU 692, GPU 8641 (MiB)
+[smshim] cuDeviceGetAttribute(75) = 12 caller=0x40016c76cbb4
+[smshim] cuDeviceGetAttribute(76) = 1 caller=0x40016c76cbc8
+[smshim] reporting compute capability 12.1 as 12.0
+[10/09/2026-21:56:40] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +1577, GPU +4601, now: CPU 2471, GPU 13485 (MiB)
+[10/09/2026-21:56:40] [TRT-LLM] [I] Set nccl_plugin to None.
+[smshim] dlsym(cuDevicePrimaryCtxRetain)
+[smshim] dlsym(cuDevicePrimaryCtxRelease)
+[smshim] dlsym(cuDeviceGet)
+[smshim] dlsym(cuDeviceGetAttribute)
+[smshim] dlsym(cuDeviceTotalMem_v2)
+[smshim] dlsym(cuDeviceGetName)
+[smshim] dlsym(cuDeviceCanAccessPeer)
+[smshim] dlsym(cuDevicePrimaryCtxRetain)
+[smshim] dlsym(cuDevicePrimaryCtxRelease)
+[smshim] dlsym(cuDeviceGet)
+[smshim] dlsym(cuDeviceGetAttribute)
+[smshim] dlsym(cuDeviceTotalMem_v2)
+[smshim] dlsym(cuDeviceGetName)
+[smshim] dlsym(cuDeviceCanAccessPeer)
+[smshim] dlsym(cuDeviceGetAttribute)
+terminate called after throwing an instance of 'tensorrt_llm::common::TllmException'
+  what():  [TensorRT-LLM][ERROR] Assertion failed: Unsupported architecture (/workspace/tensorrt_llm/cpp/tensorrt_llm/kernels/contextFusedMultiHeadAttention/fmhaRunner.cpp:86)
+1       0x4003bde0dfb8 tensorrt_llm::common::throwRuntimeError(char const*, int, char const*) + 120
+2       0x4003be0aeaec tensorrt_llm::kernels::FusedMHARunnerV2::FusedMHARunnerV2(tensorrt_llm::kernels::MHARunnerFixedParams) + 460
+3       0x4003be44a880 tensorrt_llm::kernels::FmhaDispatcher::FmhaDispatcher(tensorrt_llm::kernels::MHARunnerFixedParams) + 272
+4       0x4003be027bc0 tensorrt_llm::common::op::AttentionOp::initialize() + 1360
+5       0x400575166ac8 tensorrt_llm::plugins::GPTAttentionPlugin* tensorrt_llm::plugins::GPTAttentionPluginCommon::cloneImpl<tensorrt_llm::plugins::GPTAttentionPlugin>() const + 936
+6       0x4001630a7a84 /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1cc7a84) [0x4001630a7a84]
+7       0x4001630353d8 /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1c553d8) [0x4001630353d8]
+8       0x4001611d7eac /usr/local/lib/python3.12/dist-packages/tensorrt/tensorrt.so(+0x107eac) [0x4001611d7eac]
+9       0x4001611066a8 /usr/local/lib/python3.12/dist-packages/tensorrt/tensorrt.so(+0x366a8) [0x4001611066a8]
+10            0x503574 /usr/bin/python3() [0x503574]
+11            0x4c2e68 _PyObject_MakeTpCall + 120
+12            0x563004 _PyEval_EvalFrameDefault + 2208
+13            0x4c7068 /usr/bin/python3() [0x4c7068]
+14            0x4c53f8 PyObject_Call + 280
+15            0x5664ec _PyEval_EvalFrameDefault + 15752
+16            0x4c4a34 _PyObject_Call_Prepend + 436
+17            0x528810 /usr/bin/python3() [0x528810]
+18            0x4c2f20 _PyObject_MakeTpCall + 304
+19            0x563004 _PyEval_EvalFrameDefault + 2208
+20            0x4c7068 /usr/bin/python3() [0x4c7068]
+21            0x4c53f8 PyObject_Call + 280
+22            0x5664ec _PyEval_EvalFrameDefault + 15752
+23            0x4c4a34 _PyObject_Call_Prepend + 436
+24            0x528810 /usr/bin/python3() [0x528810]
+25            0x4c5384 PyObject_Call + 164
+26            0x5664ec _PyEval_EvalFrameDefault + 15752
+27            0x4c7068 /usr/bin/python3() [0x4c7068]
+28            0x4c53f8 PyObject_Call + 280
+29            0x5664ec _PyEval_EvalFrameDefault + 15752
+30            0x4c7068 /usr/bin/python3() [0x4c7068]
+31            0x4c53f8 PyObject_Call + 280
+32            0x5664ec _PyEval_EvalFrameDefault + 15752
+33            0x4c4a34 _PyObject_Call_Prepend + 436
+34            0x528810 /usr/bin/python3() [0x528810]
+35            0x4c5384 PyObject_Call + 164
+36            0x5664ec _PyEval_EvalFrameDefault + 15752
+37            0x561354 PyEval_EvalCode + 304
+38            0x59a4b4 /usr/bin/python3() [0x59a4b4]
+39            0x680e64 /usr/bin/python3() [0x680e64]
+40            0x680a38 _PyRun_SimpleFileObject + 404
+41            0x680804 _PyRun_AnyFileObject + 84
+42            0x68b7fc Py_RunMain + 732
+43            0x68b3b8 Py_BytesMain + 40
+44      0x4000280484c4 /lib/aarch64-linux-gnu/libc.so.6(+0x284c4) [0x4000280484c4]
+45      0x400028048598 __libc_start_main + 152
+46            0x5f52f0 _start + 48
+[c000:573770] *** Process received signal ***
+[c000:573770] Signal: Aborted (6)
+[c000:573770] Signal code:  (-6)
+[c000:573770] [ 0] linux-vdso.so.1(__kernel_rt_sigreturn+0x0)[0x400027e90868]
+[c000:573770] [ 1] /lib/aarch64-linux-gnu/libc.so.6(+0x87608)[0x4000280a7608]
+[c000:573770] [ 2] /lib/aarch64-linux-gnu/libc.so.6(gsignal+0x1c)[0x40002805cb3c]
+[c000:573770] [ 3] /lib/aarch64-linux-gnu/libc.so.6(abort+0xf4)[0x400028047e00]
+[c000:573770] [ 4] /lib/aarch64-linux-gnu/libstdc++.so.6(_ZN9__gnu_cxx27__verbose_terminate_handlerEv+0x1d8)[0x4000997dd4d8]
+[c000:573770] [ 5] /lib/aarch64-linux-gnu/libstdc++.so.6(+0xaa570)[0x4000997da570]
+[c000:573770] [ 6] /lib/aarch64-linux-gnu/libstdc++.so.6(__cxa_call_terminate+0x44)[0x4000997d0dec]
+[c000:573770] [ 7] /lib/aarch64-linux-gnu/libstdc++.so.6(__gxx_personality_v0+0xa4)[0x4000997d9964]
+[c000:573770] [ 8] /lib/aarch64-linux-gnu/libgcc_s.so.1(+0x17354)[0x4000999d7354]
+[c000:573770] [ 9] /lib/aarch64-linux-gnu/libgcc_s.so.1(_Unwind_Resume+0x84)[0x4000999d7924]
+[c000:573770] [10] /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so(_ZN12tensorrt_llm7kernels14FmhaDispatcherC2ENS0_20MHARunnerFixedParamsE+0x2fc)[0x4003be44aa6c]
+[c000:573770] [11] /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so(_ZN12tensorrt_llm6common2op11AttentionOp10initializeEv+0x550)[0x4003be027bc0]
+[c000:573770] [12] /usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libnvinfer_plugin_tensorrt_llm.so(_ZNK12tensorrt_llm7plugins24GPTAttentionPluginCommon9cloneImplINS0_18GPTAttentionPluginEEEPT_v+0x3a8)[0x400575166ac8]
+[c000:573770] [13] /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1cc7a84)[0x4001630a7a84]
+[c000:573770] [14] /usr/local/tensorrt/lib/libnvinfer.so.10(+0x1c553d8)[0x4001630353d8]
+[c000:573770] [15] /usr/local/lib/python3.12/dist-packages/tensorrt/tensorrt.so(+0x107eac)[0x4001611d7eac]
+[c000:573770] [16] /usr/local/lib/python3.12/dist-packages/tensorrt/tensorrt.so(+0x366a8)[0x4001611066a8]
+[c000:573770] [17] /usr/bin/python3[0x503574]
+[c000:573770] [18] /usr/bin/python3(_PyObject_MakeTpCall+0x78)[0x4c2e68]
+[c000:573770] [19] /usr/bin/python3(_PyEval_EvalFrameDefault+0x8a0)[0x563004]
+[c000:573770] [20] /usr/bin/python3[0x4c7068]
+[c000:573770] [21] /usr/bin/python3(PyObject_Call+0x118)[0x4c53f8]
+[c000:573770] [22] /usr/bin/python3(_PyEval_EvalFrameDefault+0x3d88)[0x5664ec]
+[c000:573770] [23] /usr/bin/python3(_PyObject_Call_Prepend+0x1b4)[0x4c4a34]
+[c000:573770] [24] /usr/bin/python3[0x528810]
+[c000:573770] [25] /usr/bin/python3(_PyObject_MakeTpCall+0x130)[0x4c2f20]
+[c000:573770] [26] /usr/bin/python3(_PyEval_EvalFrameDefault+0x8a0)[0x563004]
+[c000:573770] [27] /usr/bin/python3[0x4c7068]
+[c000:573770] [28] /usr/bin/python3(PyObject_Call+0x118)[0x4c53f8]
+[c000:573770] [29] /usr/bin/python3(_PyEval_EvalFrameDefault+0x3d88)[0x5664ec]
+[c000:573770] *** End of error message ***

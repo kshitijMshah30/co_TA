@@ -1,0 +1,60 @@
+
+===== environment (t+0s) =====
+c000.rowdy.rcac.purdue.edu
+Thu Oct  8 10:05:38 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/tritonserver_25_08-trtllm-python-py3.sif
+torch 2.8.0a0+5228986c39.nv25.05 | cuda build 12.9 | transformers 4.51.3
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+tensorrt_llm 0.21.0
+tensorrt 10.11.0.33
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/tritonserver_25_08-trtllm-python-py3.sif mpirun -n 1 --oversubscribe --allow-run-as-root trtllm-llmapi-launch trtllm-serve serve /scratch/rowdy/<purdue-user>/t23/trt_engines/qwen0.5b/engine --tokenizer /scratch/rowdy/<purdue-user>/models/qwen0.5b --host 127.0.0.1 --port 8000 --max_batch_size 8
+
+===== launch (t+52s) =====
+server exited early
+ready=0 startup_s=50.276406751
+
+===== SERVER FAILED - log tail (t+108s) =====
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 911, in __init__
+    super().__init__(model, tokenizer, tokenizer_mode, skip_tokenizer_init,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in __init__
+    super().__init__(model, tokenizer, tokenizer_mode, skip_tokenizer_init,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 202, in __init__
+    self._build_model()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 703, in _build_model
+    self._executor = self._executor_cls.create(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 419, in create
+    return GenerationExecutorProxy(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 106, in __init__
+    self._start_executor_workers(worker_kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 300, in _start_executor_workers
+    self.mpi_futures = self.mpi_session.submit(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/mpi_session.py", line 294, in submit
+    self.queue.put(RemoteTask(task, args, kwargs, sync=sync))
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/ipc.py", line 117, in put
+    self.setup_lazily()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/ipc.py", line 98, in setup_lazily
+    self.socket.connect(self.address_endpoint)
+  File "/usr/local/lib/python3.12/dist-packages/zmq/sugar/socket.py", line 346, in connect
+    super().connect(addr)
+  File "zmq/backend/cython/_zmq.py", line 1024, in zmq.backend.cython._zmq.Socket.connect
+  File "zmq/backend/cython/_zmq.py", line 187, in zmq.backend.cython._zmq._check_rc
+zmq.error.ZMQError: Invalid argument (addr='tcp://127.0.0.1:')
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+  Process name: [[23597,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------
+INFO:    Terminating squashfuse_ll after timeout
+INFO:    Timeouts can be caused by a running background process

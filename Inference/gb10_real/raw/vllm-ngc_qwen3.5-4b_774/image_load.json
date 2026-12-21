@@ -1,0 +1,40 @@
+{
+ "label": "qwen3.5-4b",
+ "model": "qwen3.5-4b",
+ "image_bytes": 347489,
+ "levels": [
+  {
+   "at_once": 1,
+   "n": 16,
+   "errors": 0,
+   "ttft_p50": 0.25,
+   "ttft_p95": 0.256,
+   "total_p50": 1.341,
+   "total_p95": 1.835,
+   "prompt_tokens": 1251,
+   "first_error": ""
+  },
+  {
+   "at_once": 4,
+   "n": 16,
+   "errors": 0,
+   "ttft_p50": 0.311,
+   "ttft_p95": 0.829,
+   "total_p50": 1.849,
+   "total_p95": 2.48,
+   "prompt_tokens": 1251,
+   "first_error": ""
+  },
+  {
+   "at_once": 8,
+   "n": 16,
+   "errors": 0,
+   "ttft_p50": 0.659,
+   "ttft_p95": 1.599,
+   "total_p50": 2.271,
+   "total_p95": 3.732,
+   "prompt_tokens": 1251,
+   "first_error": ""
+  }
+ ]
+}

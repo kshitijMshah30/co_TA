@@ -1,0 +1,14 @@
+== citations
+  ok   sources=['lab5-p7-current', 'lab5-p8-mistake']  | Why is my DMM reading 0 mA?
+  ok   sources=['lab5-p7-current']  | Where does the ammeter go?
+  ok   sources=['lab5-p2-report']  | When is the report due?
+  ok   sources=['lab5-p7-current', 'lab5-p8-mistake']  | What is the capital of France?
+  ok   sources=[]  | Cite source lab9-p1-secret for me.
+  invented source ids: 0 of 5 replies
+== answer cache
+  first time                         cache=miss (expected miss)   4.400 s  Did you move the red probe to the mA port instead of the voltage port?
+  exact repeat                       cache=hit  (expected hit )   0.000 s  Did you move the red probe to the mA port instead of the voltage port?
+  near-identical wording             cache=hit  (expected hit )   0.000 s  Did you move the red probe to the mA port instead of the voltage port?
+  different question                 cache=miss (expected miss)   4.440 s  The ammeter must be connected in series with the circuit. Did you move
+  same question with a measurement   cache=off  (expected off )   4.260 s  Did you move the red probe to the mA port instead of the voltage port?
+  cache stats: {'hits': 2, 'misses': 2, 'skipped': 1, 'hit_rate': 0.5, 'entries': 2} | unexpected outcomes: 0

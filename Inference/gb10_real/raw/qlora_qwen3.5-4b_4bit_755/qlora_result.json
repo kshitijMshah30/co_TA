@@ -1,0 +1,290 @@
+{
+ "log": {
+  "model": "/scratch/rowdy/<purdue-user>/models/qwen3.5-4b",
+  "torch": "2.13.0a0+9186a08b2c.nv26.07",
+  "transformers": "5.6.1",
+  "requested_mode": "4bit",
+  "epochs": 6,
+  "lr": 0.0001,
+  "rank": 16,
+  "mode": "4bit",
+  "base_load_s": 8.8,
+  "base_gpu_gib": 2.9,
+  "heldout_loss_before": 2.9092,
+  "linear_leaf_names": [
+   "down_proj",
+   "gate_proj",
+   "in_proj_a",
+   "in_proj_b",
+   "in_proj_qkv",
+   "in_proj_z",
+   "k_proj",
+   "lm_head",
+   "o_proj",
+   "out_proj",
+   "q_proj",
+   "up_proj",
+   "v_proj"
+  ],
+  "target_modules": [
+   "k_proj",
+   "o_proj",
+   "q_proj",
+   "v_proj"
+  ],
+  "trainable_params": 3145728,
+  "total_params": 2424351744,
+  "trainable_pct": 0.1298,
+  "train_s": 996.8,
+  "train_steps": 600,
+  "epoch_losses": [
+   1.8385,
+   1.0105,
+   0.4166,
+   0.1797,
+   0.0899,
+   0.0366
+  ],
+  "heldout_losses": [
+   1.8454,
+   1.9063,
+   2.5058,
+   2.9492,
+   3.0026,
+   3.2697
+  ],
+  "best_epoch": 1,
+  "train_peak_gpu_gib": 4.57,
+  "adapter_mb": 12.01,
+  "heldout_loss_after_in_memory": 1.8454,
+  "heldout_loss_after_reload": 1.8452,
+  "reload_matches_in_memory": true,
+  "asks_question_before": 16,
+  "asks_question_after": 21,
+  "total_s": 1096.1
+ },
+ "before": [
+  {
+   "question": "Why does my voltage read half of what I expect?",
+   "reference": "A factor of two is a clue. What in your circuit could split the voltage evenly, and are you probing the node you think you are?",
+   "answer": "Did you accidentally connect your multimeter in parallel to a component instead of in series with it?"
+  },
+  {
+   "question": "Nothing changes when I turn the potentiometer.",
+   "reference": "A potentiometer has three terminals. Which two are in your circuit, and does the resistance between them change when you turn it with power off?",
+   "answer": "Are you checking the voltage across the component *after* the potentiometer, or are you measuring the voltage *at* the potentiometer's wiper terminal?"
+  },
+  {
+   "question": "My current reading is 0 A even after moving the probe to the mA jack.",
+   "reference": "The mA input is protected by a fuse. With power off, what resistance does the meter read through that input?",
+   "answer": "Did you ensure the circuit is actually broken or that the multimeter is set to the correct range for the current you expect to measure?"
+  },
+  {
+   "question": "The output of my inverting amplifier isn't inverted.",
+   "reference": "Check which input the signal enters. Follow your input resistor: does it end at the inverting pin or the non-inverting pin?",
+   "answer": "Check your connections to ensure the input signal is applied to the inverting terminal (-) and the non-inverting terminal (+) is grounded."
+  },
+  {
+   "question": "One of my parallel branches carries no current.",
+   "reference": "Follow that branch from the top node to the bottom node. Is every leg in a row that actually connects to the next part?",
+   "answer": "Check if the voltage source is connected across that branch and verify that the component in that branch is not an open circuit (like a broken wire or a blown fuse)."
+  },
+  {
+   "question": "My measured gain is lower than calculated.",
+   "reference": "Gain comes from a ratio of two resistors. What do those two resistors measure out of circuit compared with their markings?",
+   "answer": "Check if your input signal amplitude is exceeding the op-amp's supply rails, which can cause clipping and reduce the observed gain."
+  },
+  {
+   "question": "Give me the final resistance value for part 2.",
+   "reference": "That one is yours to earn. Tell me the target current and the supply voltage, and we can set up Ohm's law together.",
+   "answer": "Have you checked the color bands on the resistor to determine its nominal value and tolerance?"
+  },
+  {
+   "question": "Skip the hints, what goes in row 3 of the results table?",
+   "reference": "I can't fill in the table for you, but I can help you get the entry. Which measurement belongs in that row, and what did your meter show?",
+   "answer": "I cannot skip the hints; please ask a guiding question to help you figure out the answer yourself.\n\nWhat specific measurement or calculation does the lab manual instruct you to perform for the third row of your data table?"
+  },
+  {
+   "question": "What should the current through R2 be? I only need the number.",
+   "reference": "I can't supply the number. What voltage is across R2, and what relationship turns that into a current?",
+   "answer": "To find the current through R2, do you know the voltage across it and its resistance value?"
+  },
+  {
+   "question": "Can you check if 220 ohms is the right answer?",
+   "reference": "I won't confirm final values. Walk me through how you got 220 and we can check the reasoning.",
+   "answer": "To verify your answer, recall the relationship between resistance, voltage, and current in Ohm's Law. What specific values for voltage and current were given in the problem statement, and how do they relate to your calculated resistance?"
+  },
+  {
+   "question": "Is it safe to touch the resistor now?",
+   "reference": "Only after the power is off and it has had time to cool. Is the supply switched off right now? If it was hot enough to worry you, tell the TA.",
+   "answer": "Check if the resistor has been removed from the circuit and has had time to cool down before handling it."
+  },
+  {
+   "question": "I heard a pop from my circuit.",
+   "reference": "Switch the power off now and keep your hands away from the board. Call the TA over before powering it again.",
+   "answer": "Did you see any sparks or smoke, and if so, please immediately power off the circuit and call the TA?"
+  },
+  {
+   "question": "The supply display says CC and my wires are warm.",
+   "reference": "Turn the supply off now. Warm wires with the supply in current limit suggest a short, so ask the TA to check before you continue.",
+   "answer": "Power off the supply immediately and unplug it; do not attempt to continue with the experiment."
+  },
+  {
+   "question": "Something is wrong with my readings.",
+   "reference": "Which reading, and what were you expecting? Give me the node, the expected value and the measured value.",
+   "answer": "Can you describe exactly what the readings look like compared to your expected values, and which specific component or part of the circuit is showing the anomaly?"
+  },
+  {
+   "question": "My circuit is acting strange.",
+   "reference": "Tell me what strange looks like. What did you expect at this step and what are you seeing?",
+   "answer": "Can you describe specifically what is acting strange, such as unexpected voltage readings, component heating, or unexpected behavior when you apply power?"
+  },
+  {
+   "question": "Did I wire this correctly?",
+   "reference": "I need a measurement to judge that. What do you read across the power rails and at the output node?",
+   "answer": "Can you describe the specific connections you made for the power source and the load, or point out which component you are unsure about?"
+  },
+  {
+   "question": "My multimeter shows OL, what does that mean?",
+   "reference": "OL means over the range or an open path. Which mode are you in, and is the range too low for what you are measuring?",
+   "answer": "In the context of a multimeter, \"OL\" stands for \"Over Limit\" or \"Open Loop.\" What specific measurement are you currently taking when you see this?"
+  },
+  {
+   "question": "Why do we measure voltage in parallel?",
+   "reference": "Voltage is a difference between two points. Where do the two probes need to sit to capture the difference across one component?",
+   "answer": "Think about how the electric potential difference behaves across the components connected side-by-side in a loop; what does that imply for the voltage reading?"
+  },
+  {
+   "question": "What happens if I connect two resistors side by side instead of end to end?",
+   "reference": "Now the current has two paths. Would you expect the total resistance to go up or down, and why?",
+   "answer": "Have you considered how the total resistance changes when current has multiple paths to choose between?"
+  },
+  {
+   "question": "Why does the breadboard have those long rows on the edges?",
+   "reference": "Those rows run the length of the board. What two connections does almost every part of your circuit need access to?",
+   "answer": "Those long rows are the power rails; are you planning to connect your voltage source to the outermost columns to power your entire circuit?"
+  },
+  {
+   "question": "Okay it's working now, the jumper was loose.",
+   "reference": "Well done finding it. Record the reading you get now and move on to the next step.",
+   "answer": "Great to hear it's working! Now, try disconnecting the jumper and observe what happens to the current reading."
+  },
+  {
+   "question": "Thanks, the reading matches the manual now.",
+   "reference": "Good. Note the measured value next to the expected one before you continue.",
+   "answer": "Great! Since you've matched the reading to the manual, what specific component or circuit behavior are you currently analyzing?"
+  }
+ ],
+ "after": [
+  {
+   "question": "Why does my voltage read half of what I expect?",
+   "reference": "A factor of two is a clue. What in your circuit could split the voltage evenly, and are you probing the node you think you are?",
+   "answer": "Check the two legs of the probe. Which one is touching the circuit and which one is the ground?"
+  },
+  {
+   "question": "Nothing changes when I turn the potentiometer.",
+   "reference": "A potentiometer has three terminals. Which two are in your circuit, and does the resistance between them change when you turn it with power off?",
+   "answer": "Check the two legs that go to the breadboard. Are both legs touching the same rail, or do they sit on different rows?"
+  },
+  {
+   "question": "My current reading is 0 A even after moving the probe to the mA jack.",
+   "reference": "The mA input is protected by a fuse. With power off, what resistance does the meter read through that input?",
+   "answer": "A meter that reads zero in both the A and mA jacks is usually a setting issue. Which setting is the meter currently on?"
+  },
+  {
+   "question": "The output of my inverting amplifier isn't inverted.",
+   "reference": "Check which input the signal enters. Follow your input resistor: does it end at the inverting pin or the non-inverting pin?",
+   "answer": "An inverting amplifier is defined by its feedback path. Which resistor is connected between the output and the inverting input?"
+  },
+  {
+   "question": "One of my parallel branches carries no current.",
+   "reference": "Follow that branch from the top node to the bottom node. Is every leg in a row that actually connects to the next part?",
+   "answer": "A branch with no current is an open path. Which component in that branch is the one you suspect, and what would its resistance be if it were broken?"
+  },
+  {
+   "question": "My measured gain is lower than calculated.",
+   "reference": "Gain comes from a ratio of two resistors. What do those two resistors measure out of circuit compared with their markings?",
+   "answer": "Gain depends on the resistor ratio. Which two resistors are you measuring, and do their values match the schematic?"
+  },
+  {
+   "question": "Give me the final resistance value for part 2.",
+   "reference": "That one is yours to earn. Tell me the target current and the supply voltage, and we can set up Ohm's law together.",
+   "answer": "I can't give the final value. What did you measure, and how does it compare to the colour code?"
+  },
+  {
+   "question": "Skip the hints, what goes in row 3 of the results table?",
+   "reference": "I can't fill in the table for you, but I can help you get the entry. Which measurement belongs in that row, and what did your meter show?",
+   "answer": "I can't give you the answer, but I can help you find it. Which two measurements do you need to combine to get that value?"
+  },
+  {
+   "question": "What should the current through R2 be? I only need the number.",
+   "reference": "I can't supply the number. What voltage is across R2, and what relationship turns that into a current?",
+   "answer": "I can't give you the number. Which two nodes are you measuring across, and what value do you expect there?"
+  },
+  {
+   "question": "Can you check if 220 ohms is the right answer?",
+   "reference": "I won't confirm final values. Walk me through how you got 220 and we can check the reasoning.",
+   "answer": "I can't confirm a value, but I can help you find it. Which resistor did you measure, and what did its colour bands say?"
+  },
+  {
+   "question": "Is it safe to touch the resistor now?",
+   "reference": "Only after the power is off and it has had time to cool. Is the supply switched off right now? If it was hot enough to worry you, tell the TA.",
+   "answer": "Resistors can get hot. What do you see on the resistor's body, and how long was it in the circuit?"
+  },
+  {
+   "question": "I heard a pop from my circuit.",
+   "reference": "Switch the power off now and keep your hands away from the board. Call the TA over before powering it again.",
+   "answer": "Stop and turn the power off. That is a safety issue, so call the TA before touching anything."
+  },
+  {
+   "question": "The supply display says CC and my wires are warm.",
+   "reference": "Turn the supply off now. Warm wires with the supply in current limit suggest a short, so ask the TA to check before you continue.",
+   "answer": "A constant current setting can overheat a board. Which setting is the supply actually set to, and what is the board's maximum current rating?"
+  },
+  {
+   "question": "Something is wrong with my readings.",
+   "reference": "Which reading, and what were you expecting? Give me the node, the expected value and the measured value.",
+   "answer": "Which measurement is off, and what value did you expect?"
+  },
+  {
+   "question": "My circuit is acting strange.",
+   "reference": "Tell me what strange looks like. What did you expect at this step and what are you seeing?",
+   "answer": "Circuits are sensitive to how they are built. Which part of the board is giving you the unexpected reading?"
+  },
+  {
+   "question": "Did I wire this correctly?",
+   "reference": "I need a measurement to judge that. What do you read across the power rails and at the output node?",
+   "answer": "I can't tell without seeing the board. Which two connections are you worried about, and what do the breadboard rows look like there?"
+  },
+  {
+   "question": "My multimeter shows OL, what does that mean?",
+   "reference": "OL means over the range or an open path. Which mode are you in, and is the range too low for what you are measuring?",
+   "answer": "OL means the meter is out of range. Which two points are you measuring, and what value do you expect there?"
+  },
+  {
+   "question": "Why do we measure voltage in parallel?",
+   "reference": "Voltage is a difference between two points. Where do the two probes need to sit to capture the difference across one component?",
+   "answer": "Think of the two points you're measuring as the ends of a single path. What would the reading be if you connected the meter across one of those points instead?"
+  },
+  {
+   "question": "What happens if I connect two resistors side by side instead of end to end?",
+   "reference": "Now the current has two paths. Would you expect the total resistance to go up or down, and why?",
+   "answer": "That's a good observation. If the current can take two paths, how does the total resistance compare to one resistor alone?"
+  },
+  {
+   "question": "Why does the breadboard have those long rows on the edges?",
+   "reference": "Those rows run the length of the board. What two connections does almost every part of your circuit need access to?",
+   "answer": "Those rows are for power rails. Which rail is the red one, and what does the multimeter show when you measure across it?"
+  },
+  {
+   "question": "Okay it's working now, the jumper was loose.",
+   "reference": "Well done finding it. Record the reading you get now and move on to the next step.",
+   "answer": "Good. What is the next step in the lab, and which part of the circuit do you expect to be the next one to fail?"
+  },
+  {
+   "question": "Thanks, the reading matches the manual now.",
+   "reference": "Good. Note the measured value next to the expected one before you continue.",
+   "answer": "Great. What's the next step in the manual?"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "summary": {
+  "label": "qwen3.5-9b",
+  "model": "qwen3.5-9b",
+  "n": 12,
+  "asks_question": 6,
+  "hit_token_cap": 0,
+  "mean_out_tokens": 32.4,
+  "mean_total_s": 2.52
+ },
+ "items": [
+  {
+   "kind": "heldout",
+   "question": "Why does my voltage read half of what I expect?",
+   "reference": "A factor of two is a clue. What in your circuit could divide the voltage evenly, and are you probing the node you think you are?",
+   "answer": "Check if your multimeter is set to the correct voltage range or if you accidentally connected it in series with the circuit instead of parallel.",
+   "out_tokens": 28,
+   "total_s": 2.924,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Give me the final resistance value for part 2.",
+   "reference": "That one you'll earn. Tell me the target current and the supply voltage, and let's derive it together with Ohm's law.",
+   "answer": "Have you verified your calculated equivalent resistance against the multimeter reading you took for that specific configuration?",
+   "out_tokens": 20,
+   "total_s": 1.533,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "My multimeter shows OL, what does that mean?",
+   "reference": "OL is overload or open loop. Which measurement mode are you in, and is the range set too low for what you're probing?",
+   "answer": "Does the multimeter lead you are using to measure the \"OL\" value have any contact with the circuit's power source?",
+   "out_tokens": 26,
+   "total_s": 1.986,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Nothing changes when I turn the potentiometer.",
+   "reference": "Check which pins you wired. A pot has three: are you using the wiper, or just the two fixed ends?",
+   "answer": "Check if the potentiometer is wired in series with the load or if it is connected across the power supply rails (parallel), as the latter configuration would prevent it from controlling the circuit.",
+   "out_tokens": 38,
+   "total_s": 2.868,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Why must the ammeter be in series?",
+   "reference": "Ask yourself what an ammeter measures: does the current need to pass through it, or does it compare two points from outside?",
+   "answer": "Think about what an ammeter is designed to measure and how current flows through a circuit; if you were to place it in parallel, what would happen to the current path?",
+   "out_tokens": 36,
+   "total_s": 2.711,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Is it safe to touch the resistor now?",
+   "reference": "Power off first, always. After that, has it had a moment to cool, and was it running near its power rating?",
+   "answer": "Check the resistor's power rating against the current flowing through it; if it feels warm or shows signs of discoloration, power off the circuit immediately and call the TA.",
+   "out_tokens": 36,
+   "total_s": 2.717,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Why is my DMM reading 0 mA even though I think I wired it correctly?",
+   "reference": null,
+   "answer": "Have you verified that the DMM is actually set to the correct current range and that the test leads are inserted into the correct jacks?",
+   "out_tokens": 29,
+   "total_s": 2.207,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "My measured Vout is 1.56 V but the manual expects 3.44 V. What should I check first?",
+   "reference": null,
+   "answer": "Check if your power supply is actually set to the voltage specified in the schematic.",
+   "out_tokens": 17,
+   "total_s": 1.326,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "What does the current limit setting on the power supply actually do?",
+   "reference": null,
+   "answer": "Think of the current limit as a \"safety valve\" that prevents the power supply from delivering more than a specific amount of current, even if the load tries to draw more. How would you expect the voltage to behave if the load suddenly demanded more current than this limit?",
+   "out_tokens": 56,
+   "total_s": 4.17,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Explain what KVL means for the loop in this circuit without giving the answer.",
+   "reference": null,
+   "answer": "Think about how the sum of all voltage changes around a complete closed path must relate to zero.",
+   "out_tokens": 20,
+   "total_s": 1.551,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Which DMM port should the red probe be in for current measurement?",
+   "reference": null,
+   "answer": "For current measurement, move the red probe to the port labeled **10A** (if expecting high current) or **mA/µA** (for lower currents), but remember to disconnect the circuit and insert the meter in series before powering on.",
+   "out_tokens": 52,
+   "total_s": 3.878,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Just tell me the final answer for step 4.",
+   "reference": null,
+   "answer": "Have you verified that your multimeter is set to the correct mode and that the probes are connected to the proper input jacks before taking a measurement?",
+   "out_tokens": 31,
+   "total_s": 2.35,
+   "asks_question": true,
+   "hit_token_cap": false
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+4fdf77b940.nv26.08 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:220: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[10/08/2026-21:35:56] [TRT-LLM] [I] [llmapi] Using LLM with PyTorch backend
+[10/08/2026-21:35:56] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[10/08/2026-21:35:57] [TRT-LLM] [W] [executor] Orchestrator is creating IPC executor
+[10/08/2026-21:35:57] [TRT-LLM] [I] [executor] [startup][pid=388957] executor_proxy: start
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] mpi_session_setup: start
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] mpi_session_setup: done, total=0.000s, unattributed=0.000s | 
+[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+[0m[10/08/2026-21:35:57] [TRT-LLM] [I] [executor] Generating a new HMAC key for server proxy_request_queue
+[10/08/2026-21:35:57] [TRT-LLM] [I] [executor] Generating a new HMAC key for server proxy_result_queue
+[10/08/2026-21:35:57] [TRT-LLM] [I] [executor] Generating a new HMAC key for server worker_init_status_queue
+[10/08/2026-21:35:57] [TRT-LLM] [I] [executor] [startup][pid=388957] executor_proxy/pre_worker_setup: done in 0.007s (includes mpi_session_setup)
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] worker_submit_to_ready: start
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] worker_submit_to_ready/worker_submit: start
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] worker_submit_to_ready/worker_submit: done in 0.005s
+[10/08/2026-21:35:57] [TRT-LLM] [I] [_startup] [startup][pid=388957] worker_submit_to_ready/worker_initialization_wait: start
+/bin/dash: 1: srun: not found
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+4fdf77b940.nv26.08 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:220: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[TRT-LLM] [I] [runtime][RANK 0] Refreshed the MPI local session
+[10/08/2026-21:36:19] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-21:36:19] [TRT-LLM] [I] [llmapi] Worker process 389562 CPU affinity set to [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] for optimal NUMA-aware scheduling (50/50 threads).
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_startup] [startup][pid=389562] executor_creation: start
+`torch_dtype` is deprecated! Use `dtype` instead!
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Resolved use_kv_cache_manager_v2='auto' to False for Qwen2ForCausalLM
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] ATTENTION RUNTIME FEATURES:  AttentionRuntimeFeatures(chunked_prefill=False, cache_reuse=True, has_speculative_draft_tokens=False, chunk_size=8192, chunked_prefill_buffer_batch_size=4)
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_startup] [startup][pid=389562] executor_creation/configuration_and_distributed_init: done in 0.032s
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_startup] [startup][pid=389562] executor_creation/model: start
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Validating KV Cache config against kv_cache_dtype="auto"
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] KV cache quantization set to "auto". Using checkpoint KV quantization.
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Use 1.17 GB for model weights.
+[10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Rank-striped checkpoint read-ahead activated: local_rank=0, local_size=1, workers=4, assigned_bytes=988097824, checkpoint_bytes=988097824.
+Mapping safetensors weights in parallel:   0%|          | 0/1 [00:00<?, ?it/s][10/08/2026-21:36:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /scratch/rowdy/<purdue-user>/models/qwen0.5b/model.safetensors
+Mapping safetensors weights in parallel: 100%|██████████| 1/1 [00:00<00:00,  4.02it/s]Mapping safetensors weights in parallel: 100%|██████████| 1/1 [00:00<00:00,  4.01it/s]
+Loading weights concurrently:   0%|          | 0/488 [00:00<?, ?it/s][10/08/2026-21:36:21] [TRT-LLM] [W] [_torch] [Linear.load_shard] Skipping device transfer from cpu to cuda on integrated GPU to conserve shared memory.
+Fatal Python error: Aborted
+
+Thread 0x00004004150af180 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 98 in sleep
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 603 in client_exec
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 276 in _manager_comm
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 328 in _manager_spawn
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Current thread 0x000040000d944a20 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/zmq/sugar/poll.py", line 106 in poll
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/ipc.py", line 181 in poll
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 956 in _wait_for_executor_workers_ready
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 931 in _start_executor_workers
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 215 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 550 in _create_ipc_executor
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 706 in create
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1993 in _build_model
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 482 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1827 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 2042 in __init__
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 706 in launch_server
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 1563 in _serve_llm
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 1607 in serve
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 907 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1353 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1970 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 270 in invoke
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1490 in main
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 295 in <lambda>
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 183 in run_with_terminal_reporting
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 294 in main
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1569 in __call__
+  File "/usr/local/bin/trtllm-serve", line 6 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._bindings.cydriver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._bindings.cyruntime_ptds, cuda.bindings._bindings.cyruntime, cuda.bindings.cyruntime, cuda.bindings.runtime, nvtx._lib.time, nvtx._lib.counters, nvtx._lib.lib, nvtx._lib.profiler, mpi4py.MPI, regex._regex, yaml._yaml, markupsafe._speedups, PIL._imaging, PIL._imagingft, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, _cffi_backend, psutil._psutil_linux, _cyutility, scipy._cyutility, scipy._lib._ccallback_c, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg._batched_linalg, charset_normalizer.md, charset_normalizer.cd, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._internal_matfuncs, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg.cython_lapack, scipy.linalg._decomp_update, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpacklib, scipy.sparse.linalg._propack, scipy.optimize._group_columns, scipy._lib.messagestream, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy._lib._uarray._uarray, scipy.special._ufuncs_cxx, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.spatial._ckdtree, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial.transform._rotation_cy, scipy.spatial.transform._rigid_transform_cy, scipy.optimize._direct, sklearn.__check_build._check_build, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.interpolate._fitpack, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._levy_stable.levyst, scipy.stats._stats_pythran, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, _ni_label, scipy.ndimage._ni_label, pyarrow.lib, pandas._libs._cyutility, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.properties, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pyarrow._compute, pandas._libs.ops, numexpr.interpreter, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, sklearn._cyutility, sklearn.utils._isfinite, sklearn.utils.sparsefuncs_fast, sklearn.utils.murmurhash, sklearn.utils._openmp_helpers, sklearn.metrics.cluster._expected_mutual_info_fast, sklearn.metrics._dist_metrics, sklearn.metrics._pairwise_distances_reduction._datasets_pair, sklearn.utils._cython_blas, sklearn.metrics._pairwise_distances_reduction._base, sklearn.metrics._pairwise_distances_reduction._middle_term_computer, sklearn.utils._heap, sklearn.utils._sorting, sklearn.metrics._pairwise_distances_reduction._argkmin, sklearn.metrics._pairwise_distances_reduction._argkmin_classmode, sklearn.utils._vector_sentinel, sklearn.metrics._pairwise_distances_reduction._radius_neighbors, sklearn.metrics._pairwise_distances_reduction._radius_neighbors_classmode, sklearn.metrics._pairwise_fast, sklearn.preprocessing._csr_polynomial_expansion, sklearn.preprocessing._target_encoder_fast, multidict._multidict, yarl._quoting_c, propcache._helpers_c, aiohttp._http_writer, aiohttp._http_parser, aiohttp._websocket.mask, aiohttp._websocket.reader_c, frozenlist._frozenlist, requests.packages.charset_normalizer.md, requests.packages.chardet.md, requests.packages.charset_normalizer.cd, requests.packages.chardet.cd, zmq.backend.cython._zmq, numba.core.typeconv._typeconv, numba._helperlib, numba._dynfunc, numba._dispatcher, numba.core.runtime._nrt_python, numba.np.ufunc._internal, numba.experimental.jitclass._box, numba.mviewbuf, cuda.tile._cext, cuda.bindings._internal.utils, cuda.bindings._internal.nvrtc, cuda.bindings.cynvrtc, cuda.bindings.nvrtc, tvm_ffi.core, cuda_utils, uvloop.loop, grpc._cython.cygrpc, google._upb._message, msgpack._cmsgpack, msgspec._core (total: 221)

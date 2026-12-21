@@ -1,0 +1,170 @@
+
+===== environment (t+0s) =====
+c003.rowdy.rcac.purdue.edu
+Thu Oct  8 09:18:56 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif
+torch 2.14.0a0+4fdf77b940.nv26.08 | cuda build 13.4 | transformers 5.5.4
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+tensorrt_llm 1.3.0rc29
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif trtllm-serve serve /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served_model_name qwen3.5-9b --host 127.0.0.1 --port 8000 --max_seq_len 16384 --kv_cache_free_gpu_memory_fraction 0.3 --no-telemetry --chat_template /scratch/rowdy/<purdue-user>/t23/qwen3.5_nothink.jinja
+
+===== launch (t+71s) =====
+  waiting t+60s: [10/08/2026-21:20:59] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+server exited early
+ready=0 startup_s=105.671355342
+
+===== SERVER FAILED - log tail (t+181s) =====
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_startup] [startup][pid=384458] executor_creation/profiling_kv_cache_allocation: start
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] GDN replay kernel requires speculative decoding; using non-replay path
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] GDN replay state update: DISABLED
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] [KVCacheManager] execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x3351f900>
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] max_gpu_total_bytes is provided. New quota is 21.216522216796875GiB
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] max_tokens 131072 is provided. Allowed quota from max_tokens is 57.13109066616744GiB. New quota is 21.216522216796875GiB
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] KV cache manager v2 device quota set to 21.216522216796875GiB
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] KV cache manager v2 auto host tier sizing: 1 co-located rank(s) on this node, available host memory 70.73GiB
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_torch] KV cache manager v2 host cache quota set to 21.22GiB
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_startup] [startup][pid=384458] executor_creation/profiling_kv_cache_allocation: failed in 0.003s
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_startup] [startup][pid=384458] executor_creation: failed, total=15.340s, unattributed=0.010s | configuration_and_distributed_init=0.288s, model=14.625s, sampler=0.414s, profiling_kv_cache_allocation=0.003s
+[10/08/2026-21:21:44] [TRT-LLM] [E] [executor] Failed to initialize executor on rank 0: The V2 Mamba GPU cache quota is too small for live recurrent states and attention pages: got 22781067264 bytes, need at least 53982920704 bytes.
+[10/08/2026-21:21:44] [TRT-LLM] [E] [executor] Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 401, in worker_main
+    worker: GenerationExecutorWorker = worker_cls(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 76, in __init__
+    self.setup_engine()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/base_worker.py", line 212, in setup_engine
+    self.engine = _create_py_executor()
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/base_worker.py", line 205, in _create_py_executor
+    _executor = create_executor(**args)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/py_executor_creator.py", line 1146, in create_py_executor
+    return _create_py_executor_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/py_executor_creator.py", line 981, in _create_py_executor_impl
+    kv_cache_creator.build_managers(resources, estimating_kv_cache)
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/_util.py", line 2560, in build_managers
+    kv_cache_manager = self._create_kv_cache_manager(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/_util.py", line 1751, in _create_kv_cache_manager
+    kv_cache_manager = _create_kv_cache_manager(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/_util.py", line 3285, in _create_kv_cache_manager
+    kv_cache_manager = kv_cache_manager_cls(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/kv_cache/mamba_cache_manager.py", line 3213, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/kv_cache/kv_cache_manager_v2.py", line 1509, in __init__
+    config = self._build_cache_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/kv_cache/mamba_cache_manager.py", line 3955, in _build_cache_config
+    raise ValueError(
+ValueError: The V2 Mamba GPU cache quota is too small for live recurrent states and attention pages: got 22781067264 bytes, need at least 53982920704 bytes.
+[10/08/2026-21:21:44] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_startup] [startup][pid=383802] worker_submit_to_ready/worker_initialization_wait: done in 37.217s
+[10/08/2026-21:21:44] [TRT-LLM] [E] [executor] Executor worker initialization error: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 401, in worker_main
+    worker: GenerationExecutorWorker = worker_cls(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/worker.py", line 76, in __init__
+    self.setup_engine()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/base_worker.py", line 212, in setup_engine
+    self.engine = _create_py_executor()
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/base_worker.py", line 205, in _create_py_executor
+    _executor = create_executor(**args)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/py_executor_creator.py", line 1146, in create_py_executor
+    return _create_py_executor_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/py_executor_creator.py", line 981, in _create_py_executor_impl
+    kv_cache_creator.build_managers(resources, estimating_kv_cache)
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/_util.py", line 2560, in build_managers
+    kv_cache_manager = self._create_kv_cache_manager(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/_util.py", line 1751, in _create_kv_cache_manager
+    kv_cache_manager = _create_kv_cache_manager(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/_util.py", line 3285, in _create_kv_cache_manager
+    kv_cache_manager = kv_cache_manager_cls(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/kv_cache/mamba_cache_manager.py", line 3213, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/kv_cache/kv_cache_manager_v2.py", line 1509, in __init__
+    config = self._build_cache_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/pyexecutor/kv_cache/mamba_cache_manager.py", line 3955, in _build_cache_config
+    raise ValueError(
+ValueError: The V2 Mamba GPU cache quota is too small for live recurrent states and attention pages: got 22781067264 bytes, need at least 53982920704 bytes.
+[10/08/2026-21:21:44] [TRT-LLM] [I] [llmapi] MpiSession.shutdown_abort: waiting up to 60s for workers to exit
+[10/08/2026-21:21:44] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: joining 1 worker(s) (wait=True)
+[10/08/2026-21:21:44] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: done
+[10/08/2026-21:21:44] [TRT-LLM] [I] [llmapi] MpiSession.shutdown_abort: workers exited cleanly
+[10/08/2026-21:21:44] [TRT-LLM] [E] [executor] Fatal engine error recorded: ValueError('The V2 Mamba GPU cache quota is too small for live recurrent states and attention pages: got 22781067264 bytes, need at least 53982920704 bytes.')
+[10/08/2026-21:21:44] [TRT-LLM] [I] [_startup] [startup][pid=383802] worker_submit_to_ready: failed, total=37.229s, unattributed=0.006s | worker_submit=0.005s, worker_initialization_wait=37.217s
+ValueError: The V2 Mamba GPU cache quota is too small for live recurrent states and attention pages: got 22781067264 bytes, need at least 53982920704 bytes.
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/usr/local/bin/trtllm-serve", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 294, in main
+    return run_with_terminal_reporting(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 183, in run_with_terminal_reporting
+    result = operation()
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 295, in <lambda>
+    lambda: super(TelemetryGroup, self).main(*args, **kwargs),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1490, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 270, in invoke
+    return super().invoke(ctx)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 1607, in serve
+    _serve_llm()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 1563, in _serve_llm
+    launch_server(
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 706, in launch_server
+    llm = PyTorchLLM(**llm_args)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 2042, in __init__
+    super().__init__(model, tokenizer, tokenizer_mode, skip_tokenizer_init,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1827, in __init__
+    super().__init__(model,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 482, in __init__
+    self._build_model()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1993, in _build_model
+    self._executor = self._executor_cls.create(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 706, in create
+    return GenerationExecutor._create_ipc_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 550, in _create_ipc_executor
+    return GenerationExecutorProxy(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 215, in __init__
+    self._start_executor_workers(worker_kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 937, in _start_executor_workers
+    self._fail_initialization(
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 847, in _fail_initialization
+    raise error from cause
+RuntimeError: Executor worker returned error

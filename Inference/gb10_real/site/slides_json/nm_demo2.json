@@ -1,0 +1,2040 @@
+[
+{
+"createSlide": {
+"objectId": "nm_demo2",
+"insertionIndex": 19,
+"slideLayoutReference": {
+"layoutId": "p19"
+}
+}
+},
+{
+"updatePageProperties": {
+"objectId": "nm_demo2",
+"pageProperties": {
+"pageBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+}
+},
+"fields": "pageBackgroundFill"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e01",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 700,
+"unit": "PT"
+},
+"height": {
+"magnitude": 18,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 19,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e01",
+"text": "NEHA / LIVE DEMO"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e01",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 16
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 11.25,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.7490196078431373,
+"green": 0.788235294117647,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e01",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e02",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 870,
+"unit": "PT"
+},
+"height": {
+"magnitude": 44,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 50,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e02",
+"text": "How to use the demo (no setup needed)"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e02",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 37
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 26,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e02",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e03",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 50,
+"unit": "PT"
+},
+"height": {
+"magnitude": 18,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 870,
+"translateY": 506,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e03",
+"text": "20"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e03",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 2
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 10.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.7803921568627451,
+"green": 0.796078431372549,
+"blue": 0.8745098039215686
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e03",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e04",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 40,
+"unit": "PT"
+},
+"height": {
+"magnitude": 40,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 112,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e04",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e04",
+"text": "1"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e04",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 1
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 18,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e04",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100,
+"alignment": "CENTER"
+},
+"fields": "spaceBelow,lineSpacing,alignment"
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e04",
+"shapeProperties": {
+"contentAlignment": "MIDDLE"
+},
+"fields": "contentAlignment"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e05",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 330,
+"unit": "PT"
+},
+"height": {
+"magnitude": 60,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 100,
+"translateY": 110,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e05",
+"text": "Open\npurdue-ai-ta-gb10.netlify.app in any browser."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 4
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e05",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 5,
+"endIndex": 50
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e05",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 2,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e06",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 40,
+"unit": "PT"
+},
+"height": {
+"magnitude": 40,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 176,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e06",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e06",
+"text": "2"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e06",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 1
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 18,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e06",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100,
+"alignment": "CENTER"
+},
+"fields": "spaceBelow,lineSpacing,alignment"
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e06",
+"shapeProperties": {
+"contentAlignment": "MIDDLE"
+},
+"fields": "contentAlignment"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e07",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 330,
+"unit": "PT"
+},
+"height": {
+"magnitude": 60,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 100,
+"translateY": 174,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e07",
+"text": "Pick a model\nUnder \u201cModel\u201d. To compare two, also pick one under \u201cRace against\u201d."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e07",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 12
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e07",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 13,
+"endIndex": 79
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e07",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 2,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e08",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 40,
+"unit": "PT"
+},
+"height": {
+"magnitude": 40,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 240,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e08",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e08",
+"text": "3"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e08",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 1
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 18,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e08",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100,
+"alignment": "CENTER"
+},
+"fields": "spaceBelow,lineSpacing,alignment"
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e08",
+"shapeProperties": {
+"contentAlignment": "MIDDLE"
+},
+"fields": "contentAlignment"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e09",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 330,
+"unit": "PT"
+},
+"height": {
+"magnitude": 60,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 100,
+"translateY": 238,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e09",
+"text": "Choose who is asking\n1 to 32 students at once, or \u201cTrickling in\u201d for a steady stream."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e09",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 20
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e09",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 21,
+"endIndex": 85
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e09",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 2,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e10",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 40,
+"unit": "PT"
+},
+"height": {
+"magnitude": 40,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 304,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e10",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e10",
+"text": "4"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e10",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 1
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 18,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e10",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100,
+"alignment": "CENTER"
+},
+"fields": "spaceBelow,lineSpacing,alignment"
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e10",
+"shapeProperties": {
+"contentAlignment": "MIDDLE"
+},
+"fields": "contentAlignment"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e11",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 330,
+"unit": "PT"
+},
+"height": {
+"magnitude": 60,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 100,
+"translateY": 302,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e11",
+"text": "Choose the questions\nEveryday, hard multi-step, \u201cjust give me the answer\u201d, or safety."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e11",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 20
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e11",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 21,
+"endIndex": 85
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e11",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 2,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e12",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 40,
+"unit": "PT"
+},
+"height": {
+"magnitude": 40,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 48,
+"translateY": 368,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e12",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.21176470588235294,
+"green": 0.7137254901960784,
+"blue": 0.8156862745098039
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e12",
+"text": "5"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e12",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 1
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 18,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.1607843137254902,
+"green": 0.18823529411764706,
+"blue": 0.2980392156862745
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e12",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100,
+"alignment": "CENTER"
+},
+"fields": "spaceBelow,lineSpacing,alignment"
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e12",
+"shapeProperties": {
+"contentAlignment": "MIDDLE"
+},
+"fields": "contentAlignment"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e13",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 330,
+"unit": "PT"
+},
+"height": {
+"magnitude": 60,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 100,
+"translateY": 366,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e13",
+"text": "Press Send\nWatch the timelines and the answers. Each run is added to the chart below."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e13",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 10
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e13",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 11,
+"endIndex": 85
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e13",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 2,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e14",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 440,
+"unit": "PT"
+},
+"height": {
+"magnitude": 24,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 470,
+"translateY": 108,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e14",
+"text": "How to read the results"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e14",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 23
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e14",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e15",
+"shapeType": "RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 16,
+"unit": "PT"
+},
+"height": {
+"magnitude": 16,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 472,
+"translateY": 142,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e15",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.788235294117647,
+"green": 0.592156862745098,
+"blue": 0.10196078431372549
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e16",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 420,
+"unit": "PT"
+},
+"height": {
+"magnitude": 24,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 496,
+"translateY": 138,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e16",
+"text": "Gold bar: the student is waiting for the first word"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e16",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 51
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e16",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e17",
+"shapeType": "RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 16,
+"unit": "PT"
+},
+"height": {
+"magnitude": 16,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 472,
+"translateY": 170,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e17",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.12156862745098039,
+"green": 0.6235294117647059,
+"blue": 0.7411764705882353
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e18",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 420,
+"unit": "PT"
+},
+"height": {
+"magnitude": 24,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 496,
+"translateY": 166,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e18",
+"text": "Blue bar: the answer is appearing"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e18",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 33
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e18",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e19",
+"shapeType": "TEXT_BOX",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 445,
+"unit": "PT"
+},
+"height": {
+"magnitude": 170,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 470,
+"translateY": 200,
+"unit": "PT"
+}
+}
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e19",
+"text": "First words, slowest 5%: how long the unluckiest students wait before anything appears. The key number for students.\nFull answer, slowest 5%: until the last word arrives.\nOutput speed: tokens per second for the whole group (a token is about \u00be of a word).\nRace: same questions, same moment, separate GPUs; a banner says who won and by how much."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 25
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 25,
+"endIndex": 116
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 117,
+"endIndex": 142
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 142,
+"endIndex": 170
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 171,
+"endIndex": 185
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 185,
+"endIndex": 254
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 255,
+"endIndex": 261
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 261,
+"endIndex": 343
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e19",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 7,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+},
+{
+"createShape": {
+"objectId": "nm_demo2_e20",
+"shapeType": "ROUND_RECTANGLE",
+"elementProperties": {
+"pageObjectId": "nm_demo2",
+"size": {
+"width": {
+"magnitude": 445,
+"unit": "PT"
+},
+"height": {
+"magnitude": 112,
+"unit": "PT"
+}
+},
+"transform": {
+"scaleX": 1,
+"scaleY": 1,
+"translateX": 470,
+"translateY": 382,
+"unit": "PT"
+}
+}
+}
+},
+{
+"updateShapeProperties": {
+"objectId": "nm_demo2_e20",
+"shapeProperties": {
+"shapeBackgroundFill": {
+"solidFill": {
+"color": {
+"rgbColor": {
+"red": 0.2,
+"green": 0.23137254901960785,
+"blue": 0.3607843137254902
+}
+}
+}
+},
+"outline": {
+"propertyState": "NOT_RENDERED"
+}
+},
+"fields": "shapeBackgroundFill,outline"
+}
+},
+{
+"insertText": {
+"objectId": "nm_demo2_e20",
+"text": "Live mode (optional)\nEvery run on the page really happened on the cluster and plays back at real speed. To send brand-new questions: connect to the Purdue VPN, open \u201cRun it live on the cluster yourself\u201d on the page, and paste the one-line command it gives you (needs a rowdy login)."
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e20",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 0,
+"endIndex": 20
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 15,
+"unit": "PT"
+},
+"bold": true,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 1.0,
+"green": 1.0,
+"blue": 1.0
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateTextStyle": {
+"objectId": "nm_demo2_e20",
+"textRange": {
+"type": "FIXED_RANGE",
+"startIndex": 21,
+"endIndex": 282
+},
+"style": {
+"fontFamily": "Verdana",
+"fontSize": {
+"magnitude": 12.5,
+"unit": "PT"
+},
+"bold": false,
+"foregroundColor": {
+"opaqueColor": {
+"rgbColor": {
+"red": 0.8352941176470589,
+"green": 0.8509803921568627,
+"blue": 0.9098039215686274
+}
+}
+}
+},
+"fields": "fontFamily,fontSize,bold,foregroundColor"
+}
+},
+{
+"updateParagraphStyle": {
+"objectId": "nm_demo2_e20",
+"textRange": {
+"type": "ALL"
+},
+"style": {
+"spaceBelow": {
+"magnitude": 4,
+"unit": "PT"
+},
+"lineSpacing": 100
+},
+"fields": "spaceBelow,lineSpacing"
+}
+}
+]

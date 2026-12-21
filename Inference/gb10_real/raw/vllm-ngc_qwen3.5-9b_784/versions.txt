@@ -1,0 +1,10 @@
+c004.rowdy.rcac.purdue.edu
+Sat Oct 10 09:21:28 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+torch 2.13.0a0+9186a08b2c.nv26.07 | cuda build 13.3 | transformers 5.6.1
+vllm 0.24.0+092c4842.dev
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm.sif vllm serve /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served-model-name qwen3.5-9b --host 127.0.0.1 --port 8000 --safetensors-load-strategy eager --max-model-len 16384 --default-chat-template-kwargs {"enable_thinking": false} --speculative-config {"method": "mtp", "model": "/scratch/rowdy/<purdue-user>/models/qwen3.5-9b", "num_speculative_tokens": 2} --gpu-memory-utilization 0.4

@@ -1,0 +1,20 @@
+
+===== environment (t+0s) =====
+c001.rowdy.rcac.purdue.edu
+Thu Oct  8 09:04:02 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm-gb10.sif
+torch 2.13.0+cu130 | cuda build 13.0 | transformers 5.17.0
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm-gb10.sif python3 /scratch/rowdy/<purdue-user>/t23/serve_hf2.py --model /scratch/rowdy/<purdue-user>/models/qwen0.5b --served-model-name qwen0.5b --port 8000
+
+===== launch (t+27s) =====
+server exited early
+ready=0 startup_s=30.172825343
+
+===== SERVER FAILED - log tail (t+57s) =====
+usage: serve_hf2.py [-h] --base-url BASE_URL --model MODEL --engine ENGINE
+                    --out OUT [--warm-reps WARM_REPS]
+serve_hf2.py: error: the following arguments are required: --base-url, --engine, --out

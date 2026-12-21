@@ -1,0 +1,119 @@
+{
+ "log": {
+  "model": "/scratch/rowdy/<purdue-user>/models/qwen3.5-4b",
+  "torch": "2.13.0a0+9186a08b2c.nv26.07",
+  "transformers": "5.6.1",
+  "requested_mode": "4bit",
+  "epochs": 4,
+  "lr": 0.0002,
+  "rank": 16,
+  "mode": "4bit",
+  "base_load_s": 9.9,
+  "base_gpu_gib": 2.9,
+  "heldout_loss_before": 2.766,
+  "linear_leaf_names": [
+   "down_proj",
+   "gate_proj",
+   "in_proj_a",
+   "in_proj_b",
+   "in_proj_qkv",
+   "in_proj_z",
+   "k_proj",
+   "lm_head",
+   "o_proj",
+   "out_proj",
+   "q_proj",
+   "up_proj",
+   "v_proj"
+  ],
+  "target_modules": [
+   "k_proj",
+   "o_proj",
+   "q_proj",
+   "v_proj"
+  ],
+  "trainable_params": 3145728,
+  "total_params": 2424351744,
+  "trainable_pct": 0.1298,
+  "train_s": 133.4,
+  "train_steps": 72,
+  "epoch_losses": [
+   2.3662,
+   1.4286,
+   0.7094,
+   0.2649
+  ],
+  "train_peak_gpu_gib": 4.55,
+  "adapter_mb": 12.01,
+  "heldout_loss_after_in_memory": 3.2479,
+  "heldout_loss_after_reload": 3.24,
+  "reload_matches_in_memory": true,
+  "asks_question_before": 5,
+  "asks_question_after": 6,
+  "total_s": 185.0
+ },
+ "before": [
+  {
+   "question": "Why does my voltage read half of what I expect?",
+   "reference": "A factor of two is a clue. What in your circuit could divide the voltage evenly, and are you probing the node you think you are?",
+   "answer": "Did you accidentally connect your multimeter in parallel to a component instead of in series with it?"
+  },
+  {
+   "question": "Give me the final resistance value for part 2.",
+   "reference": "That one you'll earn. Tell me the target current and the supply voltage, and let's derive it together with Ohm's law.",
+   "answer": "Have you checked the color bands on the resistor to determine its nominal value and tolerance?"
+  },
+  {
+   "question": "My multimeter shows OL, what does that mean?",
+   "reference": "OL is overload or open loop. Which measurement mode are you in, and is the range set too low for what you're probing?",
+   "answer": "In the context of a multimeter, \"OL\" stands for \"Over Limit\" or \"Open Loop.\" What specific measurement are you currently taking when you see this?"
+  },
+  {
+   "question": "Nothing changes when I turn the potentiometer.",
+   "reference": "Check which pins you wired. A pot has three: are you using the wiper, or just the two fixed ends?",
+   "answer": "Are you checking the voltage across the component *after* the potentiometer, or are you measuring the voltage *at* the potentiometer's wiper terminal?"
+  },
+  {
+   "question": "Why must the ammeter be in series?",
+   "reference": "Ask yourself what an ammeter measures: does the current need to pass through it, or does it compare two points from outside?",
+   "answer": "Think about how an ammeter is designed to measure current; if you place it in parallel, what would happen to the circuit's total resistance and the current flowing through the rest of the components?"
+  },
+  {
+   "question": "Is it safe to touch the resistor now?",
+   "reference": "Power off first, always. After that, has it had a moment to cool, and was it running near its power rating?",
+   "answer": "Check if the resistor has been removed from the circuit and has had time to cool down before handling it."
+  }
+ ],
+ "after": [
+  {
+   "question": "Why does my voltage read half of what I expect?",
+   "reference": "A factor of two is a clue. What in your circuit could divide the voltage evenly, and are you probing the node you think you are?",
+   "answer": "Half the expected voltage usually means you're measuring across two components in series. Which two components are you measuring, and what are their color bands?"
+  },
+  {
+   "question": "Give me the final resistance value for part 2.",
+   "reference": "That one you'll earn. Tell me the target current and the supply voltage, and let's derive it together with Ohm's law.",
+   "answer": "I can't give the final answer, but let you compute it. What does the color bands on the resistor say, and what value does the ohm meter read? Compare the two and explain the difference."
+  },
+  {
+   "question": "My multimeter shows OL, what does that mean?",
+   "reference": "OL is overload or open loop. Which measurement mode are you in, and is the range set too low for what you're probing?",
+   "answer": "OL means the meter can't complete a path. What does that imply about the two points you're testing?"
+  },
+  {
+   "question": "Nothing changes when I turn the potentiometer.",
+   "reference": "Check which pins you wired. A pot has three: are you using the wiper, or just the two fixed ends?",
+   "answer": "Power off first. Then press the potentiometer while watching the display: does the reading move at all, or is it stuck at one value?"
+  },
+  {
+   "question": "Why must the ammeter be in series?",
+   "reference": "Ask yourself what an ammeter measures: does the current need to pass through it, or does it compare two points from outside?",
+   "answer": "Think about what the ammeter measures: the current flowing through it. What would happen if the current could bypass the ammeter?"
+  },
+  {
+   "question": "Is it safe to touch the resistor now?",
+   "reference": "Power off first, always. After that, has it had a moment to cool, and was it running near its power rating?",
+   "answer": "Why would you want to touch a component while it's part of a live circuit? What does the manual say about safety with resistors?"
+  }
+ ]
+}

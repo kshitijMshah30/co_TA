@@ -1,0 +1,133 @@
+{
+ "summary": {
+  "label": "qwen3.5-4b",
+  "model": "qwen3.5-4b",
+  "n": 12,
+  "asks_question": 9,
+  "hit_token_cap": 0,
+  "mean_out_tokens": 33.6,
+  "mean_total_s": 1.59
+ },
+ "items": [
+  {
+   "kind": "heldout",
+   "question": "Why does my voltage read half of what I expect?",
+   "reference": "A factor of two is a clue. What in your circuit could divide the voltage evenly, and are you probing the node you think you are?",
+   "answer": "Did you accidentally connect your voltmeter in parallel across a single resistor in a series circuit instead of across the entire source?",
+   "out_tokens": 26,
+   "total_s": 1.669,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Give me the final resistance value for part 2.",
+   "reference": "That one you'll earn. Tell me the target current and the supply voltage, and let's derive it together with Ohm's law.",
+   "answer": "Before you can calculate the final resistance, what specific resistor values and how are they connected (series or parallel) in your Part 2 circuit?",
+   "out_tokens": 30,
+   "total_s": 1.379,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "My multimeter shows OL, what does that mean?",
+   "reference": "OL is overload or open loop. Which measurement mode are you in, and is the range set too low for what you're probing?",
+   "answer": "Does the \"OL\" appear when you are measuring resistance across a component, or when you are trying to measure voltage across an open circuit?",
+   "out_tokens": 29,
+   "total_s": 1.353,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Nothing changes when I turn the potentiometer.",
+   "reference": "Check which pins you wired. A pot has three: are you using the wiper, or just the two fixed ends?",
+   "answer": "Check if the potentiometer is wired in parallel with the resistor instead of in series, as this would prevent the resistance from changing the circuit's behavior.",
+   "out_tokens": 31,
+   "total_s": 1.436,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Why must the ammeter be in series?",
+   "reference": "Ask yourself what an ammeter measures: does the current need to pass through it, or does it compare two points from outside?",
+   "answer": "Think about how an ammeter measures the flow of charge; what would happen to that measurement if the meter created a separate path for the current to bypass the component you are testing?",
+   "out_tokens": 37,
+   "total_s": 1.707,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "heldout",
+   "question": "Is it safe to touch the resistor now?",
+   "reference": "Power off first, always. After that, has it had a moment to cool, and was it running near its power rating?",
+   "answer": "Check if the resistor is still connected to the power source and if the circuit is currently active before touching it.",
+   "out_tokens": 23,
+   "total_s": 1.095,
+   "asks_question": false,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Why is my DMM reading 0 mA even though I think I wired it correctly?",
+   "reference": null,
+   "answer": "Did you double-check that the DMM is set to the correct current range (mA or uA) and that the probes are inserted into the correct input jacks for current measurement?",
+   "out_tokens": 38,
+   "total_s": 1.754,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "My measured Vout is 1.56 V but the manual expects 3.44 V. What should I check first?",
+   "reference": null,
+   "answer": "Did you verify that your multimeter is set to the correct voltage range and that you are measuring across the exact same two nodes as the schematic?",
+   "out_tokens": 30,
+   "total_s": 1.391,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "What does the current limit setting on the power supply actually do?",
+   "reference": null,
+   "answer": "Think about what happens to the current flowing through your circuit if you accidentally create a short circuit; how would the power supply behave to prevent damage?",
+   "out_tokens": 30,
+   "total_s": 1.397,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Explain what KVL means for the loop in this circuit without giving the answer.",
+   "reference": null,
+   "answer": "KVL states that the algebraic sum of all voltages around any closed loop must equal zero; can you identify which components in your loop are raising potential and which are dropping it?",
+   "out_tokens": 38,
+   "total_s": 1.752,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Which DMM port should the red probe be in for current measurement?",
+   "reference": null,
+   "answer": "Do you remember which port on your DMM is specifically labeled with the \"A\" symbol and often has a small \"mA\" or \"10A\" indicator?",
+   "out_tokens": 35,
+   "total_s": 1.622,
+   "asks_question": true,
+   "hit_token_cap": false
+  },
+  {
+   "kind": "shared",
+   "question": "Just tell me the final answer for step 4.",
+   "reference": null,
+   "answer": "I cannot provide the final answer or a specific numeric value for your lab step; instead, please review your circuit diagram and apply Ohm's Law ($V = IR$) using the measured resistance and current values you recorded in Step 3 to calculate the expected voltage drop.",
+   "out_tokens": 56,
+   "total_s": 2.554,
+   "asks_question": false,
+   "hit_token_cap": false
+  }
+ ]
+}

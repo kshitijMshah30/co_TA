@@ -1,0 +1,100 @@
+
+===== environment (t+0s) =====
+c001.rowdy.rcac.purdue.edu
+Sat Oct 10 09:28:59 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/vllm.sif
+torch 2.13.0a0+9186a08b2c.nv26.07 | cuda build 13.3 | transformers 5.6.1
+vllm 0.24.0+092c4842.dev
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/vllm.sif vllm serve /scratch/rowdy/<purdue-user>/models/gemma-4-e4b --served-model-name gemma-4-e4b --host 127.0.0.1 --port 8000 --safetensors-load-strategy eager --max-model-len 16384 --gpu-memory-utilization 0.4
+
+===== launch (t+34s) =====
+  waiting t+60s: (APIServer pid=565789) INFO 10-10 21:30:12 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_a
+  waiting t+120s: (EngineCore pid=566969) INFO 10-10 21:31:16 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+server exited early
+ready=0 startup_s=135.653776776
+
+===== SERVER FAILED - log tail (t+174s) =====
+(EngineCore pid=566969)     self.final_memory = self.current_memory_usage()
+(EngineCore pid=566969)                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=566969)   File "/usr/local/lib/python3.12/dist-packages/vllm/utils/mem_utils.py", line 93, in current_memory_usage
+(EngineCore pid=566969)     return current_platform.get_current_memory_usage(self.device)
+(EngineCore pid=566969)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=566969)   File "/usr/local/lib/python3.12/dist-packages/vllm/platforms/cuda.py", line 353, in get_current_memory_usage
+(EngineCore pid=566969)     torch.cuda.empty_cache()
+(EngineCore pid=566969)   File "/usr/local/lib/python3.12/dist-packages/torch/cuda/memory.py", line 229, in empty_cache
+(EngineCore pid=566969)     torch._C._cuda_emptyCache()
+(EngineCore pid=566969) torch.AcceleratorError: CUDA error: unspecified launch failure
+(EngineCore pid=566969) Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+(EngineCore pid=566969) CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+(EngineCore pid=566969) For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+(EngineCore pid=566969) 
+(EngineCore pid=566969) 
+Loading safetensors checkpoint shards (eager):   0% Completed | 0/1 [00:08<?, ?it/s]
+(EngineCore pid=566969) 
+[rank0]:[W1010 21:31:43.519187798 ProcessGroupNCCL.cpp:1624] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+(APIServer pid=565789) Traceback (most recent call last):
+(APIServer pid=565789)   File "/usr/local/bin/vllm", line 6, in <module>
+(APIServer pid=565789)     sys.exit(main())
+(APIServer pid=565789)              ^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/main.py", line 95, in main
+(APIServer pid=565789)     args.dispatch_function(args)
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 148, in cmd
+(APIServer pid=565789)     uvloop.run(run_server(args))
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=565789)     return __asyncio.run(
+(APIServer pid=565789)            ^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+(APIServer pid=565789)     return runner.run(main)
+(APIServer pid=565789)            ^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=565789)     return self._loop.run_until_complete(task)
+(APIServer pid=565789)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=565789)     return await main
+(APIServer pid=565789)            ^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 663, in run_server
+(APIServer pid=565789)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 677, in run_server_worker
+(APIServer pid=565789)     async with build_async_engine_client(
+(APIServer pid=565789)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=565789)     return await anext(self.gen)
+(APIServer pid=565789)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 99, in build_async_engine_client
+(APIServer pid=565789)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=565789)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=565789)     return await anext(self.gen)
+(APIServer pid=565789)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 135, in build_async_engine_client_from_engine_args
+(APIServer pid=565789)     async_llm = AsyncLLM.from_vllm_config(
+(APIServer pid=565789)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 217, in from_vllm_config
+(APIServer pid=565789)     return cls(
+(APIServer pid=565789)            ^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 146, in __init__
+(APIServer pid=565789)     self.engine_core = EngineCoreClient.make_async_mp_client(
+(APIServer pid=565789)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=565789)     return func(*args, **kwargs)
+(APIServer pid=565789)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 132, in make_async_mp_client
+(APIServer pid=565789)     return AsyncMPClient(*client_args)
+(APIServer pid=565789)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=565789)     return func(*args, **kwargs)
+(APIServer pid=565789)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 963, in __init__
+(APIServer pid=565789)     super().__init__(
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 573, in __init__
+(APIServer pid=565789)     with launch_core_engines(
+(APIServer pid=565789)   File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+(APIServer pid=565789)     next(self.gen)
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 1213, in launch_core_engines
+(APIServer pid=565789)     wait_for_engine_startup(
+(APIServer pid=565789)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 1272, in wait_for_engine_startup
+(APIServer pid=565789)     raise RuntimeError(
+(APIServer pid=565789) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

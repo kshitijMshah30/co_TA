@@ -1,0 +1,53 @@
+
+===== launch vLLM on c002 c003 c004 (t+0s) =====
+  t+60s: 0/3 backends up
+  t+120s: 0/3 backends up
+backends up: 3/3 after 161s
+
+===== start load balancer (t+161s) =====
+[lb] listening on 0.0.0.0:9000 -> c002:8000, c003:8000, c004:8000
+[lb] c002:8000 is now healthy
+[lb] c003:8000 is now healthy
+[lb] c004:8000 is now healthy
+{"object":"list","data":[{"id":"qwen3.5-9b-w4a16","object":"model","created":1791561553,"owned_by":"vllm","root":"/scratch/rowdy/<purdue-user>/models/qwen3.5-9b-w4a16","parent":null,"max_model_len":16384,"
+
+{"id":"chatcmpl-a8532af681abfb44","object":"chat.completion","created":1791561553,"model":"qwen3.5-9b-w4a16","choices":[{"index":0,"message":{"role":"assistant","content":"A DMM (Digital Multimeter) measures electrical quantities such as voltage, current, and resistance.","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"stop","s
+
+
+===== closed loop ctx2k conc 4 8 16 32: single backend, then 3 backends behind the balancer (t+171s) =====
+[single] closed ctx2k conc=4 n=48
+[single] closed ctx2k conc=8 n=48
+[single] closed ctx2k conc=16 n=48
+[single] closed ctx2k conc=32 n=48
+run 17411b8e complete, ~192 queries -> /scratch/rowdy/<purdue-user>/t23/results/lb3_qwen3.5-9b-w4a16_727/results_single.csv
+[lb3] closed ctx2k conc=4 n=48
+[lb3] closed ctx2k conc=8 n=48
+[lb3] closed ctx2k conc=16 n=48
+[lb3] closed ctx2k conc=32 n=48
+run 7ec090c8 complete, ~192 queries -> /scratch/rowdy/<purdue-user>/t23/results/lb3_qwen3.5-9b-w4a16_727/results_lb3.csv
+
+===== open loop ctx4k rates 0.5 1 2 4: single backend, then balancer (t+561s) =====
+[single] open ctx4k rate=0.5/s for 45.0s
+[single] open ctx4k rate=1.0/s for 45.0s
+[single] open ctx4k rate=2.0/s for 45.0s
+[single] open ctx4k rate=4.0/s for 45.0s
+run 54d7c1de complete, ~rate-driven queries -> /scratch/rowdy/<purdue-user>/t23/results/lb3_qwen3.5-9b-w4a16_727/results_single.csv
+[lb3] open ctx4k rate=0.5/s for 45.0s
+[lb3] open ctx4k rate=1.0/s for 45.0s
+[lb3] open ctx4k rate=2.0/s for 45.0s
+[lb3] open ctx4k rate=4.0/s for 45.0s
+run e284f5a3 complete, ~rate-driven queries -> /scratch/rowdy/<purdue-user>/t23/results/lb3_qwen3.5-9b-w4a16_727/results_lb3.csv
+
+===== balancer distribution (t+1347s) =====
+[lb] listening on 0.0.0.0:9000 -> c002:8000, c003:8000, c004:8000
+[lb] c002:8000 is now healthy
+[lb] c003:8000 is now healthy
+[lb] c004:8000 is now healthy
+[lb] 1791562726 c002:8000 open=32 total=174 | c003:8000 open=37 total=174 | c004:8000 open=12 total=173
+  520 /scratch/rowdy/<purdue-user>/t23/results/lb3_qwen3.5-9b-w4a16_727/results_lb3.csv
+  498 /scratch/rowdy/<purdue-user>/t23/results/lb3_qwen3.5-9b-w4a16_727/results_single.csv
+ 1018 total
+results_lb3.csv error rows: 0
+results_single.csv error rows: 0
+
+===== holding endpoint on c002:9000 for up to 600s (t+1347s) =====

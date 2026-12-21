@@ -1,0 +1,54 @@
+
+===== environment (t+0s) =====
+c002.rowdy.rcac.purdue.edu
+Thu Oct  8 09:40:55 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif
+torch 2.14.0a0+4fdf77b940.nv26.08 | cuda build 13.4 | transformers 5.5.4
+[TensorRT-LLM] TensorRT LLM version: 1.3.0rc29
+tensorrt_llm 1.3.0rc29
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/trtllm_1.3.0rc29.sif trtllm-serve serve /scratch/rowdy/<purdue-user>/models/qwen3.5-9b --served_model_name qwen3.5-9b --host 127.0.0.1 --port 8000 --max_seq_len 16384 --kv_cache_free_gpu_memory_fraction 0.45 --no-telemetry --chat_template /scratch/rowdy/<purdue-user>/t23/qwen3.5_nothink.jinja --max_batch_size 16
+
+===== launch (t+70s) =====
+  waiting t+60s: [10/08/2026-21:43:00] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+  waiting t+120s: [10/08/2026-21:43:48] [TRT-LLM] [I] [_torch] PDL enabled
+ready=1 startup_s=175.924977717
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=True
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_torch] moe_a2a completion-flag budget: in_warmup=False
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_torch] global_steady_clock_offset already set (0:00:00); skipping recalibration for rank 0
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_startup] [startup][pid=400419] executor_creation/final_executor_creation: done in 14.364s
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_torch] Setting PyTorch memory fraction to 0.32565470381196093 (40.3043212890625 GiB)
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_torch] LLM Args:
+model='/scratch/rowdy/<purdue-user>/models/qwen3.5-9b' tokenizer=None tokenizer_mode='auto' custom_tokenizer=None post_processor_hook=None skip_tokenizer_init=False trust_remote_code=False tensor_parallel_size=1 dtype='auto' 
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_startup] [startup][pid=400419] executor_creation/executor_start_worker: start
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_startup] [startup][pid=400419] executor_creation/executor_start_worker: done in 0.001s
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_startup] [startup][pid=400419] executor_creation: done, total=82.646s, unattributed=0.010s | configuration_and_distributed_init=0.426s, model=14.850s, sampler=0.358s, profiling_kv_ca
+[10/08/2026-21:44:54] [TRT-LLM] [I] [executor] RPCServer is bound to ipc:///tmp/rpc_test_5d1aafde-aee5-4d0f-a802-5bf9f88b582a
+[10/08/2026-21:44:54] [TRT-LLM] [I] [executor] RPC Server started and listening on ipc:///tmp/rpc_test_5d1aafde-aee5-4d0f-a802-5bf9f88b582a
+[10/08/2026-21:44:54] [TRT-LLM] [I] [executor] RPC Server has started.
+[10/08/2026-21:44:54] [TRT-LLM] [I] [executor] get signal from executor worker
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_startup] [startup][pid=399747] worker_submit_to_ready/worker_initialization_wait: done in 106.041s
+[10/08/2026-21:44:54] [TRT-LLM] [I] [_startup] [startup][pid=399747] worker_submit_to_ready: done, total=106.046s, unattributed=0.000s | worker_submit=0.005s, worker_initialization_wait=106.041s
+[10/08/2026-21:44:54] [TRT-LLM] [I] [executor] [startup][pid=399747] executor_proxy/workers_ready: elapsed=106.226s
+[10/08/2026-21:44:57] [TRT-LLM] [W] [serve] Resource governor is disabled: the executor backend does not provide a resource_governor_queue (e.g. RPC orchestrator mode or explicit opt-out). Endpoints under /_resource_gove
+[10/08/2026-21:44:57] [TRT-LLM] [I] [_startup] [startup][pid=399747] http_server_start: start
+[10/08/2026-21:44:57] [TRT-LLM] [I] [_startup] [startup][pid=399747] http_server_start: done, total=0.101s, unattributed=0.101s | 
+
+===== smoke request (t+246s) =====
+{"id":"chatcmpl-345d4b2cb6e348cea81aa76f187a0b06","object":"chat.completion","created":1791510303,"model":"qwen3.5-9b","choices":[{"index":0,"message":{"role":"assistant","content":"A DMM (Digital Multimeter) measures electrical properties such as voltage, current, and resistance.","reasoning_content":"","reasoning":null,"tool_calls":[]},"logprobs":null,"finish_reason":"stop","stop_reason":null,"mm_embedding_handle":null,"disaggregated_params":null,"avg_decoded_tokens_per_iter":1.0}],"usage":{"prompt_tokens":23,"total_tokens":44,"completion_tokens":21,"prompt_tokens_details":{"cached_tokens":0}},"prompt_token_ids":null,"prompt_token_ids_b64":null}
+
+
+===== profiles (startup vs warm; short / code / long) (t+248s) =====
+[trtllm] short first: ttft 0.70s total 5.33s | warm: ttft 0.101s total 4.74s in=35 out=64 13.6 tok/s gpu 89.1% mem 47650.0 MiB
+[trtllm] code  first: ttft 0.11s total 18.87s | warm: ttft 0.103s total 18.89s in=54 out=256 13.6 tok/s gpu 95.9% mem 47652.0 MiB
+[trtllm] long  first: ttft 1.53s total 11.00s | warm: ttft 1.536s total 11.01s in=6889 out=128 13.4 tok/s gpu 94.7% mem 48356.0 MiB
+
+===== image request (multimodal path) (t+392s) =====
+[trtllm] image: first ttft 1.88s total 5.28s | warm ttft 0.16s total 3.57s | in=237 out=48
+[trtllm] image conc=4 n=12: ttft p50 0.38s max 0.95s | total p50 3.54s max 4.11s
+[trtllm] answer: 'Based on the image provided, here are the colors of each quadrant:\n\n- **Top-left**: Red  \n- **Top-right**: Green  \n- **Bottom-left**: Blue  \n- **Bottom-right**: Yellow  \n\nThis arrangement is commonly associated'  colours named: ['red', 'green', 'blue', 'yellow']
+
+===== end (t+424s) =====

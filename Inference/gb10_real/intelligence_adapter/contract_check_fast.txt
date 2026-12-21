@@ -1,0 +1,17 @@
+PASS GET /health returns 200 | 200
+PASS GET /v1/models lists the model | ['qwen3.5-4b', 'tutor']
+PASS chat completion returns content, finish_reason and usage | 200
+PASS response carries x-backend header | {'x-backend': 'c002'}
+PASS max_tokens is a hard cap (finish_reason length) | (5, 'length')
+PASS stop sequence ends the reply before the stop text | 'one two '
+PASS temperature 0 is repeatable | 'Hello there, friend. How are you?'
+PASS stream is text/event-stream of chat.completion.chunk ending with [DONE] | data: [DONE]
+PASS stream: text arrives in choices[0].delta.content
+PASS stream_options.include_usage adds a final usage chunk
+PASS response_format json_schema constrains the reply | {'colour': 'red', 'ok': True}
+PASS unknown model name returns 404 | 404
+PASS prompt over the 16,384-token limit returns 400 (not truncated) | 400
+PASS per-request thinking can be switched on | 200
+PASS image input is accepted | (200, ' red')
+
+15 of 15 contract checks passed for qwen3.5-4b at http://127.0.0.1:9000

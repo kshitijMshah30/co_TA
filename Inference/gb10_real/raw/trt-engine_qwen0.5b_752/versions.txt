@@ -1,0 +1,12 @@
+c000.rowdy.rcac.purdue.edu
+Fri Oct  9 10:16:43 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/trtllm_1.2.1.sif
+torch 2.10.0a0+b4e4ee81d3.nv25.12 | cuda build 13.1 | transformers 4.57.3
+[TensorRT-LLM] TensorRT LLM version: 1.2.1
+tensorrt_llm 1.2.1
+tensorrt 10.14.1.48
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/trtllm_1.2.1.sif mpirun -n 1 --oversubscribe --allow-run-as-root trtllm-llmapi-launch trtllm-serve serve /scratch/rowdy/<purdue-user>/t23/trt_engines/qwen0.5b/engine_v121b --tokenizer /scratch/rowdy/<purdue-user>/models/qwen0.5b --host 127.0.0.1 --port 8000 --backend trt --max_batch_size 8 --max_num_tokens 16384 --kv_cache_free_gpu_memory_fraction 0.1

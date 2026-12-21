@@ -1,0 +1,107 @@
+<section id="models">
+  <div class="shead"><span class="num">01</span><h2>Which model should tutor?</h2>
+    <p>Every configuration on the same tests and speed checks. Correctness: 120 generated lab calculations (72 single-step, 48 multi-step), right or wrong within 2%. Behaviour: 60 cases checking hints, refusals, safety and citations. Colour is the number format the weights are stored in; diamonds are mixture-of-experts models.</p></div>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="Which configurations" id="grpSeg" style="width:auto"></div>
+    <label for="xAxis" style="margin:0">Speed axis</label><select id="xAxis"><option value="cap">Max students at your target</option><option value="decode">Decode speed, one student (tok/s)</option><option value="mem">Weights in memory (GiB)</option><option value="ttft">First words on a 6.9K prompt (s)</option></select>
+  </div>
+  <div class="statrow" id="modelStats"></div>
+  <div class="two">
+    <div class="chart"><h3>Correctness against speed</h3><p class="sub" id="scatterSub"></p><svg id="scatter"></svg><div class="legend" id="precLegend"></div></div>
+    <div class="chart"><h3>Where the misses land</h3><p class="sub">Share of each topic answered correctly. Rows: the 12 best-scoring configurations. Columns: the 24 question topics.</p><div style="overflow-x:auto"><svg id="heat"></svg></div></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:16px"><span class="note" id="boardCount"></span><span class="row"><button class="ghost sm" id="dlModels">Download table (CSV)</button><button class="ghost sm" id="dlAll">Download all data (JSON)</button></span></div>
+  <div style="margin-top:8px" class="tw"><table id="board"></table></div>
+  <p class="note" id="boardNote"></p>
+</section>
+
+<section id="quant">
+  <div class="shead"><span class="num">02</span><h2>Quantization: fewer bits, same tutor?</h2>
+    <p>The same model stored in different number formats, each served and tested the same way. Fewer bits per weight means fewer bytes to read for every word the model writes, and on the GB10 that is what sets the speed.</p></div>
+  <div class="filters"><label for="ladder" style="margin:0">Model</label><select id="ladder"></select><span class="note" id="ladderNote"></span></div>
+  <div class="quad" id="quadCharts"></div>
+  <h3 style="margin:22px 0 10px">The formats, in one line each</h3>
+  <div class="fmtgrid" id="fmtCards"></div>
+  <div class="panel" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between"><h3>Memory for the weights alone</h3><span class="note">Parameters × bits per weight (scales included)</span></div>
+    <div class="row" style="margin-top:8px"><label for="qParams" style="margin:0">Parameters</label><input type="range" id="qParams" min="0.5" max="120" step="0.5" value="9" style="max-width:320px"><b id="qParamsLbl" class="mono">9 B</b></div>
+    <svg id="qBits" style="margin-top:6px"></svg>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="shead"><span class="num">03</span><h2>Speculative decoding: guess ahead, check in one pass</h2>
+    <p>A cheap drafter guesses the next few words; the big model checks all of them in a single step and keeps the ones it agrees with. Three drafters measured: the model's own multi-token-prediction head (MTP), EAGLE-3, and n-gram lookup that copies from the prompt. Same questions, one at a time, temperature 0.</p></div>
+  <div class="tw"><table id="specTable"></table></div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Speed-up versus students at once</h3><p class="sub">Output tokens/s relative to no speculation. Above the line: speculation helps.</p><svg id="specLoad"></svg><div class="legend" id="specLoadLg"></div></div>
+    <div class="chart"><h3>Why it stops helping: the theory</h3><p class="sub">With acceptance rate α and k guesses, each big-model step keeps (1−α<sup>k+1</sup>)/(1−α) tokens on average. Drag to explore; dots are our measurements.</p>
+      <div class="sl3">
+        <label>Acceptance α <b id="aLbl" class="mono"></b><input type="range" id="alpha" min="0.3" max="0.95" step="0.01" value="0.7"></label>
+        <label>Guesses k <b id="kLbl" class="mono"></b><input type="range" id="kk" min="1" max="8" step="1" value="3"></label>
+        <label>Draft cost per guess <b id="cLbl" class="mono"></b><input type="range" id="cc" min="0" max="0.3" step="0.01" value="0.05"></label>
+      </div>
+      <svg id="specTheory"></svg><p class="note" id="specTheoryNote"></p></div>
+  </div>
+</section>
+
+<section id="reason">
+  <div class="shead"><span class="num">04</span><h2>Thinking harder: worth the wait?</h2>
+    <p>Reasoning models can “think” before answering. More thinking can fix multi-step mistakes but costs tokens, and every token is time a student waits. Lines join the same model at different thinking levels.</p></div>
+  <div class="two">
+    <div class="chart"><h3>Accuracy against tokens spent per answer</h3><p class="sub" id="reasonSub"></p><svg id="reasonChart"></svg><div class="legend" id="reasonLg"></div></div>
+    <div class="chart"><h3>The trade in numbers</h3><div class="tw" style="border:0"><table id="reasonTable"></table></div></div>
+  </div>
+</section>
+
+<section id="capacity">
+  <div class="shead"><span class="num">05</span><h2>Capacity planner: how many GPUs for a class?</h2>
+    <p>Each model was ramped from 1 to 64 students asking at once with mixed lab-manual sizes. Set the wait you will accept and your class size; the planner reads the measured curves. Adding GPUs behind the load balancer scaled close to linearly in our 3- and 4-GPU tests.</p></div>
+  <div class="panel planner">
+    <label>Slowest 5% wait for first words <b id="sloTLbl" class="mono"></b><input type="range" id="sloT" min="0.5" max="20" step="0.5" value="3"></label>
+    <label>Slowest 5% full answer <b id="sloALbl" class="mono"></b><input type="range" id="sloA" min="4" max="90" step="1" value="20"></label>
+    <label>Students asking at the same moment <b id="classLbl" class="mono"></b><input type="range" id="classN" min="8" max="400" step="8" value="64"></label>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Wait for first words as students pile on</h3><p class="sub">Slowest 5%. The dashed line is your target.</p><svg id="capCurves"></svg><div class="legend" id="capCurvesLg"></div></div>
+    <div class="chart"><h3>What your class needs</h3><div class="tw" style="border:0;max-height:420px"><table id="planTable"></table></div></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3>Measured scaling: more GPUs behind the balancer</h3><p class="sub">Slowest 5% wait for first words, Qwen3.5-4B.</p><svg id="capChart"></svg><div class="legend" id="capLegend"></div></div>
+    <div class="chart"><h3>Questions arriving over time</h3><p class="sub">Slowest 5% full answer as new questions keep arriving.</p><svg id="openChart"></svg><div class="legend" id="openLegend"></div></div>
+  </div>
+</section>
+
+<section id="kv">
+  <div class="shead"><span class="num">06</span><h2>Memory: where the students' conversations live</h2>
+    <p>Every word a student sends is kept as keys and values (the KV cache) so the model need not re-read it. Its size depends on the architecture: how many layers use full attention, how many key/value heads they share (GQA), sliding windows, and layers with no cache at all (linear attention, Mamba, convolution). Calculated from each model's real configuration.</p></div>
+  <div class="panel kvpanel">
+    <label>Model <select id="kvModel"></select></label>
+    <label>Conversation length <b id="kvCtxLbl" class="mono"></b><input type="range" id="kvCtx" min="10" max="17" step="0.5" value="13"></label>
+    <label>KV cache format <select id="kvDtype"><option value="2">bf16 (2 bytes)</option><option value="1">FP8 (1 byte)</option></select></label>
+    <label>Memory share for the server <b id="kvShareLbl" class="mono"></b><input type="range" id="kvShare" min="0.3" max="0.9" step="0.05" value="0.4"></label>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="chart"><h3 id="kvTitle">Memory budget</h3><p class="sub" id="kvSub"></p><svg id="kvBar"></svg><div class="kvout" id="kvOut"></div></div>
+    <div class="chart"><h3>KV cache per student per 1,000 words of context</h3><p class="sub">Same format for all. Shorter is better: more students fit.</p><svg id="kvAll"></svg></div>
+  </div>
+</section>
+
+<section id="roofline">
+  <div class="shead"><span class="num">07</span><h2>The speed limit is memory bandwidth</h2>
+    <p>To write one word for one student, the GPU reads every weight it uses once. The GB10 moves about 273 GB/s, so a model's best possible single-student speed is 273 GB/s divided by the bytes it reads per word. Mixture-of-experts models read only their active experts, which is why a 120B model can be quick.</p></div>
+  <div class="two">
+    <div class="chart"><h3>Measured speed against the bandwidth limit</h3><p class="sub">Curve: 273 GB/s ÷ bytes read per token. Points: measured, one student.</p><svg id="roofChart"></svg><div class="legend" id="roofLg"></div></div>
+    <div class="chart"><h3>How close each gets</h3><div class="tw" style="border:0;max-height:420px"><table id="roofTable"></table></div><p class="note">Mixture-of-experts bytes are estimated from the active-parameter share, so their percentages are approximate.</p></div>
+  </div>
+</section>
+
+<section id="longctx">
+  <div class="shead"><span class="num">08</span><h2>Long lab manuals: reading time grows with length</h2>
+    <p>Before writing anything, the model must read (prefill) the whole prompt. Cold reads only: a random tag at the start defeats the prefix cache, so this is the worst case for a brand-new lab manual.</p></div>
+  <div class="filters"><span class="note">Show:</span><div id="lcChips" class="chips"></div></div>
+  <div class="two">
+    <div class="chart"><h3>Time to first word against prompt length</h3><p class="sub">One student, cold cache.</p><svg id="lcTTFT"></svg><div class="legend" id="lcTTFTLg"></div></div>
+    <div class="chart"><h3>Reading speed (prefill tokens per second)</h3><p class="sub">Higher is better; long prompts slow it as attention grows.</p><svg id="lcPrefill"></svg><div class="legend" id="lcPrefillLg"></div></div>
+  </div>
+</section>

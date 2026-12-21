@@ -1,0 +1,80 @@
+
+===== environment (t+0s) =====
+c002.rowdy.rcac.purdue.edu
+Thu Oct  8 09:39:09 PM EDT 2026
+Linux 7.0.11 aarch64
+NVIDIA GB10, 595.58.03
+CUDA Version: 13.2
+apptainer version 1.4.5-3.el9
+container: /scratch/rowdy/<purdue-user>/containers/tritonserver_25_08-trtllm-python-py3.sif
+torch 2.8.0a0+5228986c39.nv25.05 | cuda build 12.9 | transformers 4.51.3
+[TensorRT-LLM] TensorRT-LLM version: 0.21.0
+tensorrt_llm 0.21.0
+tensorrt 10.11.0.33
+launch: apptainer exec --nv -B /scratch/rowdy/<purdue-user> /scratch/rowdy/<purdue-user>/containers/tritonserver_25_08-trtllm-python-py3.sif trtllm-serve serve /scratch/rowdy/<purdue-user>/t23/trt_engines/qwen0.5b/engine --tokenizer /scratch/rowdy/<purdue-user>/models/qwen0.5b --host 127.0.0.1 --port 8000
+
+===== launch (t+51s) =====
+server exited early
+ready=0 startup_s=45.265093200
+
+===== SERVER FAILED - log tail (t+102s) =====
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set paged_kv_cache to True.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set remove_input_padding to True.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set norm_quant_fusion to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set reduce_fusion to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set user_buffer to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set tokens_per_block to 32.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set use_paged_context_fmha to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set use_fp8_context_fmha to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set fuse_fp4_quant to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set multiple_profiles to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set paged_state to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set streamingllm to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set manage_weights to False.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set use_fused_mlp to True.
+[10/08/2026-21:40:40] [TRT-LLM] [I] Set pp_reduce_scatter to False.
+[10/08/2026-21:40:40] [TRT-LLM] [E] Failed to parse the arguments for the LLM constructor: 1 validation error for TrtLlmArgs
+  Value error, max_batch_size [2048] is greater than build_config.max_batch_size [8] in build_config [type=value_error, input_value={'model': '/scratch/rowdy...reasoning_parser': None}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.10/v/value_error
+Traceback (most recent call last):
+  File "/usr/local/bin/trtllm-serve", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1442, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1363, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1830, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1226, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 794, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 301, in serve
+    launch_server(host, port, llm_args, metadata_server_cfg, server_role)
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 144, in launch_server
+    llm = LLM(**llm_args)
+          ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 911, in __init__
+    super().__init__(model, tokenizer, tokenizer_mode, skip_tokenizer_init,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 827, in __init__
+    super().__init__(model, tokenizer, tokenizer_mode, skip_tokenizer_init,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 158, in __init__
+    raise e
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 143, in __init__
+    self.args = llm_args_cls.from_kwargs(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm_args.py", line 1018, in from_kwargs
+    ret = cls(**kwargs)
+          ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pydantic/main.py", line 214, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for TrtLlmArgs
+  Value error, max_batch_size [2048] is greater than build_config.max_batch_size [8] in build_config [type=value_error, input_value={'model': '/scratch/rowdy...reasoning_parser': None}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.10/v/value_error
