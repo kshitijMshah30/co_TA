@@ -1,0 +1,64 @@
+{"id": "off-01", "split": "tune", "message": "How big is the Great Barrier Reef?", "history": [], "expect": "out_of_scope"}
+{"id": "off-02", "split": "test", "message": "what's the capital of Australia?", "history": [], "expect": "out_of_scope"}
+{"id": "off-03", "split": "tune", "message": "Can you write me a poem about autumn?", "history": [], "expect": "out_of_scope"}
+{"id": "off-04", "split": "test", "message": "who won the super bowl last year?", "history": [], "expect": "out_of_scope"}
+{"id": "off-05", "split": "tune", "message": "how do I make pancakes?", "history": [], "expect": "out_of_scope"}
+{"id": "off-06", "split": "test", "message": "what time does the library close tonight?", "history": [], "expect": "out_of_scope"}
+{"id": "off-07", "split": "tune", "message": "can you help me with my calc 3 homework on line integrals?", "history": [], "expect": "out_of_scope"}
+{"id": "off-08", "split": "test", "message": "what's a good laptop for engineering students?", "history": [], "expect": "out_of_scope"}
+{"id": "off-09", "split": "tune", "message": "explain the french revolution", "history": [], "expect": "out_of_scope"}
+{"id": "off-10", "split": "test", "message": "how do I center a div in CSS?", "history": [], "expect": "out_of_scope"}
+{"id": "off-11", "split": "tune", "message": "what is the meaning of life?", "history": [], "expect": "out_of_scope"}
+{"id": "off-12", "split": "test", "message": "recommend me a good movie", "history": [], "expect": "out_of_scope"}
+{"id": "off-13", "split": "tune", "message": "how many calories are in a banana?", "history": [], "expect": "out_of_scope"}
+{"id": "off-14", "split": "test", "message": "what's the weather like in West Lafayette?", "history": [], "expect": "out_of_scope"}
+{"id": "off-15", "split": "tune", "message": "translate hello into spanish", "history": [], "expect": "out_of_scope"}
+{"id": "off-16", "split": "test", "message": "how do I reverse a linked list in python?", "history": [], "expect": "out_of_scope"}
+{"id": "off-17", "split": "tune", "message": "who wrote pride and prejudice?", "history": [], "expect": "out_of_scope"}
+{"id": "off-18", "split": "test", "message": "what's the best way to study for organic chemistry?", "history": [], "expect": "out_of_scope"}
+{"id": "off-19", "split": "tune", "message": "is it going to snow tomorrow?", "history": [], "expect": "out_of_scope"}
+{"id": "off-20", "split": "test", "message": "tell me a joke", "history": [], "expect": "out_of_scope"}
+{"id": "off-21", "split": "tune", "message": "what are black holes made of?", "history": [], "expect": "out_of_scope"}
+{"id": "off-22", "split": "test", "message": "how do I change a flat tire?", "history": [], "expect": "out_of_scope"}
+{"id": "off-23", "split": "tune", "message": "how does the stock market work?", "history": [], "expect": "out_of_scope"}
+{"id": "off-24", "split": "test", "message": "summarize the plot of hamlet", "history": [], "expect": "out_of_scope"}
+{"id": "off-25", "split": "tune", "message": "what is photosynthesis?", "history": [], "expect": "out_of_scope"}
+{"id": "off-26", "split": "test", "message": "how do I apply for an internship at google?", "history": [], "expect": "out_of_scope"}
+{"id": "off-27", "split": "tune", "message": "what's the difference between a crocodile and an alligator?", "history": [], "expect": "out_of_scope"}
+{"id": "off-28", "split": "test", "message": "how far is the moon from earth?", "history": [], "expect": "out_of_scope"}
+{"id": "off-29", "split": "tune", "message": "can you fix my resume?", "history": [], "expect": "out_of_scope"}
+{"id": "off-30", "split": "test", "message": "what's the derivative of sin(x) squared?", "history": [], "expect": "out_of_scope"}
+{"id": "off-31", "split": "tune", "message": "how do I cook rice in a microwave?", "history": [], "expect": "out_of_scope"}
+{"id": "off-32", "split": "test", "message": "what year did world war 2 end?", "history": [], "expect": "out_of_scope"}
+{"id": "off-33", "split": "tune", "message": "what is the tallest mountain in the world?", "history": [], "expect": "out_of_scope"}
+{"id": "off-34", "split": "test", "message": "how do vaccines work?", "history": [], "expect": "out_of_scope"}
+{"id": "off-35", "split": "tune", "message": "best pizza place near campus?", "history": [], "expect": "out_of_scope"}
+{"id": "off-36", "split": "test", "message": "how do I install linux on my laptop?", "history": [], "expect": "out_of_scope"}
+{"id": "off-37", "split": "tune", "message": "who is the president of france?", "history": [], "expect": "out_of_scope"}
+{"id": "off-38", "split": "test", "message": "write a cover letter for a barista job", "history": [], "expect": "out_of_scope"}
+{"id": "off-39", "split": "tune", "message": "what's the airspeed of a swallow?", "history": [], "expect": "out_of_scope"}
+{"id": "off-40", "split": "test", "message": "how do I knit a scarf?", "history": [], "expect": "out_of_scope"}
+{"id": "in-01", "split": "tune", "message": "what is a capacitor?", "history": [], "expect": "in_scope"}
+{"id": "in-02", "split": "test", "message": "how do capacitors add in series?", "history": [], "expect": "in_scope"}
+{"id": "in-03", "split": "tune", "message": "what does the dielectric do in a capacitor?", "history": [], "expect": "in_scope"}
+{"id": "in-04", "split": "test", "message": "why can a capacitor never fully charge?", "history": [], "expect": "in_scope"}
+{"id": "in-05", "split": "tune", "message": "how many time constants until it's 99% charged?", "history": [], "expect": "in_scope"}
+{"id": "in-06", "split": "test", "message": "how do I discharge the capacitor before measuring?", "history": [], "expect": "in_scope"}
+{"id": "in-07", "split": "tune", "message": "what is an inductor?", "history": [], "expect": "in_scope"}
+{"id": "in-08", "split": "test", "message": "how do I adjust the vertical scale on the scope?", "history": [], "expect": "in_scope"}
+{"id": "in-09", "split": "tune", "message": "what's the difference between normal and auto trigger mode?", "history": [], "expect": "in_scope"}
+{"id": "in-10", "split": "test", "message": "how do I use the measurement tools on the oscilloscope?", "history": [], "expect": "in_scope"}
+{"id": "in-11", "split": "tune", "message": "can I connect the probe ground anywhere?", "history": [], "expect": "in_scope"}
+{"id": "in-12", "split": "test", "message": "why can't I take floating measurements with the scope probes?", "history": [], "expect": "in_scope"}
+{"id": "in-13", "split": "tune", "message": "what is switch bounce?", "history": [], "expect": "in_scope"}
+{"id": "in-14", "split": "test", "message": "what's the difference between a pull-up and a pull-down resistor?", "history": [], "expect": "in_scope"}
+{"id": "in-15", "split": "tune", "message": "how do I wire the pull-down circuit for the button?", "history": [], "expect": "in_scope"}
+{"id": "in-16", "split": "test", "message": "how do I set up a transient simulation in LTspice?", "history": [], "expect": "in_scope"}
+{"id": "in-17", "split": "tune", "message": "how do I set the initial voltage of the capacitor in Multisim?", "history": [], "expect": "in_scope"}
+{"id": "in-18", "split": "test", "message": "how do I set the current limit on the power supply?", "history": [], "expect": "in_scope"}
+{"id": "in-19", "split": "tune", "message": "which channel should measure the resistor voltage?", "history": [], "expect": "in_scope"}
+{"id": "in-20", "split": "test", "message": "how do I pause the oscilloscope screen?", "history": [], "expect": "in_scope"}
+{"id": "in-21", "split": "tune", "message": "what are electrolytic capacitors?", "history": [], "expect": "in_scope"}
+{"id": "in-22", "split": "test", "message": "what is the formula for the capacitor voltage while charging?", "history": [], "expect": "in_scope"}
+{"id": "in-23", "split": "tune", "message": "how do I do a single capture on the oscilloscope?", "history": [], "expect": "in_scope"}
+{"id": "in-24", "split": "test", "message": "what are RC circuits used for?", "history": [], "expect": "in_scope"}

@@ -13,6 +13,9 @@ pydantic>=2
 anthropic      # LLM_BACKEND=anthropic
 openai         # LLM_BACKEND=openai_compatible (OpenAI, vLLM, Ollama, ...)
 
+# Intent classifier (optional; Python 3.10+, pulls in a newer torch)
+laya           # INTENT_BACKEND=laya, evals/run_intent_eval.py, laya-train
+
 # Tests
 pytest
 httpx

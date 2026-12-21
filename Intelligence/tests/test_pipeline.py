@@ -106,8 +106,10 @@ def test_api_contract_shape():
         r = client.post("/v1/ask", json={"lab_id": "lab_5", "message": "help with prelab 1", "session_id": "s1"})
         assert r.status_code == 200
         body = r.json()
-        assert set(body) == {"request_id", "session_id", "reply", "sources", "flags", "meta"}
+        assert set(body) == {"request_id", "session_id", "reply", "sources", "flags", "guidance", "meta"}
         assert body["flags"]["assessed_question_in_context"] is True
+        assert body["guidance"] == {"mode": "guide", "hint_rung": 1, "hand_off": False}
+        assert {"intent_backend", "policy_version"} <= set(body["meta"])
         assert set(body["sources"][0]) == {"chunk_id", "page_start", "page_end", "section", "type", "similarity"}
         assert client.post("/v1/ask", json={"lab_id": "five", "message": "x"}).status_code == 422
         assert client.post("/v1/ask", json={"lab_id": "lab_5", "message": ""}).status_code == 422

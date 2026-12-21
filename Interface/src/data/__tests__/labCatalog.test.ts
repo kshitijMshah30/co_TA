@@ -7,8 +7,8 @@ import { toIntelligenceLabId } from '../../lib/intelligenceAdapter'
 const modules = COURSES.flatMap((c) => c.modules)
 
 describe('labCatalog', () => {
-  it('covers exactly the manuals we have (ECE 20007 Labs 1-2)', () => {
-    expect(modules.map((m) => m.intelligenceLabId)).toEqual(['lab_1', 'lab_2'])
+  it('covers exactly the manuals we have (ECE 20007 Labs 1, 2 and 5)', () => {
+    expect(modules.map((m) => m.intelligenceLabId)).toEqual(['lab_1', 'lab_2', 'lab_5'])
   })
 
   it('uses unique module ids and lab_N knowledge-base keys', () => {
@@ -69,8 +69,8 @@ describe('uploaded labs', () => {
 
   it('appear after the course labs, without touching the built-in list', () => {
     withLabs([uploaded])
-    expect(getCourses()[0].modules.map((m) => m.id)).toEqual(['lab01-ohms-law', 'lab02-kirchhoff-dividers', uploaded.id])
-    expect(COURSES[0].modules).toHaveLength(2)
+    expect(getCourses()[0].modules.map((m) => m.id)).toEqual(['lab01-ohms-law', 'lab02-kirchhoff-dividers', 'lab05-rc-debounce', uploaded.id])
+    expect(COURSES[0].modules).toHaveLength(3)
   })
 
   it('resolve like built-in labs everywhere the app looks one up', () => {

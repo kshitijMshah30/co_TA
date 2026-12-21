@@ -25,7 +25,14 @@ def main() -> None:
             print(f"  chunk {s.chunk_id}  p{s.page_start}-{s.page_end}  {s.type or 'untagged':18}  sim={s.similarity:.3f}")
     flags = [n for n in ("out_of_scope", "assessed_question_in_context", "escalate_to_ta", "emergency")
              if getattr(ans, n)]
-    print(f"\n[{ans.llm_backend} | {ans.latency_ms} ms | flags: {', '.join(flags) or 'none'}]")
+    guidance = ans.mode + (f" rung {ans.hint_rung}" if ans.hint_rung else "")
+    if ans.graded_question:
+        guidance += f" | graded {ans.graded_question} ({ans.graded_from})"
+    print(f"\n[{ans.llm_backend} | intent: {ans.intent_backend} | {guidance} | {ans.latency_ms} ms | "
+          f"flags: {', '.join(flags) or 'none'}]")
+    if ans.intent:
+        print("intent: " + ", ".join(f"{k}={v:.2f}" if isinstance(v, float) else f"{k}={v}"
+                                     for k, v in ans.intent.items() if k != "backend"))
 
 
 if __name__ == "__main__":

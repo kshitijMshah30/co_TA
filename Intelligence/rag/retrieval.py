@@ -17,6 +17,7 @@ class Chunk:
     page_end: int | None
     type: str | None  # concept | procedure | safety | assessed_question (exclude never comes back)
     similarity: float
+    question_id: str | None = None  # e.g. "11.6" for split graded chunks (metadata.question_id)
 
 
 # ---------- Step 6: embed the question ----------
@@ -62,23 +63,46 @@ class SupabaseClient:
             raise RuntimeError(f"insert into {table} failed ({r.status_code}): {r.text}")
 
 
-def retrieve(db: SupabaseClient, query_vector: list[float], lab_id: str,
-             match_count: int, min_similarity: float) -> list[Chunk]:
-    # match_chunks_v2 filters by lab, drops chunks tagged `exclude`, and applies the cutoff.
-    rows = db.rpc(
-        "match_chunks_v2",
-        {
-            "query_embedding": "[" + ",".join(f"{x:.8g}" for x in query_vector) + "]",
-            "match_count": match_count,
-            "match_lab_id": lab_id,
-            "min_similarity": min_similarity,
-        },
-    )
+def _vector(query_vector: list[float]) -> str:
+    return "[" + ",".join(f"{x:.8g}" for x in query_vector) + "]"
+
+
+def _chunks(rows: list[dict]) -> list[Chunk]:
     return [
         Chunk(
             id=r["id"], content=r["content"], section=r.get("section"),
             page_start=r.get("page_start"), page_end=r.get("page_end"),
             type=r.get("type"), similarity=float(r["similarity"]),
+            question_id=(r.get("metadata") or {}).get("question_id"),
         )
         for r in rows
     ]
+
+
+def retrieve(db: SupabaseClient, query_vector: list[float], lab_id: str,
+             match_count: int, min_similarity: float) -> list[Chunk]:
+    # match_chunks_v2 filters by lab, drops chunks tagged `exclude`, and applies the cutoff.
+    return _chunks(db.rpc("match_chunks_v2", {
+        "query_embedding": _vector(query_vector), "match_count": match_count,
+        "match_lab_id": lab_id, "min_similarity": min_similarity,
+    }))
+
+
+def retrieve_graded(db: SupabaseClient, query_vector: list[float], lab_id: str,
+                    match_count: int, min_similarity: float) -> list[Chunk]:
+    """Graded questions only (sql/retrieval_functions.sql), so concept chunks can't crowd them out."""
+    return _chunks(db.rpc("match_chunks_by_type", {
+        "query_embedding": _vector(query_vector), "match_type": "assessed_question",
+        "match_count": match_count, "match_lab_id": lab_id, "min_similarity": min_similarity,
+    }))
+
+
+def graded_questions(db: SupabaseClient, lab_id: str) -> dict[str, Chunk]:
+    """All graded chunks of a lab that carry a question id, keyed by it ("11.6" -> chunk)."""
+    r = db.session.get(f"{db.base}/chunks", params={
+        "lab_id": f"eq.{lab_id}", "type": "eq.assessed_question",
+        "select": "id,content,section,page_start,page_end,type,metadata"}, timeout=30)
+    if not r.ok:
+        raise RuntimeError(f"graded question lookup failed ({r.status_code}): {r.text}")
+    chunks = _chunks([{**row, "similarity": 1.0} for row in r.json()])
+    return {c.question_id: c for c in chunks if c.question_id}
