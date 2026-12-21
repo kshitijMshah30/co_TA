@@ -1,0 +1,329 @@
+{
+  "status": "passed",
+  "job_id": "1194",
+  "node": "c001.rowdy.rcac.purdue.edu",
+  "temporary_root": "/scratch/rowdy/gopal21/co_ta_gateway_smoke.RTfZTfUH",
+  "started_utc": "2026-11-11T18:20:17Z",
+  "vllm_version": "0.30.0",
+  "python_version": "3.12.14",
+  "checks": {
+    "health_during_load": {
+      "elapsed_s": 2.002,
+      "body": {
+        "status": "ok",
+        "version": "0.1.0",
+        "default_model": "co_ta",
+        "models": {
+          "co_ta": "loading",
+          "ornith9b": "unloaded",
+          "swift27b": "unloaded",
+          "q36a3b": "unloaded",
+          "mock": "unloaded"
+        }
+      }
+    },
+    "ready": {
+      "elapsed_s": 280.493,
+      "status": {
+        "name": "co_ta",
+        "state": "ready",
+        "version": "google/gemma-4-31B-it-qat-w4a16-ct@52f3f65bc7a02d555763bc923bd1d9094898219d (compressed-tensors W4A16, INT4 g32, thinking off)",
+        "managed": true,
+        "base_url": "http://127.0.0.1:24070/v1",
+        "pid": 176335,
+        "port": 24070,
+        "loaded_at": 1794421497.3583784,
+        "last_used": 1794421497.3583784,
+        "in_flight": 0,
+        "error": null,
+        "log_path": "/scratch/rowdy/gopal21/co_ta_gateway_smoke.RTfZTfUH/model_logs/co_ta.log"
+      }
+    },
+    "backend_model": {
+      "id": "co_ta",
+      "object": "model",
+      "created": 1794421497,
+      "owned_by": "vllm",
+      "root": "google/gemma-4-31B-it-qat-w4a16-ct",
+      "parent": null,
+      "max_model_len": 16384,
+      "permission": [
+        {
+          "id": "modelperm-8cb4637bd77853cb",
+          "object": "model_permission",
+          "created": 1794421497,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ]
+    },
+    "models": {
+      "id": "co_ta",
+      "object": "model",
+      "created": 0,
+      "owned_by": "co_ta-inference",
+      "version": "google/gemma-4-31B-it-qat-w4a16-ct@52f3f65bc7a02d555763bc923bd1d9094898219d (compressed-tensors W4A16, INT4 g32, thinking off)",
+      "state": "ready",
+      "description": "Gemma 4 31B IT, QAT W4A16. Production tutor model, thinking off."
+    },
+    "chat": {
+      "elapsed_s": 4.958,
+      "request": {
+        "model": "co_ta",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are co_TA, an electronics teaching assistant. Answer in one short sentence."
+          },
+          {
+            "role": "user",
+            "content": "In one short sentence, what does the RC time constant mean?"
+          }
+        ],
+        "stream": true
+      },
+      "response": {
+        "id": "chatcmpl-80f7421ba2685126",
+        "object": "chat.completion",
+        "created": 1794421497,
+        "model": "co_ta",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The RC time constant is the time it takes for a capacitor to charge to approximately 63.2% or discharge to 36.8% of its maximum voltage.",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 106,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.0-264b9b9a",
+        "usage": {
+          "prompt_tokens": 48,
+          "total_tokens": 85,
+          "completion_tokens": 37,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "headers": {
+        "X-Inference-Model": "co_ta",
+        "X-Inference-Model-Version": "google/gemma-4-31B-it-qat-w4a16-ct@52f3f65bc7a02d555763bc923bd1d9094898219d (compressed-tensors W4A16, INT4 g32, thinking off)"
+      }
+    },
+    "stream": {
+      "elapsed_s": 2.792,
+      "chunks": 33,
+      "done": true
+    }
+  },
+  "model_version": "google/gemma-4-31B-it-qat-w4a16-ct@52f3f65bc7a02d555763bc923bd1d9094898219d (compressed-tensors W4A16, INT4 g32, thinking off)",
+  "gateway_port": 39371,
+  "memory_before": {
+    "MemTotal_kib": 129775936,
+    "MemAvailable_kib": 122019840,
+    "gpu_process_memory": ""
+  },
+  "memory_ready": {
+    "MemTotal_kib": 129775936,
+    "MemAvailable_kib": 70473216,
+    "gpu_process_memory": "176497, 36700"
+  },
+  "cleanup": {
+    "gateway_returncode": -15,
+    "duration_s": 1.273,
+    "owned_backend_pids": [
+      176335
+    ],
+    "backend_pids_needing_fallback_kill": []
+  },
+  "total_elapsed_s": 289.569,
+  "finished_utc": "2026-11-11T18:25:06Z",
+  "validation_scope": "One isolated real-GB10 smoke test of the submitted gateway source and unchanged production model values: background preload health, pinned co_ta startup with 16384 context, model/version metadata, Intelligence-shaped non-streaming Chat Completions, SSE, and SIGTERM shutdown.",
+  "submitted_snapshot_sha256": {
+    "co_ta_inference/__init__.py": "81b1d36b3573f99f1ae3d9297c944ed9410dfd462bee6a0569e04bb9c544a13d",
+    "co_ta_inference/__main__.py": "a656e2ec331b74fcf721475e4846c17f67a2c208782ba9494c8a761b834f9aa6",
+    "co_ta_inference/app.py": "fbe4f235a302d9ed2634e59bb48a0fe4809aa4b1d31a54bb6d8a54dc36c40dd0",
+    "co_ta_inference/catalog.py": "8b3e78407eaa75cf7fd7f899f5631687070e9063a9c39623f91cea917af78102",
+    "co_ta_inference/config.py": "8e1551f69108ed6d213c81ea4c4006af50ebca66acee9940fd9f90ef1af2a0aa",
+    "co_ta_inference/manager.py": "2a9bbc7c8bab8d400073cd426611dccd6e6be9c6cf3ad99e0e70576ace413b9c",
+    "co_ta_inference/mock_server.py": "9a27f7034dd3902a151d6ff1b8aa034e4463b7c082ae0a3c6006ffad96db0b2c",
+    "models.yaml": "f7fbf3bd342d39ffbaadb004e755c31261984c54a9533d18c666fe6205ac1a72",
+    "hardware_smoke.py": "6cbc1602988f1b652d7b6f87457971c275fe902a2f4648a5ebcb515841e21122",
+    "hardware_smoke.sbatch": "820ec4bb0e32114ac61d5948eada397ebeb5c3644c219339323fe4df19dc96d2"
+  },
+  "fingerprint_scope": "SHA256 values cover the exact files in the archive submitted to job1194, not later documentation/comment-only edits to models.yaml. Production model values and flags were unchanged after submission.",
+  "managed_process_snapshot": [
+    {
+      "pid": 176329,
+      "ppid": 176299,
+      "pgid": 176329,
+      "argv": "/home/gopal21/AI_ECE_Tutor/Model_Benchmarks/.venv/bin/python -m co_ta_inference"
+    },
+    {
+      "pid": 176335,
+      "ppid": 176329,
+      "pgid": 176335,
+      "argv": "/home/gopal21/AI_ECE_Tutor/Model_Benchmarks/.venv/bin/python /home/gopal21/AI_ECE_Tutor/Model_Benchmarks/.venv/bin/vllm serve google/gemma-4-31B-it-qat-w4a16-ct --served-model-name co_ta --host 127.0.0.1 --port 24070 --max-model-len 16384 --revision 52f3f65bc7a02d555763bc923bd1d9094898219d --language-model-only --safetensors-load-strategy eager --kv-cache-memory-bytes 16G --gpu-memory-utilization 0.80 --enable-prefix-caching --default-chat-template-kwargs {\"enable_thinking\": false} --chat-template-content-format string"
+    },
+    {
+      "pid": 176496,
+      "ppid": 176335,
+      "pgid": 176335,
+      "argv": "/home/gopal21/AI_ECE_Tutor/Model_Benchmarks/.venv/bin/python -B -c from multiprocessing.resource_tracker import main;main(65)"
+    },
+    {
+      "pid": 176497,
+      "ppid": 176335,
+      "pgid": 176335,
+      "argv": "VLLM::EngineCore"
+    }
+  ],
+  "actual_backend_argv": "/home/gopal21/AI_ECE_Tutor/Model_Benchmarks/.venv/bin/python /home/gopal21/AI_ECE_Tutor/Model_Benchmarks/.venv/bin/vllm serve google/gemma-4-31B-it-qat-w4a16-ct --served-model-name co_ta --host 127.0.0.1 --port 24070 --max-model-len 16384 --revision 52f3f65bc7a02d555763bc923bd1d9094898219d --language-model-only --safetensors-load-strategy eager --kv-cache-memory-bytes 16G --gpu-memory-utilization 0.80 --enable-prefix-caching --default-chat-template-kwargs {\"enable_thinking\": false} --chat-template-content-format string",
+  "descendant_cleanup_observation": {
+    "status": "no_live_owned_processes",
+    "observed_utc": "2026-11-11T18:25:06Z",
+    "observed_pids": [
+      176329,
+      176335,
+      176496,
+      176497,
+      176751,
+      176752,
+      176753,
+      176754,
+      176757,
+      176758,
+      176759,
+      176760,
+      176765,
+      176766,
+      176767,
+      176768,
+      176769,
+      176776,
+      176789,
+      176794,
+      176795,
+      176797,
+      176798,
+      176799,
+      176800,
+      176801,
+      176803,
+      176805,
+      176807,
+      176819,
+      176822,
+      176824,
+      176840,
+      176842,
+      176844,
+      176846,
+      176848,
+      176850,
+      176851,
+      176852,
+      176854,
+      176856,
+      176861,
+      176862,
+      176932,
+      176933
+    ],
+    "zombie_pids": [],
+    "driver_result_status_at_observation": "passed",
+    "scope": "The existing-allocation monitor observed these PIDs absent during allocation teardown, after the driver had recorded passed. This does not establish that every descendant exited before Slurm cleanup. The driver separately confirmed gateway/backend-leader shutdown with no fallback kill."
+  },
+  "scheduler": {
+    "partition": "gb10",
+    "account": "mithuna",
+    "gpu_count": 1,
+    "cpus": 20,
+    "exclusive": true,
+    "time_limit": "00:15:00",
+    "excluded_nodes": [
+      "c000"
+    ],
+    "job_state": "COMPLETED",
+    "job_exit_code": "0:0",
+    "elapsed": "00:04:55",
+    "batch_max_rss_kib": 73394112,
+    "steps": [
+      {
+        "id": "1194.batch",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:04:55"
+      },
+      {
+        "id": "1194.extern",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:04:55"
+      },
+      {
+        "id": "1194.0",
+        "role": "read-only process snapshot",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00"
+      },
+      {
+        "id": "1194.1",
+        "role": "read-only process monitor",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:01:50"
+      }
+    ]
+  },
+  "environment": {
+    "hf_home": "/home/gopal21/.cache/huggingface",
+    "hf_hub_offline": true,
+    "transformers_offline": true,
+    "pytorch_cuda_alloc_conf": "expandable_segments:True",
+    "max_jobs": 6,
+    "gateway_bind": "127.0.0.1",
+    "backend_bind": "127.0.0.1",
+    "backend_port_range": "24000-24099",
+    "dependencies_installed_for_test": false,
+    "persistent_service_deployed": false
+  },
+  "memory_units": {
+    "MemTotal_kib": "KiB from /proc/meminfo",
+    "MemAvailable_kib": "KiB from /proc/meminfo",
+    "gpu_process_memory": "PID and MiB from nvidia-smi; unified-memory process figure, not total serving-memory use",
+    "batch_max_rss_kib": "KiB from sacct MaxRSS for batch step"
+  },
+  "limitations": [
+    "One short 37-token non-streaming response (48 prompt tokens) and one stream capped at 32 output tokens. No 300-token latency benchmark, p95 estimate, representative 1500-3000-token prompt benchmark, or concurrent-student capacity claim.",
+    "Backend metadata and successful startup verify acceptance of max_model_len=16384; this run did not send a full-context request.",
+    "Hardware shutdown coverage is SIGTERM after completions. SIGINT and shutdown during loads/streams belong to separate mock-backed end-to-end checks.",
+    "The hardware request matches Intelligence's system/user messages and max_tokens=600 shape; this run did not launch the complete Intelligence/RAG/Supabase service."
+  ]
+}

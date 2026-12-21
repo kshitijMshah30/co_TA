@@ -1,0 +1,169 @@
+# co_TA Inference model catalog. The gateway reads this at startup (INFERENCE_MODELS_FILE overrides
+# the path). Each key under `models` is the name clients send as "model"; for managed models it is
+# also passed to vLLM as --served-model-name. Schema and loader: co_ta_inference/catalog.py.
+#
+# Managed model command line, built by the gateway:
+#   <launcher> <model> --served-model-name <key> --host <backend host> --port <free port> <defaults.args> <model args>
+# On rowdy the launcher is replaced by INFERENCE_VLLM_CMD (deploy/serve_gateway.sbatch sets it to
+# `<Model_Benchmarks>/ctr vllm serve`). Models with their own `launcher` (the mock) keep it.
+#
+# GB10 reality: one ~124 GiB unified-memory pool per node, so keep INFERENCE_MAX_LOADED=1 and one
+# big model resident at a time. Loading another model evicts the idle one (cold start ~4 min).
+#
+# Sources (Model_Benchmarks, read-only):
+#   quant_qlora/quant_compare/deployment_note.md   verified production command for co_ta + GB10 workarounds A-D
+#   quant_qlora/serving/serve_lora.sbatch          same recipe + chat-template content format + LoRA flags
+#   sweep/serve.py, sweep/registry.py, sweep/reasoning.py   alternates' flags and thinking switches
+#   HF snapshot hashes: quant_compare/results/quant.json, results/ece2k7-20261018/inventory_validated.json
+
+defaults:
+  launcher: ["vllm", "serve"]          # overridden by INFERENCE_VLLM_CMD for every model without its own launcher
+  # API_CONTRACT.md section 2 asks for >= 8k context; prompts are ~1.5-3k tokens + 600 output tokens.
+  # 16384 matches the sweep (sweep/serve.py:18).
+  args: ["--max-model-len", "16384"]
+  startup_timeout_s: 1800              # cold start is ~4 min; same 1800 s ceiling as serve_lora.sbatch:28
+  env:
+    PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"   # GB10 workaround A: >=4 GiB cudaMalloc blocks fault
+    VLLM_NO_USAGE_STATS: "1"
+    DO_NOT_TRACK: "1"
+
+models:
+  # Production default. Gemma 4 31B instruction-tuned, Google's QAT checkpoint in compressed-tensors
+  # W4A16 (INT4 weights, group 32; vLLM picks the Marlin kernel, no --quantization flag needed).
+  # Base recipe verified on a rowdy GB10 node, Slurm job 684 (deployment_note.md:8-20). Measured: 18.4 GiB
+  # weights, TTFT ~2.7 s for a 2k-token prompt, 11.7 tok/s single-stream decode (deployment_note.md:33-34),
+  # so a 300-token reply takes ~26 s: well over the contract's 5 s p95 target.
+  # Changes from that original command: 16384 context instead of 8192 (KV still fits
+  # 1.7 full-length requests), --revision pin, prefix caching stated explicitly, and the "string" chat-template
+  # content format that serve_lora.sbatch used for its base co_ta runs. This complete gateway recipe
+  # passed startup, chat and SSE on GB10 c001, job 1194 (2026-11-11); see deploy/hardware_validation.json.
+  co_ta:
+    model: google/gemma-4-31B-it-qat-w4a16-ct
+    version: "google/gemma-4-31B-it-qat-w4a16-ct@52f3f65bc7a02d555763bc923bd1d9094898219d (compressed-tensors W4A16, INT4 g32, thinking off)"
+    description: "Gemma 4 31B IT, QAT W4A16. Production tutor model, thinking off."
+    args:
+      - "--revision"                   # pin the exact snapshot that was benchmarked (keeps `version` truthful)
+      - "52f3f65bc7a02d555763bc923bd1d9094898219d"
+      - "--language-model-only"        # skip the vision tower entirely
+      - "--safetensors-load-strategy"  # GB10 workaround B: default mmap load hangs on NFS
+      - "eager"
+      - "--kv-cache-memory-bytes"      # ~28.8k tokens of KV (about 580 KiB/token); 32G would double it
+      - "16G"
+      - "--gpu-memory-utilization"     # GB10 workaround D: keep <= 0.85; 0.80 is the verified value
+      - "0.80"
+      - "--enable-prefix-caching"      # ON in prod: every co_TA request shares the system prompt (deployment_note.md:25)
+      - "--default-chat-template-kwargs"
+      - '{"enable_thinking": false}'
+      - "--chat-template-content-format"   # token-identical prompts to training/eval (serve_lora.sbatch:29-32)
+      - "string"
+    default_params:                    # merged into each request; a client can still override
+      chat_template_kwargs:
+        enable_thinking: false         # applied to each gateway request by default; clients can override
+
+  # Optional alternates from the GB10 sweep registry (sweep/registry.py:57-73). Flags mirror
+  # sweep/serve.py:18-27 and :46, minus the benchmark-only --no-enable-prefix-caching and --seed.
+  # All three run with thinking OFF, the cheapest reasoning level (sweep/reasoning.py:63-64) and the
+  # only one with a chance at the contract's latency target. Loading one evicts co_ta (INFERENCE_MAX_LOADED=1).
+  # Swift-1.5 uses Gated DeltaNet layers (quant_qlora/qlora/README.md:94), so prefix caching is left at
+  # vLLM's default for these instead of being forced on.
+  # Optional speed-up for any of them: MTP speculative decoding cut ornith9b's off-level p90 from 35.6 s to
+  # 24.1 s, but outputs stopped matching MTP 0 exactly, so the sweep kept k=0 (results/mtp_best.json).
+  # To try it, append:  "--speculative-config", '{"method":"mtp","num_speculative_tokens":1}'
+
+  # Swift-1.5 Ornith 9B dense, bf16 (registry base checkpoint). The sweep's NVFP4 build of it
+  # (/scratch/rowdy/gopal21/gb10_sweep/ckpts/ornith9b-nvfp4-base) was the fastest measured tutor config:
+  # 9.64 s p90 at 8 students, 91.2% over 3 sampled seeds (results/ece2k7-20261018/BENCHMARK_SUMMARY.md).
+  # To use that build, set `model:` to the path, drop --revision and update `version`.
+  ornith9b:
+    model: ukisai/Swift-1.5-Ornith-9B
+    version: "ukisai/Swift-1.5-Ornith-9B@bae03b94f4a635f6d2b347ebfc6cba8c7fd08ef6 (bf16, thinking off)"
+    description: "Swift-1.5 Ornith 9B, bf16. Small, fast alternate, thinking off."
+    args:
+      - "--revision"
+      - "bae03b94f4a635f6d2b347ebfc6cba8c7fd08ef6"
+      - "--language-model-only"
+      - "--safetensors-load-strategy"  # GB10 workaround B
+      - "eager"
+      - "--kv-cache-memory-bytes"      # the sweep's fixed KV pool (sweep/serve.py:19)
+      - "32G"
+      - "--gpu-memory-utilization"     # GB10 workaround D (sweep/serve.py:20)
+      - "0.85"
+      - "--reasoning-parser"           # if a client turns thinking on, reasoning lands in reasoning_content
+      - "qwen3"
+    default_params:
+      chat_template_kwargs:
+        enable_thinking: false         # registry mechanism "budget"; level "off" = enable_thinking false
+
+  # Swift-1.5 27B dense, bf16 (~54 GiB of weights). Expect the slowest decode of the three on GB10's
+  # memory bandwidth (not measured here); the sweep also built an NVFP4 copy (swift27b-nvfp4-base).
+  swift27b:
+    model: ukisai/Swift-1.5-Qwen3.8-27b
+    version: "ukisai/Swift-1.5-Qwen3.8-27b@b4c84d42903a8646b25857eb2827288d92ed85a4 (bf16, thinking off)"
+    description: "Swift-1.5 27B, bf16. Larger dense alternate, thinking off."
+    args:
+      - "--revision"
+      - "b4c84d42903a8646b25857eb2827288d92ed85a4"
+      - "--language-model-only"
+      - "--safetensors-load-strategy"
+      - "eager"
+      - "--kv-cache-memory-bytes"
+      - "32G"
+      - "--gpu-memory-utilization"
+      - "0.85"
+      - "--reasoning-parser"
+      - "qwen3"
+    default_params:
+      chat_template_kwargs:
+        enable_thinking: false         # registry mechanism "effort"; off is cheaper than reasoning_effort "low"
+
+  # Qwen3.6 35B MoE with ~3B active parameters, NVIDIA's NVFP4 release. Best measured tutor quality:
+  # 72/72 greedy, 98.15% over 3 sampled seeds, 14.19 s p90 at 8 students, ~79 GiB serving memory
+  # (results/ece2k7-20261018/BENCHMARK_SUMMARY.md). The registry lists it as a reference model.
+  q36a3b:
+    model: nvidia/Qwen3.6-35B-A3B-NVFP4
+    version: "nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5 (NVFP4 MoE A3B, thinking off)"
+    description: "Qwen3.6 35B-A3B MoE, NVFP4. Highest measured accuracy, thinking off."
+    args:
+      - "--revision"
+      - "1355db6a052410cfd62085d94b58866fd0f2c3c5"
+      - "--language-model-only"
+      - "--safetensors-load-strategy"
+      - "eager"
+      - "--kv-cache-memory-bytes"
+      - "32G"
+      - "--gpu-memory-utilization"
+      - "0.85"
+      - "--reasoning-parser"
+      - "qwen3"
+    default_params:
+      chat_template_kwargs:
+        enable_thinking: false         # registry mechanism "budget"; level "off" = enable_thinking false
+
+  # Fine-tuned co_TA LoRA on top of co_ta's base (serve_lora.sbatch:52,76; results in
+  # quant_qlora/serving/results/w4a16.json). Not enabled: vLLM serves the adapter under its own name
+  # (tutor_kv) while the gateway always sends the catalog key upstream, and catalog.py only allows
+  # `upstream_model` on external models. Serve it outside the gateway and register it as external, or
+  # extend catalog.py first. The recipe, for reference:
+  #   co_ta args + --enable-lora --max-lora-rank 16 --max-loras 1 --max-cpu-loras 4
+  #   --lora-modules tutor_kv=$HOME/.cache/task4_adapters/31b_vllm
+  #                  tutor=/home/gopal21/AI_ECE_Tutor/Model_Benchmarks/quant_qlora/qlora/outputs/31b/adapter
+
+  # External (unmanaged) example: a server someone else runs. The gateway never launches it, just proxies
+  # and reports `version`. Uncomment and edit to use.
+  # campus-vllm:
+  #   base_url: http://gpu-host.example.edu:8000/v1
+  #   upstream_model: co_ta              # name that server expects (default: this key)
+  #   version: "google/gemma-4-31B-it-qat-w4a16-ct@<revision> (served by <team>)"
+  #   description: "co_TA model on another team's vLLM server"
+
+  # Laptop dev: stdlib OpenAI-compatible stand-in, no GPU. Echoes the last user message.
+  # Run with INFERENCE_DEFAULT_MODEL=mock. Its own launcher, so INFERENCE_VLLM_CMD never replaces it.
+  mock:
+    model: mock
+    version: "mock-0 (co_ta_inference.mock_server, no model)"
+    description: "Echo server for development and tests."
+    launcher: ["{python}", "-m", "co_ta_inference.mock_server"]
+    startup_timeout_s: 30
+    default_params:
+      chat_template_kwargs:
+        enable_thinking: false         # mirrors co_ta so the merge is visible in the mock's mock_received

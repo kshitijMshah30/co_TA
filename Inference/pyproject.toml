@@ -1,0 +1,34 @@
+[project]
+name = "co-ta-inference"
+version = "0.1.0"
+description = "co_TA Inference gateway: OpenAI-compatible API that owns vLLM model loading"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "openai>=1.40",
+    "hatchling>=1.26",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["co_ta_inference"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"models.yaml" = "co_ta_inference/models.yaml"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

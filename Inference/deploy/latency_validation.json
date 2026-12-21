@@ -1,0 +1,86 @@
+{
+  "status": "queued",
+  "job_id": "1197",
+  "updated_utc": "2026-11-11T19:58:35.345536+00:00",
+  "scheduler": {
+    "state": "PENDING",
+    "reason": "Resources",
+    "estimated_start": "2026-11-11T16:19:26-05:00",
+    "partition": "gb10",
+    "account": "mithuna",
+    "gpu_count": 1,
+    "cpus": 20,
+    "exclusive": true,
+    "time_limit": "00:15:00",
+    "excluded_nodes": [
+      "c000"
+    ]
+  },
+  "model": "q36a3b",
+  "hf_model": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+  "revision": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
+  "mtp_depth": 0,
+  "thinking": false,
+  "context_window": 16384,
+  "temporary_root": "/scratch/rowdy/gopal21/co_ta_gateway_latency.qp1Zp1dL",
+  "gateway_source_snapshot": "/scratch/rowdy/gopal21/co_ta_gateway_smoke.RTfZTfUH",
+  "planned_protocol": {
+    "output_tokens": 300,
+    "force_length": "min_tokens=max_tokens=300, confirmed in installed vLLM0.30 ChatCompletionRequest/SamplingParams",
+    "prompt_token_targets": [
+      1500,
+      2250,
+      3000
+    ],
+    "requests_at_concurrency_1": 24,
+    "requests_at_concurrency_8": 24,
+    "regimes": [
+      "shared_prefix after warmup",
+      "unique_context identifier near user-message start"
+    ],
+    "warmups_measured": false,
+    "quantile_method": "Linear interpolation at sorted position (n-1)*0.95",
+    "direct_backend_proxy_comparison": "Eight ABBA-ordered requests if runtime budget permits"
+  },
+  "experiment_script_sha256": {
+    "latency_smoke.py": "0519858aa82aad2068cd3e70310a2609b044912591767e57d249975e71ede59a",
+    "latency_smoke.sbatch": "2b5eed9ddcf94006de386d8e0f0183e88ddce85c1fa3579b74a3303943cbdd5e"
+  },
+  "previous_single_student_evidence": {
+    "source": "Model_Benchmarks/results/ece2k7-20261018/stress/q36a3b-nvfp4-base.off.mtp0/20261019T014412/steps/001-students1/records.jsonl",
+    "requests": 2,
+    "prompt_tokens": [
+      195,
+      231
+    ],
+    "output_tokens": [
+      196,
+      284
+    ],
+    "total_s": [
+      2.505,
+      3.5942
+    ],
+    "aggregate_output_tok_s": 78.684,
+    "scope": "Short prompts and two observations; not proof of 1500-3000-token prompt p95 or exactly300token latency"
+  },
+  "production_model_changed": false,
+  "measured_records": [],
+  "limitations": [
+    "No new latency measurements exist until queued job1197 runs.",
+    "The current production Gemma31B configuration still misses the five-second full300token target.",
+    "Historical Qwen single-user performance motivates this experiment, but it does not validate the contract SLO or eight-student load."
+  ],
+  "tokenizer_preflight": {
+    "status": "passed",
+    "runtime": "cached tokenizer in existing container; CPU only; no GPU/model weights loaded",
+    "cases": 6,
+    "actual_prompt_token_counts": [
+      1500,
+      2250,
+      3000
+    ],
+    "explicit_return_dict": false,
+    "reason": "Installed Transformers returns BatchEncoding by default; explicit token-ID list ensures token-count correctness."
+  }
+}
