@@ -103,6 +103,29 @@ RAG_LOG_QUERIES=false INTENT_BACKEND=laya INTENT_MODEL=models/laya-coTA-trial4 p
 
 To use the Inference team's server, set `LLM_BACKEND=openai_compatible`, `LLM_BASE_URL` and `LLM_MODEL` (see §14).
 
+### Running it with the student frontend (`../Interface`)
+
+Human Interface's app already speaks `/v1/ask` (`Interface/src/services/askV1Client.ts`, `Interface/docs/INTEGRATION.md`). Lab 5 is in its lab list as `lab_5`. For a local run, the browser calls the API directly:
+
+```bash
+# Terminal 1: the API (it loads MiniLM, and Laya if enabled, before taking requests)
+cd co_TA-main/Intelligence
+RAG_LOG_QUERIES=false INTENT_BACKEND=laya INTENT_MODEL=models/laya-coTA-trial4 uvicorn rag.api:app --port 8000
+
+# Terminal 2: the frontend at http://localhost:5173 (needs Node 22.13 or newer)
+cd co_TA-main/Interface && npm ci
+VITE_USE_MOCK=false VITE_ASK_VIA=direct VITE_API_BASE_URL=http://localhost:8000 VITE_REQUIRE_LOGIN=false npx vite
+```
+
+In the app:
+- the top bar should read **live · intelligence**;
+- pick **Lab 5** in the sidebar to get the guardrails, since the other labs are untagged.
+
+Notes:
+- **Signed-in students:** to run through the student server's relay instead, follow `Interface/docs/INTEGRATION.md` §0.2.
+- **Replies are mocked:** until an AI model key is set, every reply shows the prompt that would be sent.
+- **iCloud Desktop:** if the Desktop syncs to iCloud with "Optimize Mac Storage", macOS can offload the `.venv` and `models/` files. Imports then take many minutes, and the first question times out. Keep the virtual environment outside iCloud (e.g. `~/.venvs/cota-intelligence`), and use Finder → **Keep Downloaded** on `models/`.
+
 ---
 
 ## 4. How it fits together
@@ -728,7 +751,8 @@ All settings are read from environment variables or `Intelligence/.env` (`rag/co
 | `INTENT_BACKEND` | `none` | `none` or `laya` |
 | `INTENT_MODEL` | `convaiinnovations/laya` | Hub ID or fine-tuned directory |
 | `INTENT_MIN_CONFIDENCE` | blank | Optional Laya confidence gate |
-| `ALLOWED_ORIGINS` | `http://localhost:3000` | CORS origins allowed to call the API |
+| `ALLOWED_ORIGINS` | `http://localhost:3000,http://localhost:5173` | CORS origins allowed to call the API (5173 is the Vite frontend) |
+| `RAG_WARMUP` | `true` | Load the models when the API starts, so the first question doesn't time out |
 
 Code constants:
 

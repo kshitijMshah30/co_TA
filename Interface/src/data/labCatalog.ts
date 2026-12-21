@@ -141,6 +141,32 @@ export const COURSES: Course[] = [
         ],
         stations: benches(['10 kΩ potentiometer', 'Load resistors (100 kΩ, 4.7 kΩ, 10 Ω)', 'Light dependent resistor (LDR)', 'Relay breakout board', 'Lamp']),
       },
+      {
+        // The Intelligence team's guardrail pilot: the only lab whose manual chunks are tagged
+        // (graded questions are hint-only; see Intelligence/README.md).
+        id: 'lab05-rc-debounce',
+        intelligenceLabId: 'lab_5',
+        label: 'Lab 5 · Capacitors, RC Circuits and De-bouncing a Switch',
+        summary:
+          'Pick R and C for a target charge time, watch an RC circuit charge on the oscilloscope, compare the capacitor and resistor voltages, then de-bounce a push-button switch.',
+        objectives: [
+          'Choose R and C so the circuit charges in a given time, and simulate it',
+          'Set up the oscilloscope to capture a slow RC charging curve',
+          'Measure the charging curve with cursors and compare capacitor and resistor voltages',
+          'Explain switch bounce and how an RC circuit with a pull-up or pull-down removes it',
+        ],
+        keyConcepts: ['Time constant τ = RC', 'Capacitor charging', 'About 5τ to charge', 'Oscilloscope roll mode and cursors', 'Switch bounce', 'Pull-up / pull-down resistor'],
+        steps: [
+          { id: 'prelab_rc_values', label: 'Pre-lab: choose R and C for the charge time (§9.1)' },
+          { id: 'prelab_rc_simulation', label: 'Pre-lab: simulate the RC circuit (§9.2)' },
+          { id: 'prelab_scope', label: 'Pre-lab: oscilloscope logistics (§10)' },
+          { id: 'inlab_setup', label: 'In-lab: set up the supply and RC circuit (§11.1–11.3)' },
+          { id: 'inlab_measure', label: 'In-lab: cursor measurements and your data (§11.4–11.7)' },
+          { id: 'inlab_bonus_math', label: 'Bonus: oscilloscope math mode (§11.8)' },
+          { id: 'debounce_switch', label: 'Lab task: de-bouncing a switch (§12)' },
+        ],
+        stations: benches(['Oscilloscope', 'Resistors and capacitors', 'Push-button switch']),
+      },
     ],
   },
 ]
